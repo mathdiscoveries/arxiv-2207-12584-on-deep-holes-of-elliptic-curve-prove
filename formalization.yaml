@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Counterexamples and Deep-Hole Classifications for Elliptic Curve Codes"
-  description: "Pure-kernel Lean 4 formalization of seven compared theorems (C1-C7) refuting Zhang-Wan Conjecture 1.4 (arXiv:2207.12584v1) across every odd-characteristic elliptic curve with N = |E(F_q)| >= q + 4. At k = 2, C1 proves unconditionally that rho(C_2) = n - 3 and constructs 2^(s-1)(q-1)q^2 fiber-signed deep holes with strictly positive missed words beyond C_3 \\ C_2; C2 proves unconditionally on y^2 = x^3 - x + 1 over F_3 that (2,1,1,2,1,2) is missed (216 deep holes, 18 proposed, 198 missed, 72 fiber-signed). For general parity-check matrices H with (r-1)-independent columns and codimension-1 extension of coset distance >= r - 1, C3 and C4 classify r = 3, 4 deep holes via projective syndromes with M_3 = q^2 + q + 1 - n > 1; C5 proves M_4 = Phi(E) under atomic CoplanarQuadrupleCriterion; C6-C7 prove Phi(E) > 1 and |Phi(E) - (5/8)q^3| <= 16 q^(5/2) under HasseBound. Companion page: https://mathdiscoveries.org/results/arxiv-2207-12584-on-deep-holes-of-elliptic-curve-prove"
+  description: "Pure-kernel Lean 4 formalization of seven compared theorems (C1-C7) addressing Zhang-Wan Conjecture 1.4 (arXiv:2207.12584v1) for odd-characteristic elliptic curves with N = |E(F_q)| >= q + 4. At k = 2, C1 unconditionally refutes Conjecture 1.4 (rho(C_2) = n - 3, 2^(s-1)(q-1)q^2 fiber-signed deep holes, strictly positive missed words beyond C_3 \\ C_2), and C2 proves the explicit F_3 counterexample (2,1,1,2,1,2) on y^2 = x^3 - x + 1 (216/18/198/72). For general parity-check matrices H with (r-1)-independent columns and codimension-1 extension of coset distance >= r - 1, C3-C4 classify r = 3, 4 deep holes via projective syndromes with M_3 = q^2 + q + 1 - n > 1; C5 proves M_4 = Phi(E) under n >= 3, 3-column independence, and atomic CoplanarQuadrupleCriterion; C6-C7 prove Phi(E) > 1 and |Phi(E) - (5/8)q^3| <= 16 q^(5/2) under HasseBound (transferring to M_4 under C5's hypotheses). Universal specialization to Zhang-Wan evaluation codes at r in {3, 4} is a written Riemann-Roch corollary. Companion page: https://mathdiscoveries.org/results/arxiv-2207-12584-on-deep-holes-of-elliptic-curve-prove"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     location: "https://mathdiscoveries.org/results/arxiv-2207-12584-on-deep-holes-of-elliptic-curve-prove"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research destination formalizing all 7 compared theorems (C1-C7): unconditional k = 2 refutation and fiber-sign classification (C1), unconditional ternary counterexample 216/18/198/72 (C2), general parity-check matrix redundancy r = 3 and r = 4 projective syndrome classifications under explicit column-independence and extension hypotheses (C3-C4), exact group-theoretic M_4 = Phi(E) formula under atomic CoplanarQuadrupleCriterion (C5), and strictness Phi(E) > 1 plus uniform |Phi(E) - (5/8)q^3| <= 16 q^(5/2) asymptotic under atomic HasseBound (C6-C7). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion research destination formalizing all 7 compared theorems (C1-C7): unconditional k = 2 refutation and fiber-sign classification (C1), unconditional ternary counterexample 216/18/198/72 (C2), general parity-check matrix redundancy r = 3 and r = 4 projective syndrome classifications under explicit column-independence and extension hypotheses (C3-C4), exact group-theoretic M_4 = Phi(E) formula under n >= 3, 3-column linear independence, and atomic CoplanarQuadrupleCriterion (C5), and strictness Phi(E) > 1 plus uniform |Phi(E) - (5/8)q^3| <= 16 q^(5/2) asymptotic for Phi(E) = quarticFormula W under atomic HasseBound (C6-C7, transferring to M_4 under C5's hypotheses). The universal specialization to Zhang-Wan's evaluation codes at redundancies r in {3, 4} is a written corollary using classical Riemann-Roch and divisor arguments. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "On Deep Holes of Elliptic Curve Codes"
     authors:
       - "Jun Zhang"
@@ -33,7 +33,7 @@ sources:
     location: "arXiv:2207.12584v1 (pp. 3-5, Conjecture 1.4); IEEE Trans. Inf. Theory 69(7):4498-4506 (2023), doi:10.1109/TIT.2023.3257320"
     relationship: background
     author_endorsement: not-contacted
-    note: "Primary open-access target preprint read directly (arXiv:2207.12584v1, pp. 3-5): states Conjecture 1.4 refuted by C1-C7 across every admissible odd-characteristic elliptic curve with N >= q + 4 at k = 2, n - 3, and n - 4. Published version doi:10.1109/TIT.2023.3257320 metadata cross-checked."
+    note: "Primary open-access target preprint read directly (arXiv:2207.12584v1, pp. 3-5): states Conjecture 1.4, unconditionally refuted at k = 2 by C1-C2 across every admissible odd-characteristic elliptic curve with N >= q + 4, and addressed at redundancies r in {3, 4} by conditional matrix/group-formula theorems C3-C7 paired with the written Riemann-Roch evaluation-code corollary. Published version doi:10.1109/TIT.2023.3257320 metadata cross-checked."
   - title: "On Deep Holes of Elliptic Curve Codes (IEEE Trans. Inf. Theory)"
     authors:
       - "Jun Zhang"
@@ -170,10 +170,13 @@ status:
     explicitly listed #print axioms queries audited). C1-C2 are unconditional;
     C3-C4 are general matrix theorems under explicit surjective parity-check
     matrix, (r-1)-column independence, and codimension-1 extension hypotheses;
-    C5 is parameterized by 3-column independence and atomic
+    C5 is parameterized by n >= 3, 3-column independence, and atomic
     CoplanarQuadrupleCriterion; and C6-C7 bound the integer-floored quartic
-    group count Phi(E) directly under atomic HasseBound without a matrix H,
-    as documented in EllipticCurveDeepHoles/BARRIERS.md.
+    group count Phi(E) directly under atomic HasseBound without a matrix H
+    (transferring to M_4 under C5's hypotheses), while the universal
+    specialization to Zhang-Wan's evaluation codes at redundancies r in {3, 4}
+    is a written Riemann-Roch corollary, as documented in
+    EllipticCurveDeepHoles/BARRIERS.md.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -202,7 +205,7 @@ automation:
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the 7 compared core theorems. C1-C2 are unconditional; C3-C4 are general matrix theorems under explicit parity-check, column-independence, and codimension-1 extension hypotheses; C5 is parameterized by 3-column independence and atomic CoplanarQuadrupleCriterion; and C6-C7 bound quarticFormula W (Phi(E)) directly under atomic HasseBound as documented in EllipticCurveDeepHoles/BARRIERS.md and README.md. Functional-code specialization uses written Riemann-Roch."
+  divergences: "None on the 7 compared core theorems. C1-C2 are unconditional; C3-C4 are general matrix theorems under explicit parity-check, column-independence, and codimension-1 extension hypotheses; C5 is parameterized by n >= 3, 3-column independence, and atomic CoplanarQuadrupleCriterion; and C6-C7 bound quarticFormula W (Phi(E)) directly under atomic HasseBound (transferring to M_4 under C5's hypotheses) as documented in EllipticCurveDeepHoles/BARRIERS.md and README.md. The universal specialization to Zhang-Wan's evaluation codes at redundancies r in {3, 4} is a written Riemann-Roch corollary."
 
 review:
   status: agent-reviewed
@@ -232,10 +235,10 @@ alignment:
     - name: "redundancy_four_deep_holes_characterization"
       informal: "For every admissible odd-characteristic elliptic curve W and full-rank 4 x n parity-check matrix H with 3-wise independent columns and codimension-1 extension C_ext of distance >= 3, rho(ker H) = 3, deep holes correspond to projective syndromes avoiding all secant lines X_P X_Q, total deep holes equal M_4(q-1)q^(n-4), and missed deep holes equal (M_4 - 1)(q-1)q^(n-4)."
     - name: "redundancy_four_M4_exact_group_formula"
-      informal: "Under 3-column independence and atomic CoplanarQuadrupleCriterion W H, quarticTwiceCorrection W is even and (avoidingPointsR4 H).card = quarticFormula W."
+      informal: "Assuming n >= 3 (3 <= Fintype.card (AffinePt W)), 3-column linear independence of H, and atomic CoplanarQuadrupleCriterion W H, quarticTwiceCorrection W is even and (avoidingPointsR4 H).card = quarticFormula W."
     - name: "redundancy_four_M4_gt_one"
-      informal: "For every admissible odd-characteristic elliptic curve W with n >= q + 3 satisfying atomic HasseBound W, 1 < quarticFormula W."
+      informal: "For every admissible odd-characteristic elliptic curve W with n >= q + 3 satisfying atomic HasseBound W, 1 < quarticFormula W (transferring this bound to M_4 uses C5's hypotheses n >= 3, 3-column independence, and CoplanarQuadrupleCriterion W H)."
     - name: "redundancy_four_M4_uniform_asymptotic"
-      informal: "For every admissible odd-characteristic elliptic curve W with n >= q + 3 satisfying atomic HasseBound W, |quarticFormula W - (5/8)q^3| <= 16 q^(5/2)."
+      informal: "For every admissible odd-characteristic elliptic curve W with n >= q + 3 satisfying atomic HasseBound W, |quarticFormula W - (5/8)q^3| <= 16 q^(5/2) (transferring this bound to M_4 uses C5's hypotheses n >= 3, 3-column independence, and CoplanarQuadrupleCriterion W H)."
 
 acknowledgements: "Built on Lean 4 and Mathlib."

@@ -28,11 +28,18 @@ public import Mathlib.Order.Lattice.Nat
 /-!
 # Counterexamples and Deep-Hole Classifications for Elliptic Curve Codes
 
-Formal specification and all 7 compared theorems (`C1`–`C7`) refuting Conjecture 1.4
+Formal specification and all 7 compared theorems (`C1`–`C7`) addressing Conjecture 1.4
 of Jun Zhang and Daqing Wan (*On Deep Holes of Elliptic Curve Codes*, `arXiv:2207.12584v1`,
-*IEEE Trans. Inf. Theory* 69(7), 2023, `doi:10.1109/TIT.2023.3257320`) across every
-admissible odd-characteristic elliptic curve (`N = |E(F_q)| ≥ q + 4`) at dimension `k = 2`
-and at redundancies `r = n - k ∈ {3, 4}`.
+*IEEE Trans. Inf. Theory* 69(7), 2023, `doi:10.1109/TIT.2023.3257320`): unconditional
+refutation across every admissible odd-characteristic elliptic curve (`N = |E(F_q)| ≥ q + 4`)
+at dimension `k = 2` (`C1`–`C2`), conditional general parity-check matrix / projective-syndrome
+classifications at redundancies `r = n - k ∈ {3, 4}` (`C3`–`C4`), the exact group formula
+`M₄ = quarticFormula W` (`C5`, conditional on `n ≥ 3`, 3-column independence, and atomic
+`CoplanarQuadrupleCriterion`), and the group-formula bounds `1 < Φ(E)` and
+`|Φ(E) - (5/8) q³| ≤ 16 q^(5/2)` for `Φ(E) = quarticFormula W` under atomic `HasseBound`
+(`C6`–`C7`, transferring to `M₄` under `C5`'s hypotheses). The universal specialization to
+Zhang–Wan's evaluation codes `C_L(D, k O)` at redundancies `r ∈ {3, 4}` is a written
+corollary using classical Riemann–Roch and divisor arguments.
 -/
 
 @[expose] public section

@@ -19,11 +19,15 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Strictness (`M₄ > 1`) and Uniform Asymptotic (`M₄ = (5/8) q³ + O(q^(5/2))`) (`C6`, `C7`)
+# Strictness (`Φ(E) > 1`) and Uniform Asymptotic (`Φ(E) = (5/8) q³ + O(q^(5/2))`) (`C6`, `C7`)
 
-Proves `redundancy_four_M4_gt_one` (`C6`) and `redundancy_four_M4_uniform_asymptotic` (`C7`)
-from `HasseBound W` and the proved elliptic 2-torsion bound `|E(K)[2]| ≤ 4`, covering all
-odd prime powers `q` including the involution lower-bound cases `(7, 12)` and `(9, 15)`.
+Proves `redundancy_four_M4_gt_one` (`C6`: `1 < quarticFormula W`) and
+`redundancy_four_M4_uniform_asymptotic` (`C7`: `|quarticFormula W - (5/8) q³| ≤ 16 q^(5/2)`)
+for `Φ(E) = quarticFormula W` from atomic `HasseBound W` and the proved elliptic 2-torsion
+bound `|E(K)[2]| ≤ 4`, covering all odd prime powers `q` including the involution lower-bound
+cases `(7, 12)` and `(9, 15)`. Transferring these bounds to `M₄ = (avoidingPointsR4 H).card`
+uses `C5`'s matrix hypotheses (`n ≥ 3`, 3-column linear independence, and
+`CoplanarQuadrupleCriterion W H`).
 -/
 
 @[expose] public section
@@ -398,7 +402,9 @@ private lemma quarticBase_gt_one_of_11_to_24 {q n : ℕ} (hq1 : 11 ≤ q) (hq2 :
   · exact hbound 23 32 (by decide) (by decide) hhasse (by norm_num) (by decide)
   · exact hbound 24 33 (by decide) (by decide) hhasse (by norm_num) (by decide)
 
-/-- **C6 (Strictness `M₄ > 1` for every odd prime power, conditional only on `HasseBound`).** -/
+/-- **C6 (Strictness `Φ(E) > 1` for `Φ(E) = quarticFormula W`, conditional only on `HasseBound`;
+transfers to `M₄` under `C5`'s hypotheses `n ≥ 3`, 3-column independence, and
+`CoplanarQuadrupleCriterion W H`).** -/
 theorem redundancy_four_M4_gt_one
     (hodd : (2 : K) ≠ 0) (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF]
     (hN : Fintype.card K + 3 ≤ Fintype.card (AffinePt W))
@@ -588,7 +594,9 @@ private lemma asymp_bounds_real {Q R t b tw bd : ℝ}
       linarith only [hbd_hi, ht_hi, hR_le_Q, hQ_le_Q2R, hQ2R0]
     linarith only [hb_le, htw_le, hbd_le, hQ2R0]
 
-/-- **C7 (Uniform leading term `M₄ = (5/8) q³ + O(q^(5/2))`, conditional only on `HasseBound`).** -/
+/-- **C7 (Uniform leading term `Φ(E) = (5/8) q³ + O(q^(5/2))` for `Φ(E) = quarticFormula W`,
+conditional only on `HasseBound`; transfers to `M₄` under `C5`'s hypotheses `n ≥ 3`, 3-column
+independence, and `CoplanarQuadrupleCriterion W H`).** -/
 theorem redundancy_four_M4_uniform_asymptotic
     (hodd : (2 : K) ≠ 0) (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF]
     (hN : Fintype.card K + 3 ≤ Fintype.card (AffinePt W))

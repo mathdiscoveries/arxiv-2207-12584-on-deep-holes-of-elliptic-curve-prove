@@ -4,9 +4,9 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "255bbf1172cf5e32e122b06e49b6dd46fce10d3375272f43a522bc45596597cf",
+      "source_sha256": "2f92a307062e8e97b87f9d4ee2ec3e834692da5773391b6987d85c545d4f19d0",
       "source_lines": 68,
-      "reader_sha256": "ad1642a61304351872f537666c9196a2f2f96f202994c455cb6f8eb9139dc1d3",
+      "reader_sha256": "c75ca83a7ca4ed487ce31848d97ed69528261b66cdab5ba02d4ad940469e3dd9",
       "reader_lines": 88,
       "summary": "standalone reader metadata export"
     },
@@ -19,10 +19,463 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "Challenge.lean",
+      "source_sha256": "02dc54fde97a16cb2c116a4fb5331d1a99e5fe5af4df0f4186215e967a2853a2",
+      "source_lines": 396,
+      "reader_sha256": "02dc54fde97a16cb2c116a4fb5331d1a99e5fe5af4df0f4186215e967a2853a2",
+      "reader_lines": 396,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e344a65ba7cbe9e7e212f2de5a3ae609c08f67b1b2a78ee6bd49f0c03d6c69cd",
+      "dossier_code_sha256": "1ec0e21a29a9d35d9ff9229f1979a7b451096e5e6c77f6bfa8a12e2530cc2684",
+      "dossier_doc_slots": [
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "mod_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "EllipticCurveDeepHoles/Defs.lean",
+      "source_sha256": "4798b451a2cc347d4f6c83050f070f8044df7f3a653313eebb0f3fb8bc95767c",
+      "source_lines": 235,
+      "reader_sha256": "4798b451a2cc347d4f6c83050f070f8044df7f3a653313eebb0f3fb8bc95767c",
+      "reader_lines": 235,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "7ab343bebd992378020dde3a18cd5af210696cecab9675de898164caf3c6e7f4",
+      "dossier_code_sha256": "b572ef5d7a77540c3740b9b50e81958a20235a7747c01fd6f23ddb4c0f6f85b2",
+      "dossier_doc_slots": [
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "EllipticCurveDeepHoles/QuarticFormula.lean",
+      "source_sha256": "943e6999496ab9e1becfff59effc07258cbb13ca3f53e7c257c7c8fa51f7d746",
+      "source_lines": 1261,
+      "reader_sha256": "943e6999496ab9e1becfff59effc07258cbb13ca3f53e7c257c7c8fa51f7d746",
+      "reader_lines": 1261,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "c0ef4d55a2ae3d9ef6d45e2cd54234f4c9e5ed18521db9ab48a6598ce72ce4a4",
+      "dossier_code_sha256": "a179f7960ba09ef3f86755f3eb8d68fe7650bb44536142e1d3ef6689a5d5105d",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          476,
+          false,
+          "decl_doc"
+        ],
+        [
+          684,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "EllipticCurveDeepHoles/StrictAndAsymp.lean",
+      "source_sha256": "f865a1182c19d975d8ab6e3adf973c7964a97d4e35c60d75ae953c373d22e5b0",
+      "source_lines": 776,
+      "reader_sha256": "f865a1182c19d975d8ab6e3adf973c7964a97d4e35c60d75ae953c373d22e5b0",
+      "reader_lines": 776,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8f5894bf8e928aec918eb4cdd6e6c67aa3ff0765235a529c9503e51cce03c09d",
+      "dossier_code_sha256": "954f78a6c8e9bfe8f30571d2daffda30c1ec9bc4c68dbca4e2b867736d5f6f63",
+      "dossier_doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          363,
+          false,
+          "decl_doc"
+        ],
+        [
+          550,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "EllipticCurveDeepHoles/fidelity-packet-record.json",
-      "source_sha256": "4a0c1300a896665450ce4e80bb86f16d3b4c57eb2fc906bf0f67244495f86b4b",
+      "source_sha256": "c48e5fe6b44d28a9ddcfa1bd12a249f5e33bf81b223ecef4a97ce7d183b2ce0a",
       "source_lines": 94,
-      "reader_sha256": "f35eb5d2083565cfa7c15feed48f3b6e843bcdbef56c96e9db9cbb85524f5db1",
+      "reader_sha256": "688bbbb2a33856fee9a9cb6d8a29e08a7f248e89044b5c9047d522ec92dbfeb3",
       "reader_lines": 89,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
@@ -30,32 +483,32 @@
       "path": "EllipticCurveDeepHoles/fidelity.json",
       "source_sha256": "f5d864c9b6d3860dceb9a116babcdee9641c21b32646f06dabe64f03ac470782",
       "source_lines": 488,
-      "reader_sha256": "0d891794db8a966b4d6fe16801396779bb40db397f97c87f02d7fe0a205334d6",
-      "reader_lines": 452,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "be4fdc5149f86220bdec6278e409d9372a89fb9b154c4991dff824f895e4ec87",
+      "reader_lines": 453,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "EllipticCurveDeepHoles/receipt.json",
-      "source_sha256": "4b38b65d4418162ccbd2f575c28287054b3e7306421bdf702ad127bfb78c0998",
-      "source_lines": 2376,
-      "reader_sha256": "bc56b2aeca7544be5545772ef333d3102bd88df8a3e2f70a20f6a3f6215a5bdb",
+      "source_sha256": "53d2775c2e3b8c2abaf8427ab52f19894fbc623786eae07f40eba7b29379e8df",
+      "source_lines": 2389,
+      "reader_sha256": "422eee81fc54c734bc3613f890170284192286374b1a88eb1d0c20253c3adebc",
       "reader_lines": 2029,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "a3e64c7f6a917e644aa37175f40c5e8984e6f439bfe9784a3f6a76b096fea093",
+      "source_sha256": "fc22e0a6089e69311a721306a1ee3069d41669bdceabb784b2fa100129889ce8",
       "source_lines": 59,
-      "reader_sha256": "c35e4234a84de7c33a406bbd7e3f8c0e1e060a4145e18a403c0b5e0f97d1a0c6",
+      "reader_sha256": "168c21036b5022536f602dbad05963a7df039893ce9aad8e935f873e18f227c0",
       "reader_lines": 61,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "6228afebb40c45f390793f1e0a3cc751bb9c4b66cd7a2c197552d3ce44b9e5ae",
-      "source_lines": 241,
-      "reader_sha256": "c0844fea974dd220c419689c4ab19641a0239f15ea6300d3fc4a95fd8be3f083",
-      "reader_lines": 241,
+      "source_sha256": "c7a65b765cfcaa59bf89deaf577c25276391965e47942c59f90e05e969fdd2c4",
+      "source_lines": 244,
+      "reader_sha256": "da974e8e6bf376a3a9562f3925510545d3f31aabfb009d9457422d2f9b0d1898",
+      "reader_lines": 244,
       "summary": "standalone reader metadata export"
     },
     {

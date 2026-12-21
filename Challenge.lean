@@ -28,11 +28,18 @@ public import Mathlib.Order.Lattice.Nat
 /-!
 # Counterexamples and Deep-Hole Classifications for Elliptic Curve Codes
 
-Formal specification and all 7 compared theorems (`C1`–`C7`) refuting Conjecture 1.4
+Formal specification and all 7 compared theorems (`C1`–`C7`) addressing Conjecture 1.4
 of Jun Zhang and Daqing Wan (*On Deep Holes of Elliptic Curve Codes*, `arXiv:2207.12584v1`,
-*IEEE Trans. Inf. Theory* 69(7), 2023, `doi:10.1109/TIT.2023.3257320`) across every
-admissible odd-characteristic elliptic curve (`N = |E(F_q)| ≥ q + 4`) at dimension `k = 2`
-and at redundancies `r = n - k ∈ {3, 4}`.
+*IEEE Trans. Inf. Theory* 69(7), 2023, `doi:10.1109/TIT.2023.3257320`): unconditional
+refutation across every admissible odd-characteristic elliptic curve (`N = |E(F_q)| ≥ q + 4`)
+at dimension `k = 2` (`C1`–`C2`), conditional general parity-check matrix / projective-syndrome
+classifications at redundancies `r = n - k ∈ {3, 4}` (`C3`–`C4`), the exact group formula
+`M₄ = quarticFormula W` (`C5`, conditional on `n ≥ 3`, 3-column independence, and atomic
+`CoplanarQuadrupleCriterion`), and the group-formula bounds `1 < Φ(E)` and
+`|Φ(E) - (5/8) q³| ≤ 16 q^(5/2)` for `Φ(E) = quarticFormula W` under atomic `HasseBound`
+(`C6`–`C7`, transferring to `M₄` under `C5`'s hypotheses). The universal specialization to
+Zhang–Wan's evaluation codes `C_L(D, k O)` at redundancies `r ∈ {3, 4}` is a written
+corollary using classical Riemann–Roch and divisor arguments.
 -/
 
 @[expose] public section
@@ -342,9 +349,11 @@ theorem redundancy_four_deep_holes_characterization
         Fintype.card K ^ (Fintype.card (AffinePt W) - 4) := by
   sorry
 
-/-- **C5 (Exact elliptic-group formula for `M₄`, conditional only on `CoplanarQuadrupleCriterion`):**
-Under `3`-column independence and the atomic `E ≃ Pic⁰(E)` coplanar-quadruple sum criterion,
-`quarticTwiceCorrection W` is even and `(avoidingPointsR4 H).card = quarticFormula W`. -/
+/-- **C5 (Exact elliptic-group formula for `M₄`, conditional on `n ≥ 3`, 3-column independence,
+and atomic `CoplanarQuadrupleCriterion`):**
+Assuming `3 ≤ Fintype.card (AffinePt W)` (`n ≥ 3`), `3`-column linear independence of `H`,
+and the atomic `E ≃ Pic⁰(E)` coplanar-quadruple sum criterion, `quarticTwiceCorrection W` is
+even and `(avoidingPointsR4 H).card = quarticFormula W`. -/
 theorem redundancy_four_M4_exact_group_formula
     {K : Type*} [Field K] [Fintype K] [DecidableEq K]
     (W : WeierstrassCurve K) [W.IsElliptic]
@@ -357,9 +366,11 @@ theorem redundancy_four_M4_exact_group_formula
     ((avoidingPointsR4 H).card : ℤ) = quarticFormula W := by
   sorry
 
-/-- **C6 (Strictness `M₄ > 1` for every odd prime power, conditional only on `HasseBound`):**
+/-- **C6 (Strictness `Φ(E) > 1` for every odd prime power, conditional only on `HasseBound`):**
 For every odd-characteristic finite field `K` and smooth `char ≠ 2` Weierstrass curve `W`
-with `N ≥ q + 4` satisfying Hasse's bound, `1 < quarticFormula W`. -/
+with `N ≥ q + 4` satisfying Hasse's bound, `1 < quarticFormula W` (`Φ(E) > 1`).
+Transferring this strict lower bound to `M₄ = (avoidingPointsR4 H).card` uses `C5`'s matrix
+hypotheses (`n ≥ 3`, 3-column independence, and `CoplanarQuadrupleCriterion W H`). -/
 theorem redundancy_four_M4_gt_one
     {K : Type*} [Field K] [Fintype K] [DecidableEq K]
     (hodd : (2 : K) ≠ 0) (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF]
@@ -368,10 +379,11 @@ theorem redundancy_four_M4_gt_one
     1 < quarticFormula W := by
   sorry
 
-/-- **C7 (Uniform leading term `M₄ = (5/8) q³ + O(q^(5/2))`, conditional only on `HasseBound`):**
+/-- **C7 (Uniform leading term `Φ(E) = (5/8) q³ + O(q^(5/2))`, conditional only on `HasseBound`):**
 For every odd-characteristic finite field `K` and smooth `char ≠ 2` Weierstrass curve `W`
-with `N ≥ q + 4` satisfying Hasse's bound,
-`|quarticFormula W - (5/8) q³| ≤ 16 q^(5/2)`. -/
+with `N ≥ q + 4` satisfying Hasse's bound, `|quarticFormula W - (5/8) q³| ≤ 16 q^(5/2)`.
+Transferring this bound to `M₄ = (avoidingPointsR4 H).card` uses `C5`'s matrix hypotheses
+(`n ≥ 3`, 3-column independence, and `CoplanarQuadrupleCriterion W H`). -/
 theorem redundancy_four_M4_uniform_asymptotic
     {K : Type*} [Field K] [Fintype K] [DecidableEq K]
     (hodd : (2 : K) ≠ 0) (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF]

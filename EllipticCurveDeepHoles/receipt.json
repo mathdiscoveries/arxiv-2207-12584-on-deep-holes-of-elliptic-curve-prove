@@ -6,7 +6,7 @@
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 70,
+      "line": 77,
       "kind": "junk_value_api",
       "declaration": "EllipticCurveDeepHoles.codeDist",
       "api": "sInf",
@@ -48,7 +48,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 188,
+      "line": 195,
       "kind": "nat_truncating_sub",
       "declaration": "EllipticCurveDeepHoles.quarticBase",
       "snippet": "(q : ℤ) ^ 3 + (q : ℤ) ^ 2 + (q : ℤ) + 1 - (n : ℤ) -",
@@ -59,7 +59,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 210,
+      "line": 217,
       "kind": "division_operator",
       "declaration": "EllipticCurveDeepHoles.quarticFormula",
       "snippet": "quarticTwiceCorrection W / 2 + quarticBundleCorrection W",
@@ -74,7 +74,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 380,
+      "line": 392,
       "kind": "division_operator",
       "declaration": "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic",
       "snippet": "|(quarticFormula W : ℝ) - (5 / 8 : ℝ) * (Fintype.card K : ℝ) ^ 3| ≤",
@@ -89,7 +89,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 337,
+      "line": 344,
       "kind": "nat_truncating_sub",
       "declaration": "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization",
       "snippet": "(avoidingPointsR4 H).card * (Fintype.card K - 1) *",
@@ -103,7 +103,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 299,
+      "line": 306,
       "kind": "nat_truncating_sub",
       "declaration": "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness",
       "snippet": "Fintype.card K ^ 2 + Fintype.card K + 1 - Fintype.card (AffinePt W) ∧",
@@ -137,14 +137,14 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "EllipticCurveDeepHoles/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "03f1d35063fd193778740c52fa27036e917f27afce698650d43ddeb2de956323",
+  "sources_sha256": "8a2db4db382c67c183c9ac986f183411163105897084c2615025f812465be5ec",
   "per_file_sha256": {
     "EllipticCurveDeepHoles.lean": "1c16d8a7db19822b1da05360b56ec53b0cfb6ed04702db036e886943e032383c",
-    "EllipticCurveDeepHoles/Defs.lean": "7ab343bebd992378020dde3a18cd5af210696cecab9675de898164caf3c6e7f4",
+    "EllipticCurveDeepHoles/Defs.lean": "4798b451a2cc347d4f6c83050f070f8044df7f3a653313eebb0f3fb8bc95767c",
     "EllipticCurveDeepHoles/DimTwo.lean": "e42498cf0ec9a4eac3b2dcbb22c58bbd5e43807ea861c2869989221f1fce143d",
-    "EllipticCurveDeepHoles/QuarticFormula.lean": "c0ef4d55a2ae3d9ef6d45e2cd54234f4c9e5ed18521db9ab48a6598ce72ce4a4",
+    "EllipticCurveDeepHoles/QuarticFormula.lean": "943e6999496ab9e1becfff59effc07258cbb13ca3f53e7c257c7c8fa51f7d746",
     "EllipticCurveDeepHoles/Sanity.lean": "a9685ef90e3d5dbd3f0bb0a5b45f666e05ee80f1b571c61e7ad41f2a289848be",
-    "EllipticCurveDeepHoles/StrictAndAsymp.lean": "8f5894bf8e928aec918eb4cdd6e6c67aa3ff0765235a529c9503e51cce03c09d",
+    "EllipticCurveDeepHoles/StrictAndAsymp.lean": "f865a1182c19d975d8ab6e3adf973c7964a97d4e35c60d75ae953c373d22e5b0",
     "EllipticCurveDeepHoles/Syndrome.lean": "2a95816be81244425db206fba6c0e374f9fc1777d100be1518d6f15c0a72a5c3",
     "EllipticCurveDeepHoles/TernaryWitness.lean": "d259ffc860366682422d7448957f5182d02f61fa23d835406ce5d1336c941dbe",
     "EllipticCurveDeepHoles/Verify.lean": "bf1227b4124b2d015c45d243e12cff331e5ccf4a19ea47d5b48334d8d4545e05"
@@ -152,10 +152,10 @@
   "inputs_sha256": {
     "EllipticCurveDeepHoles/Verify.lean": "bf1227b4124b2d015c45d243e12cff331e5ccf4a19ea47d5b48334d8d4545e05",
     "EllipticCurveDeepHoles.lean": "1c16d8a7db19822b1da05360b56ec53b0cfb6ed04702db036e886943e032383c",
-    "EllipticCurveDeepHoles/Defs.lean": "7ab343bebd992378020dde3a18cd5af210696cecab9675de898164caf3c6e7f4",
+    "EllipticCurveDeepHoles/Defs.lean": "4798b451a2cc347d4f6c83050f070f8044df7f3a653313eebb0f3fb8bc95767c",
     "EllipticCurveDeepHoles/DimTwo.lean": "e42498cf0ec9a4eac3b2dcbb22c58bbd5e43807ea861c2869989221f1fce143d",
-    "EllipticCurveDeepHoles/QuarticFormula.lean": "c0ef4d55a2ae3d9ef6d45e2cd54234f4c9e5ed18521db9ab48a6598ce72ce4a4",
-    "EllipticCurveDeepHoles/StrictAndAsymp.lean": "8f5894bf8e928aec918eb4cdd6e6c67aa3ff0765235a529c9503e51cce03c09d",
+    "EllipticCurveDeepHoles/QuarticFormula.lean": "943e6999496ab9e1becfff59effc07258cbb13ca3f53e7c257c7c8fa51f7d746",
+    "EllipticCurveDeepHoles/StrictAndAsymp.lean": "f865a1182c19d975d8ab6e3adf973c7964a97d4e35c60d75ae953c373d22e5b0",
     "EllipticCurveDeepHoles/Syndrome.lean": "2a95816be81244425db206fba6c0e374f9fc1777d100be1518d6f15c0a72a5c3",
     "EllipticCurveDeepHoles/TernaryWitness.lean": "d259ffc860366682422d7448957f5182d02f61fa23d835406ce5d1336c941dbe",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",

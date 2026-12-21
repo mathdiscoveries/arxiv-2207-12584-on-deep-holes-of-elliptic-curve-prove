@@ -167,12 +167,11 @@ points over \(\mathbb F_3\), hence trace zero. Its Frobenius satisfies
 \(1+\sqrt q\), of size \((1+\sqrt q)^2\) since this integer is prime to
 three. These curves satisfy the required point bound.
 
-## 5. Finite checks by direct enumeration
+## 5. Archived Lean finite checks
 
-The standalone verifier exhausts all 729 ternary words for the
-dimension-two witness. It also constructs parity checks directly by
-eliminating evaluation matrices and enumerates projective combinations
-of columns, comparing them with the group formulas. The model loop
-covers all nonsingular short equations \(y^2=x^3+ax+b\) satisfying the
-point bound over \(\mathbb F_p\) for \(p=3,5,7,11,13\).
-The universal statements follow from Sections 1–4.
+Within this package, `EllipticCurveDeepHoles/TernaryWitness.lean` proves
+algebraically the exact ternary census (`216` deep holes, `18` proposed,
+`198` missed, `72` fiber-signed) for `y² = x³ - x + 1` over `𝔽₃`, and
+`EllipticCurveDeepHoles/Sanity.lean` instantiates the conditional
+theorems on that curve to cross-check `M₄ = 12` against
+`216 = 12 · 2 · 9`. The universal statements follow from Sections 1–4.

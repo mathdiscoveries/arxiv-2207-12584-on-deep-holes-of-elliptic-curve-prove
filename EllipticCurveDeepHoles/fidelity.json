@@ -4,7 +4,7 @@
   "blocking_reds": 0,
   "target": "EllipticCurveDeepHoles",
   "spec_module": "Challenge",
-  "sources_sha256": "03f1d35063fd193778740c52fa27036e917f27afce698650d43ddeb2de956323",
+  "sources_sha256": "8a2db4db382c67c183c9ac986f183411163105897084c2615025f812465be5ec",
   "discipline": "info-coding",
   "scope": {
     "axiom_reports": 75,
@@ -448,5 +448,6 @@
       "fidelity": "exact",
       "notes": "Since N=n+1, the squared deviation from q+1 is (n−q)² in integers. Squaring the nonnegative absolute-value bound is reversible."
     }
-  ]
+  ],
+  "shipped_source_files": 9
 }
