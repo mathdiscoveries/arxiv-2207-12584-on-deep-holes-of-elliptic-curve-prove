@@ -31,7 +31,7 @@ All seven Lean-compared theorems are proved in `Solution.lean` and the audited `
 - [EllipticCurveDeepHoles/Syndrome.lean](EllipticCurveDeepHoles/Syndrome.lean) — Unified 3D quotient-pigeonhole covering lemma, syndrome-fiber counting, and proofs of `C3`–`C4`.
 - [EllipticCurveDeepHoles/QuarticFormula.lean](EllipticCurveDeepHoles/QuarticFormula.lean) — Open-secant double counting, `2A = T` bundle concurrency, and proof of `C5`.
 - [EllipticCurveDeepHoles/StrictAndAsymp.lean](EllipticCurveDeepHoles/StrictAndAsymp.lean) — Involution pair-sum bounds and proofs of `C6`–`C7`.
-- [EllipticCurveDeepHoles/Sanity.lean](EllipticCurveDeepHoles/Sanity.lean) — Affirmative/negative calibration tests on domain definitions, hypothesis-satisfiability witnesses for all 6 conditional theorems, and concrete instantiations on `ternaryCurve` cross-checking `M₄ = 12` against `216 = 12 · 2 · 9`.
+- [EllipticCurveDeepHoles/Sanity.lean](EllipticCurveDeepHoles/Sanity.lean) — Affirmative/negative calibration tests on domain definitions, hypothesis-satisfiability witnesses for all 6 conditional theorems, and concrete instantiations on `ternaryCurve` (combining `C2`'s `216` deep holes with `C4` to derive `M₄ = 12` and applying `C5` to identify `quarticFormula ternaryCurve = 12`).
 - [EllipticCurveDeepHoles/Verify.lean](EllipticCurveDeepHoles/Verify.lean) — `#check` and `#print axioms` audit across the 75 explicitly listed theorem and lemma declarations in `EllipticCurveDeepHoles`.
 - [EllipticCurveDeepHoles/BARRIERS.md](EllipticCurveDeepHoles/BARRIERS.md) — Documentation of the two atomic cited classical inputs (`CoplanarQuadrupleCriterion`, `HasseBound`) and linear-code parity-check parameters.
 

@@ -19,8 +19,11 @@ public import Mathlib.Tactic.Ring
 Exercises exported definitions on affirmative and negative concrete examples over
 `ZMod 3`, provides hypothesis-satisfiability witnesses for every conditional compared
 theorem (`C1`, `C3`, `C4`, `C5`, `C6`, `C7`), and instantiates all six conditional
-theorems on `ternaryCurve` (`y² = x³ - x + 1` over `ZMod 3`), cross-checking the
-exact `C2` counts (`216`, `18`, `198`, `72`) against `C4` and `C5` (`M₄ = 12`).
+theorems on `ternaryCurve` (`y² = x³ - x + 1` over `ZMod 3`): `instantiation_C1` checks
+`ρ(C₂) = 3` and `|signFamily| = 72`, `instantiation_C3` checks `M₃ = 7` (`378` deep holes,
+`324` missed), `instantiation_C4_and_C5` combines `C2`'s already-proved total of `216` deep
+holes with `C4` (`216 = M₄ · 2 · 9`) to derive `M₄ = 12` and applies `C5` to identify
+`quarticFormula ternaryCurve = 12`, and `instantiation_C6_and_C7` instantiates `C6`–`C7`.
 -/
 
 @[expose] public section
@@ -795,8 +798,9 @@ lemma instantiation_C3 :
     rw [hC3.2.2.2.2.2.2.1, hM3, ZMod.card, ternary_card_affinePt]; norm_num
   exact ⟨hC3.1, hM3, hdh, hmiss⟩
 
-/-- Concrete instantiation of `C4` and `C5` on `ternaryCurve` with `H4`, proving `M₄ = 12`
-and cross-checking `quarticFormula ternaryCurve = 12` against `C2`'s `216` deep holes. -/
+/-- Concrete instantiation of `C4` and `C5` on `ternaryCurve` with `H4`, using `C2`'s
+already-proved `216` deep holes together with `C4` to derive `M₄ = 12` and applying `C5`
+to identify `quarticFormula ternaryCurve = 12`. -/
 lemma instantiation_C4_and_C5 :
     coveringRadius (LinearMap.ker H4.mulVecLin) = 3 ∧
     (avoidingPointsR4 H4).card = 12 ∧

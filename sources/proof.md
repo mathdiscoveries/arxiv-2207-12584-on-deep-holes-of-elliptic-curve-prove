@@ -173,5 +173,7 @@ Within this package, `EllipticCurveDeepHoles/TernaryWitness.lean` proves
 algebraically the exact ternary census (`216` deep holes, `18` proposed,
 `198` missed, `72` fiber-signed) for `y² = x³ - x + 1` over `𝔽₃`, and
 `EllipticCurveDeepHoles/Sanity.lean` instantiates the conditional
-theorems on that curve to cross-check `M₄ = 12` against
-`216 = 12 · 2 · 9`. The universal statements follow from Sections 1–4.
+theorems on that curve (combining `C2`'s `216` deep holes with `C4` to
+derive `M₄ = 12` and applying `C5` to identify
+`quarticFormula ternaryCurve = 12`). The universal statements follow
+from Sections 1–4.
