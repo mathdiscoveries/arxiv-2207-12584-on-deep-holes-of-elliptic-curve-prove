@@ -1,0 +1,16 @@
+{
+  "schema": "comparator-roles/1",
+  "comparator": "comparator.json",
+  "roles_doc": {
+    "core": "main counterexample, deep-hole classification, exact group count, strictness, or uniform asymptotic theorem refuting Zhang-Wan Conjecture 1.4"
+  },
+  "roles": {
+    "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family": "core",
+    "EllipticCurveDeepHoles.ternary_dim2_counterexample": "core",
+    "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness": "core",
+    "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization": "core",
+    "EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula": "core",
+    "EllipticCurveDeepHoles.redundancy_four_M4_gt_one": "core",
+    "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic": "core"
+  }
+}

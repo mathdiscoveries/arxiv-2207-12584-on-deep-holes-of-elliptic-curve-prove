@@ -1,0 +1,88 @@
+{
+  "title": "Counterexamples and Deep-Hole Classifications for Elliptic Curve Codes (Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Pure-kernel Lean 4 (v4.35.0, targeted Mathlib imports) formalization with 7/7 compared theorems (C1-C7) refuting Conjecture 1.4 of Jun Zhang and Daqing Wan (arXiv:2207.12584v1, IEEE Trans. Inf. Theory 69(7):4498-4506, 2023) for elliptic curve codes over every odd-characteristic finite field with N = |E(F_q)| >= q + 4. C1 proves unconditionally at k = 2 that rho(C_2) = n - 3, constructs 2^(s-1)(q-1)q^2 fiber-signed deep holes containing C_3 \\ C_2 as the constant-sign subset, and establishes at least (2^(s-1)-1)(q-1)q^2 > 0 missed deep holes; C2 proves unconditionally on y^2 = x^3 - x + 1 over F_3 that (2,1,1,2,1,2) is a missed deep hole with exact counts 216 deep holes, 18 proposed, 198 missed, and 72 fiber-signed; C3 and C4 classify deep holes at redundancies r = 3 and r = 4 via projective syndromes with M_3 = q^2 + q + 1 - n > 1; C5 proves the exact group-theoretic formula for M_4 under the atomic CoplanarQuadrupleCriterion input; C6 and C7 prove M_4 > 1 and |M_4 - (5/8)q^3| <= 16 q^(5/2) under the atomic HasseBound input. Zero sorry outside Challenge.lean stubs, zero native_decide, standard axioms only across all 75 listed public theorems and lemmas in Verify.lean. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2207-12584-on-deep-holes-of-elliptic-curve-prove",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "formalization",
+    "coding theory",
+    "elliptic curve codes",
+    "deep holes",
+    "covering radius",
+    "Zhang-Wan conjecture"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-2207-12584-on-deep-holes-of-elliptic-curve-prove",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2207.12584",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1109/TIT.2023.3257320",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://math.mit.edu/classes/18.783/2019/LectureNotes8.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1007/978-0-387-09494-6",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/TIT.2025.3541799",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2605.12133",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1016/j.ffa.2025.102680",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1360/ssm-2023-0118",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-540-76878-4",
+      "relation": "references",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s10623-021-00852-0",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-540-72504-6_27",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1109/TIT.2019.2940962",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}

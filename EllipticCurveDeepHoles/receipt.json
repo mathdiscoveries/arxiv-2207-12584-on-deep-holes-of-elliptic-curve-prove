@@ -1,0 +1,2029 @@
+{
+  "status": "PASS",
+  "verify_file": "EllipticCurveDeepHoles/Verify.lean",
+  "print_axioms_statements": 75,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 70,
+      "kind": "junk_value_api",
+      "declaration": "EllipticCurveDeepHoles.codeDist",
+      "api": "sInf",
+      "snippet": "sInf { d : ℕ | ∃ c ∈ C, hammingDist w c = d }",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "junk_value_api",
+      "declaration": "EllipticCurveDeepHoles.coveringRadius",
+      "details": [
+        "Finset.sup"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "nat_truncating_sub",
+      "declaration": "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 188,
+      "kind": "nat_truncating_sub",
+      "declaration": "EllipticCurveDeepHoles.quarticBase",
+      "snippet": "(q : ℤ) ^ 3 + (q : ℤ) ^ 2 + (q : ℤ) + 1 - (n : ℤ) -",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 210,
+      "kind": "division_operator",
+      "declaration": "EllipticCurveDeepHoles.quarticFormula",
+      "snippet": "quarticTwiceCorrection W / 2 + quarticBundleCorrection W",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Int"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 380,
+      "kind": "division_operator",
+      "declaration": "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic",
+      "snippet": "|(quarticFormula W : ℝ) - (5 / 8 : ℝ) * (Fintype.card K : ℝ) ^ 3| ≤",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 337,
+      "kind": "nat_truncating_sub",
+      "declaration": "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization",
+      "snippet": "(avoidingPointsR4 H).card * (Fintype.card K - 1) *",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 299,
+      "kind": "nat_truncating_sub",
+      "declaration": "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness",
+      "snippet": "Fintype.card K ^ 2 + Fintype.card K + 1 - Fintype.card (AffinePt W) ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 7,
+    "exact_lean_claims": 7,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 7,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "EllipticCurveDeepHoles",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "EllipticCurveDeepHoles/Sanity.lean",
+  "source_files": 9,
+  "sources_sha256": "03f1d35063fd193778740c52fa27036e917f27afce698650d43ddeb2de956323",
+  "per_file_sha256": {
+    "EllipticCurveDeepHoles.lean": "1c16d8a7db19822b1da05360b56ec53b0cfb6ed04702db036e886943e032383c",
+    "EllipticCurveDeepHoles/Defs.lean": "7ab343bebd992378020dde3a18cd5af210696cecab9675de898164caf3c6e7f4",
+    "EllipticCurveDeepHoles/DimTwo.lean": "e42498cf0ec9a4eac3b2dcbb22c58bbd5e43807ea861c2869989221f1fce143d",
+    "EllipticCurveDeepHoles/QuarticFormula.lean": "c0ef4d55a2ae3d9ef6d45e2cd54234f4c9e5ed18521db9ab48a6598ce72ce4a4",
+    "EllipticCurveDeepHoles/Sanity.lean": "a9685ef90e3d5dbd3f0bb0a5b45f666e05ee80f1b571c61e7ad41f2a289848be",
+    "EllipticCurveDeepHoles/StrictAndAsymp.lean": "8f5894bf8e928aec918eb4cdd6e6c67aa3ff0765235a529c9503e51cce03c09d",
+    "EllipticCurveDeepHoles/Syndrome.lean": "2a95816be81244425db206fba6c0e374f9fc1777d100be1518d6f15c0a72a5c3",
+    "EllipticCurveDeepHoles/TernaryWitness.lean": "d259ffc860366682422d7448957f5182d02f61fa23d835406ce5d1336c941dbe",
+    "EllipticCurveDeepHoles/Verify.lean": "bf1227b4124b2d015c45d243e12cff331e5ccf4a19ea47d5b48334d8d4545e05"
+  },
+  "inputs_sha256": {
+    "EllipticCurveDeepHoles/Verify.lean": "bf1227b4124b2d015c45d243e12cff331e5ccf4a19ea47d5b48334d8d4545e05",
+    "EllipticCurveDeepHoles.lean": "1c16d8a7db19822b1da05360b56ec53b0cfb6ed04702db036e886943e032383c",
+    "EllipticCurveDeepHoles/Defs.lean": "7ab343bebd992378020dde3a18cd5af210696cecab9675de898164caf3c6e7f4",
+    "EllipticCurveDeepHoles/DimTwo.lean": "e42498cf0ec9a4eac3b2dcbb22c58bbd5e43807ea861c2869989221f1fce143d",
+    "EllipticCurveDeepHoles/QuarticFormula.lean": "c0ef4d55a2ae3d9ef6d45e2cd54234f4c9e5ed18521db9ab48a6598ce72ce4a4",
+    "EllipticCurveDeepHoles/StrictAndAsymp.lean": "8f5894bf8e928aec918eb4cdd6e6c67aa3ff0765235a529c9503e51cce03c09d",
+    "EllipticCurveDeepHoles/Syndrome.lean": "2a95816be81244425db206fba6c0e374f9fc1777d100be1518d6f15c0a72a5c3",
+    "EllipticCurveDeepHoles/TernaryWitness.lean": "d259ffc860366682422d7448957f5182d02f61fa23d835406ce5d1336c941dbe",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "663533f39525c82d8d86b2de2a586bc28e96fa8e88e6270c959974d4d9414f73"
+  },
+  "per_file_code_signatures": {
+    "EllipticCurveDeepHoles.lean": {
+      "code_sha256": "b4d8446960fc8f1b1a3b6330e77d616d4cfb85cec829dc83f5d594f88b827597",
+      "code_lines": 7,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EllipticCurveDeepHoles/Defs.lean": {
+      "code_sha256": "b572ef5d7a77540c3740b9b50e81958a20235a7747c01fd6f23ddb4c0f6f85b2",
+      "code_lines": 141,
+      "doc_slots": [
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EllipticCurveDeepHoles/DimTwo.lean": {
+      "code_sha256": "4f82c2d3148f727cd6970fd346962920a6dd606b29a3b2e78fb4245a8dd203fc",
+      "code_lines": 938,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          865,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EllipticCurveDeepHoles/QuarticFormula.lean": {
+      "code_sha256": "a179f7960ba09ef3f86755f3eb8d68fe7650bb44536142e1d3ef6689a5d5105d",
+      "code_lines": 1194,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          476,
+          false,
+          "decl_doc"
+        ],
+        [
+          684,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EllipticCurveDeepHoles/Sanity.lean": {
+      "code_sha256": "a3978459675f52ef51b0748620e055eafcaf764a9d04b60feb68c2844cf372b8",
+      "code_lines": 1050,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          669,
+          false,
+          "decl_doc"
+        ],
+        [
+          678,
+          false,
+          "decl_doc"
+        ],
+        [
+          725,
+          false,
+          "decl_doc"
+        ],
+        [
+          770,
+          false,
+          "decl_doc"
+        ],
+        [
+          779,
+          false,
+          "mod_doc"
+        ],
+        [
+          888,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EllipticCurveDeepHoles/StrictAndAsymp.lean": {
+      "code_sha256": "954f78a6c8e9bfe8f30571d2daffda30c1ec9bc4c68dbca4e2b867736d5f6f63",
+      "code_lines": 725,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          363,
+          false,
+          "decl_doc"
+        ],
+        [
+          550,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EllipticCurveDeepHoles/Syndrome.lean": {
+      "code_sha256": "89d9dccdb5c4523b6cc3d9b55ac4f46bdab4ba685881e4c5f6c0ce916ee3c731",
+      "code_lines": 862,
+      "doc_slots": [
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          465,
+          false,
+          "decl_doc"
+        ],
+        [
+          650,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EllipticCurveDeepHoles/TernaryWitness.lean": {
+      "code_sha256": "0214bbdf868397d501d0b5ce8751c920eb902f8fbdb206f3d1557b25054cb65d",
+      "code_lines": 346,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          278,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "EllipticCurveDeepHoles/Verify.lean": {
+      "code_sha256": "8c4ee2b5563d9ec8205a9427659dc4734fa1a15bca5193ddb8395c5ca8be8714",
+      "code_lines": 152,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "663533f39525c82d8d86b2de2a586bc28e96fa8e88e6270c959974d4d9414f73",
+    "lakefile.toml": "8f55c0814e28809b58bf2871f0fb01d3ce9489772331ce5288c4a6df0a22593c"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "EllipticCurveDeepHoles.Sanity.sanity_avoidingPointsR4_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_signFamily_neg",
+      "EllipticCurveDeepHoles.Sanity.instantiation_C4_and_C5",
+      "EllipticCurveDeepHoles.Sanity.sanity_pairedAbscissas_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_commonEndpointCount_aff",
+      "EllipticCurveDeepHoles.Sanity.sanity_ternaryCoords_aff",
+      "EllipticCurveDeepHoles.Sanity.sanity_allPoints",
+      "EllipticCurveDeepHoles.Sanity.sanity_quarticBase",
+      "EllipticCurveDeepHoles.Sanity.instantiation_C1",
+      "EllipticCurveDeepHoles.Sanity.sanity_proposedWords_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_totalSum_aff",
+      "EllipticCurveDeepHoles.Sanity.sanity_deepHoles_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_projAll_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_allPoints_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_colVec_aff",
+      "EllipticCurveDeepHoles.Sanity.sanity_quarticTwiceCorrection_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_CoplanarQuadrupleCriterion_aff",
+      "EllipticCurveDeepHoles.Sanity.sanity_avoidingPointsR3_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_toPoint_neg",
+      "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_M4_gt_one",
+      "EllipticCurveDeepHoles.Sanity.sanity_quarticFormula_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_coveringRadius_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_totalSum_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_commonEndpointCount_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_pairSumCount_aff",
+      "EllipticCurveDeepHoles.Sanity.sanity_affinePoints_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_pairedAbscissas",
+      "EllipticCurveDeepHoles.Sanity.sanity_ternaryCurve_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_ternaryCoords_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_affinePoints",
+      "EllipticCurveDeepHoles.Sanity.instantiation_C3",
+      "EllipticCurveDeepHoles.Sanity.sanity_ternaryWitness_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_projAll_aff",
+      "EllipticCurveDeepHoles.Sanity.sanity_colProjSet_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_quarticBase_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_hasse_ternary",
+      "EllipticCurveDeepHoles.Sanity.sanity_onSecantLine_neg",
+      "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_M4_uniform_asymptotic",
+      "EllipticCurveDeepHoles.Sanity.sanity_CoplanarQuadrupleCriterion_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_IsDeepHole_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_signWord_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_AffinePt_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_codeDist_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_onSecantLine_aff",
+      "EllipticCurveDeepHoles.Sanity.instantiation_C6_and_C7",
+      "EllipticCurveDeepHoles.Sanity.sanity_codeC2_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_quarticBundleCorrection_aff",
+      "EllipticCurveDeepHoles.Sanity.sanity_codeDist_and_deepHole",
+      "EllipticCurveDeepHoles.Sanity.witness_redundancy_three_deep_holes_and_strictness",
+      "EllipticCurveDeepHoles.Sanity.sanity_codeC3_neg",
+      "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_M4_exact_group_formula",
+      "EllipticCurveDeepHoles.Sanity.sanity_pairSumCount_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_colProjSet_aff",
+      "EllipticCurveDeepHoles.Sanity.sanity_HasseBound_neg",
+      "EllipticCurveDeepHoles.Sanity.sanity_quarticBundleCorrection_neg",
+      "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_deep_holes_characterization",
+      "EllipticCurveDeepHoles.Sanity.witness_dim2_deep_holes_and_sign_family",
+      "EllipticCurveDeepHoles.Sanity.sanity_colVec_neg"
+    ],
+    "nonvacuous_witnesses": 6,
+    "positive_tests": 20,
+    "negative_tests": 32,
+    "errors": []
+  },
+  "declarations_verified": 75,
+  "axioms_stdout_sha256": "65136dad8bcf5ebfc7a9eb934c08a5a2250409e0f4e910fea740365ce84a234f",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "EllipticCurveDeepHoles.affinePt_eq_cubic": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K) [W.IsCharNeTwoNF]   (P : EllipticCurveDeepHoles.AffinePt W),   Eq (instHPow.hPow P.val.snd 2)     (instHAdd.hAdd       (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow P.val.fst 3) (instHMul.hMul W.a₂ (instHPow.hPow P.val.fst 2)))         (instHMul.hMul W.a₄ P.val.fst))       W.a₆)",
+      "EllipticCurveDeepHoles.card_affinePt_le_two_mul_q": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [DecidableEq K] (W : WeierstrassCurve K) [W.IsCharNeTwoNF],   instLENat.le (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (instHMul.hMul 2 (Fintype.card K))",
+      "EllipticCurveDeepHoles.card_allPoints": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K) [inst_2 : W.IsElliptic],   Eq (EllipticCurveDeepHoles.allPoints W).card (instHAdd.hAdd (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) 1)",
+      "EllipticCurveDeepHoles.card_double_eq_le_four": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] [W.IsCharNeTwoNF] (B : W.toAffine.Point),       instLENat.le (Finset.filter (fun P => Eq (instHAdd.hAdd P P) B) (EllipticCurveDeepHoles.allPoints W)).card 4",
+      "EllipticCurveDeepHoles.card_fiber_le_two": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (W : WeierstrassCurve K)   [W.IsCharNeTwoNF] (x : K), instLENat.le (Finset.filter (fun P => Eq P.val.fst x) Finset.univ).card 2",
+      "EllipticCurveDeepHoles.card_ker_mulVecLin": "∀ {r : Nat} {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [DecidableEq ι] [inst_2 : Field K] [inst_3 : Fintype K]   [DecidableEq K],   instLENat.le r (Fintype.card ι) →     ∀ (H : Matrix (Fin r) ι K),       Function.Surjective H.mulVec →         And           (Eq (Module.finrank K (Subtype fun x => SetLike.instMembership.mem H.mulVecLin.ker x))             (instHSub.hSub (Fintype.card ι) r))           (Eq (Nat.card (Subtype fun x => SetLike.instMembership.mem H.mulVecLin.ker x))             (instHPow.hPow (Fintype.card K) (instHSub.hSub (Fintype.card ι) r)))",
+      "EllipticCurveDeepHoles.card_nonInv_bounds": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] [W.IsCharNeTwoNF],       have NonInv :=         Finset.filter (fun A => Ne (instHAdd.hAdd A A) (EllipticCurveDeepHoles.totalSum W))           (EllipticCurveDeepHoles.allPoints W);       have Inv :=         Finset.filter (fun A => Eq (instHAdd.hAdd A A) (EllipticCurveDeepHoles.totalSum W))           (EllipticCurveDeepHoles.allPoints W);       And (instLENat.le Inv.card 4)         (Eq (instHAdd.hAdd NonInv.card Inv.card) (instHAdd.hAdd (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) 1))",
+      "EllipticCurveDeepHoles.card_projAll": "∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] (r : Nat),   Eq (EllipticCurveDeepHoles.projAll K r).card ((Finset.range r).sum fun i => instHPow.hPow (Fintype.card K) i)",
+      "EllipticCurveDeepHoles.card_proposedWords_C2_C3": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF],       instLENat.le (instHAdd.hAdd (Fintype.card K) 3) (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) →         Eq           (EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W)               (EllipticCurveDeepHoles.codeC3 W)).card           (instHMul.hMul (instHSub.hSub (Fintype.card K) 1) (instHPow.hPow (Fintype.card K) 2))",
+      "EllipticCurveDeepHoles.card_proposedWords_codim_one": "∀ {r : Nat} {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field K]   [inst_3 : Fintype K] [inst_4 : DecidableEq K],   instLENat.le r (Fintype.card ι) →     ∀ (H : Matrix (Fin r) ι K),       Function.Surjective H.mulVec →         ∀ (Cext : Submodule K (ι → K)),           Submodule.instPartialOrder.le H.mulVecLin.ker Cext →             Eq (Module.finrank K (Subtype fun x => SetLike.instMembership.mem Cext x))                 (instHAdd.hAdd (Module.finrank K (Subtype fun x => SetLike.instMembership.mem H.mulVecLin.ker x)) 1) →               Eq (EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext).card                 (instHMul.hMul (instHSub.hSub (Fintype.card K) 1)                   (instHPow.hPow (Fintype.card K) (instHSub.hSub (Fintype.card ι) r)))",
+      "EllipticCurveDeepHoles.card_signFamily": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF],       instLENat.le (instHAdd.hAdd (Fintype.card K) 3) (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) →         Eq (EllipticCurveDeepHoles.signFamily W).card           (instHMul.hMul             (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub (EllipticCurveDeepHoles.pairedAbscissas W).card 1))               (instHSub.hSub (Fintype.card K) 1))             (instHPow.hPow (Fintype.card K) 2))",
+      "EllipticCurveDeepHoles.card_twoTorsion_le_four": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] [W.IsCharNeTwoNF],       instLENat.le (Finset.filter (fun P => Eq (instHAdd.hAdd P P) 0) (EllipticCurveDeepHoles.allPoints W)).card 4",
+      "EllipticCurveDeepHoles.card_words_mapping_to_projSet": "∀ {r : Nat} {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field K]   [inst_3 : Fintype K] [DecidableEq K],   instLENat.le r (Fintype.card ι) →     ∀ (H : Matrix (Fin r) ι K),       Function.Surjective H.mulVec →         ∀ (S : Finset (Projectivization K (Fin r → K))),           Eq             (Finset.filter                 (fun w => Exists fun hv => SetLike.instMembership.mem S (Projectivization.mk K (H.mulVec w) hv))                 Finset.univ).card             (instHMul.hMul (instHMul.hMul S.card (instHSub.hSub (Fintype.card K) 1))               (instHPow.hPow (Fintype.card K) (instHSub.hSub (Fintype.card ι) r)))",
+      "EllipticCurveDeepHoles.card_zeroY_le_three": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (W : WeierstrassCurve K)   [W.IsCharNeTwoNF], instLENat.le (Finset.filter (fun P => Eq P.val.snd 0) Finset.univ).card 3",
+      "EllipticCurveDeepHoles.codeDist_add_mem": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K] [inst_2 : DecidableEq K] {C : Submodule K (ι → K)}   {w c : ι → K},   SetLike.instMembership.mem C c →     Eq (EllipticCurveDeepHoles.codeDist C (instHAdd.hAdd w c)) (EllipticCurveDeepHoles.codeDist C w)",
+      "EllipticCurveDeepHoles.codeDist_codeC2_le": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF],       instLENat.le (instHAdd.hAdd (Fintype.card K) 3) (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) →         ∀ (w : EllipticCurveDeepHoles.AffinePt W → K),           instLENat.le (EllipticCurveDeepHoles.codeDist (EllipticCurveDeepHoles.codeC2 W) w)             (instHSub.hSub (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) 3)",
+      "EllipticCurveDeepHoles.codeDist_ker_le_one_iff": "∀ {r : Nat} {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [DecidableEq ι] [inst_2 : Field K] [inst_3 : DecidableEq K]   (H : Matrix (Fin r) ι K) (w : ι → K),   Iff (instLENat.le (EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w) 1)     (Or (Eq (H.mulVec w) 0)       (Exists fun P => Exists fun a => Eq (H.mulVec w) (instHSMul.hSMul a (EllipticCurveDeepHoles.colVec H P))))",
+      "EllipticCurveDeepHoles.codeDist_ker_le_three_of_span": "∀ {r : Nat} {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [DecidableEq ι] [inst_2 : Field K] [inst_3 : DecidableEq K]   (H : Matrix (Fin r) ι K) (w : ι → K) {P Q R : ι} {a b c : K},   Eq (H.mulVec w)       (instHAdd.hAdd         (instHAdd.hAdd (instHSMul.hSMul a (EllipticCurveDeepHoles.colVec H P))           (instHSMul.hSMul b (EllipticCurveDeepHoles.colVec H Q)))         (instHSMul.hSMul c (EllipticCurveDeepHoles.colVec H R))) →     instLENat.le (EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w) 3",
+      "EllipticCurveDeepHoles.codeDist_ker_le_two_iff": "∀ {r : Nat} {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [DecidableEq ι] [inst_2 : Field K]   [inst_3 : DecidableEq K],   instLENat.le 2 (Fintype.card ι) →     ∀ (H : Matrix (Fin r) ι K) (w : ι → K),       Iff (instLENat.le (EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w) 2)         (Exists fun P =>           Exists fun Q =>             Exists fun a =>               Exists fun b =>                 And (Ne P Q)                   (Eq (H.mulVec w)                     (instHAdd.hAdd (instHSMul.hSMul a (EllipticCurveDeepHoles.colVec H P))                       (instHSMul.hSMul b (EllipticCurveDeepHoles.colVec H Q)))))",
+      "EllipticCurveDeepHoles.codeDist_le_coveringRadius": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : Fintype K]   [inst_4 : DecidableEq K] (C : Submodule K (ι → K)) (w : ι → K),   instLENat.le (EllipticCurveDeepHoles.codeDist C w) (EllipticCurveDeepHoles.coveringRadius C)",
+      "EllipticCurveDeepHoles.codeDist_le_iff": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K] [inst_2 : DecidableEq K] {C : Submodule K (ι → K)}   {w : ι → K} {d : Nat},   Iff (instLENat.le (EllipticCurveDeepHoles.codeDist C w) d)     (Exists fun c => And (SetLike.instMembership.mem C c) (instLENat.le (hammingDist w c) d))",
+      "EllipticCurveDeepHoles.codeDist_le_of_mem": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K] [inst_2 : DecidableEq K] {C : Submodule K (ι → K)}   {w c : ι → K}, SetLike.instMembership.mem C c → instLENat.le (EllipticCurveDeepHoles.codeDist C w) (hammingDist w c)",
+      "EllipticCurveDeepHoles.codeDist_nonempty": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K] [inst_2 : DecidableEq K] (C : Submodule K (ι → K))   (w : ι → K),   (Set.ofPred fun d => Exists fun c => And (SetLike.instMembership.mem C c) (Eq (hammingDist w c) d)).Nonempty",
+      "EllipticCurveDeepHoles.codeDist_smul": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K] [inst_2 : DecidableEq K] {C : Submodule K (ι → K)}   {a : K},   Ne a 0 →     ∀ (w : ι → K), Eq (EllipticCurveDeepHoles.codeDist C (instHSMul.hSMul a w)) (EllipticCurveDeepHoles.codeDist C w)",
+      "EllipticCurveDeepHoles.commonEndpointCount_le_mul": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (W : WeierstrassCurve K)   [inst_3 : W.IsElliptic] {A B : W.toAffine.Point},   Ne A B →     instLENat.le (EllipticCurveDeepHoles.commonEndpointCount W A B)       (instHMul.hMul (EllipticCurveDeepHoles.pairSumCount W A) (EllipticCurveDeepHoles.pairSumCount W B))",
+      "EllipticCurveDeepHoles.commonEndpointCount_le_n": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (W : WeierstrassCurve K)   [inst_3 : W.IsElliptic] (A B : W.toAffine.Point),   instLENat.le (EllipticCurveDeepHoles.commonEndpointCount W A B) (Fintype.card (EllipticCurveDeepHoles.AffinePt W))",
+      "EllipticCurveDeepHoles.coveringRadius_eq_of_bounds": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : Fintype K]   [inst_4 : DecidableEq K] {C : Submodule K (ι → K)} {ρ : Nat},   (∀ (w : ι → K), instLENat.le (EllipticCurveDeepHoles.codeDist C w) ρ) →     (Exists fun w => instLENat.le ρ (EllipticCurveDeepHoles.codeDist C w)) →       Eq (EllipticCurveDeepHoles.coveringRadius C) ρ",
+      "EllipticCurveDeepHoles.coveringRadius_le_iff": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : Fintype K]   [inst_4 : DecidableEq K] {C : Submodule K (ι → K)} {ρ : Nat},   Iff (instLENat.le (EllipticCurveDeepHoles.coveringRadius C) ρ)     (∀ (w : ι → K), instLENat.le (EllipticCurveDeepHoles.codeDist C w) ρ)",
+      "EllipticCurveDeepHoles.cubic_poly_roots_le_three": "∀ {K : Type u_1} [inst : Field K] (c a₂ a₄ a₆ d₀ d₁ : K),   Ne c 0 →     have F :=       instHSub.hSub         (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C (instHPow.hPow c 2))           (instHAdd.hAdd             (instHAdd.hAdd               (instHAdd.hAdd (instHPow.hPow Polynomial.X 3)                 (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C a₂) (instHPow.hPow Polynomial.X 2)))               (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C a₄) Polynomial.X))             (RingHom.instFunLike.coe Polynomial.C a₆)))         (instHPow.hPow           (instHAdd.hAdd (RingHom.instFunLike.coe Polynomial.C d₀)             (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C d₁) Polynomial.X))           2);     And (Ne F 0) (instLENat.le F.natDegree 3)",
+      "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF],       instLENat.le (instHAdd.hAdd (Fintype.card K) 3) (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) →         And (instLENat.le 2 (EllipticCurveDeepHoles.pairedAbscissas W).card)           (And             (Eq (EllipticCurveDeepHoles.coveringRadius (EllipticCurveDeepHoles.codeC2 W))               (instHSub.hSub (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) 3))             (And               (Finset.instPartialOrder.le (EllipticCurveDeepHoles.signFamily W)                 (EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.codeC2 W)))               (And                 (Eq (EllipticCurveDeepHoles.signFamily W).card                   (instHMul.hMul                     (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub (EllipticCurveDeepHoles.pairedAbscissas W).card 1))                       (instHSub.hSub (Fintype.card K) 1))                     (instHPow.hPow (Fintype.card K) 2)))                 (And                   (Eq                     (EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W)                       (EllipticCurveDeepHoles.codeC3 W))                     (Finset.filter                       (fun w =>                         Exists fun a =>                           Exists fun b =>                             Exists fun c =>                               Exists fun s0 =>                                 And (Ne c 0)                                   (Eq w                                     (EllipticCurveDeepHoles.signWord W a b c fun x =>                                       ite (SetLike.instMembership.mem (EllipticCurveDeepHoles.pairedAbscissas W) x) s0                                         Bool.true)))                       (EllipticCurveDeepHoles.signFamily W)))                   (And                     (Eq                       (EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W)                           (EllipticCurveDeepHoles.codeC3 W)).card                       (instHMul.hMul (instHSub.hSub (Fintype.card K) 1) (instHPow.hPow (Fintype.card K) 2)))                     (And                       (instLENat.le                         (instHMul.hMul                           (instHMul.hMul                             (instHSub.hSub                               (instHPow.hPow 2 (instHSub.hSub (EllipticCurveDeepHoles.pairedAbscissas W).card 1)) 1)                             (instHSub.hSub (Fintype.card K) 1))                           (instHPow.hPow (Fintype.card K) 2))                         (Finset.instSDiff.sdiff (EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.codeC2 W))                             (EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W)                               (EllipticCurveDeepHoles.codeC3 W))).card)                       (instLTNat.lt 0                         (Finset.instSDiff.sdiff (EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.codeC2 W))                             (EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W)                               (EllipticCurveDeepHoles.codeC3 W))).card)))))))",
+      "EllipticCurveDeepHoles.equation_charNeTwo_iff": "∀ {K : Type u_1} [inst : Field K] (W : WeierstrassCurve K) [W.IsCharNeTwoNF] (x y : K),   Iff (W.toAffine.Equation x y)     (Eq (instHPow.hPow y 2)       (instHAdd.hAdd         (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow x 3) (instHMul.hMul W.a₂ (instHPow.hPow x 2)))           (instHMul.hMul W.a₄ x))         W.a₆))",
+      "EllipticCurveDeepHoles.exists_mem_codeDist": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K] [inst_2 : DecidableEq K] (C : Submodule K (ι → K))   (w : ι → K),   Exists fun c => And (SetLike.instMembership.mem C c) (Eq (hammingDist w c) (EllipticCurveDeepHoles.codeDist C w))",
+      "EllipticCurveDeepHoles.exists_span_two_in_dim_three": "∀ {K : Type u_1} {V : Type u_2} [inst : Field K] [inst_1 : Fintype K] [DecidableEq K] [inst_3 : AddCommGroup V]   [inst_4 : Module K V],   Eq (Module.finrank K V) 3 →     ∀ {ι : Type u_3} [inst_5 : Fintype ι] [DecidableEq ι],       instLTNat.lt (instHAdd.hAdd (Fintype.card K) 1) (Fintype.card ι) →         ∀ (f : ι → V),           (∀ (P Q : ι), Ne P Q → LinearIndependent K (Matrix.vecCons (f P) (Matrix.vecCons (f Q) Matrix.vecEmpty))) →             ∀ (v : V),               Exists fun P =>                 Exists fun Q =>                   Exists fun a =>                     Exists fun b =>                       And (Ne P Q) (Eq v (instHAdd.hAdd (instHSMul.hSMul a (f P)) (instHSMul.hSMul b (f Q))))",
+      "EllipticCurveDeepHoles.fiber_eq_or_neg": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K) [inst_2 : W.IsCharNeTwoNF]   {P Q : EllipticCurveDeepHoles.AffinePt W},   Eq Q.val.fst P.val.fst → Or (Eq Q P) (Eq Q (EllipticCurveDeepHoles.negAffinePt W P))",
+      "EllipticCurveDeepHoles.fiber_y_eq_or_neg": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K) [W.IsCharNeTwoNF]   {P Q : EllipticCurveDeepHoles.AffinePt W},   Eq Q.val.fst P.val.fst →     Or (Eq Q.val.snd P.val.snd) (Eq Q.val.snd (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg P.val.snd))",
+      "EllipticCurveDeepHoles.hammingDist_add_right": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K] [inst_2 : DecidableEq K] (u v c : ι → K),   Eq (hammingDist (instHAdd.hAdd u c) (instHAdd.hAdd v c)) (hammingDist u v)",
+      "EllipticCurveDeepHoles.hammingDist_eq_card_sub_agree": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [Field K] [inst_2 : DecidableEq K] (u v : ι → K),   Eq (instHAdd.hAdd (hammingDist u v) (Finset.filter (fun i => Eq (u i) (v i)) Finset.univ).card) (Fintype.card ι)",
+      "EllipticCurveDeepHoles.hammingDist_smul": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K] [inst_2 : DecidableEq K] {a : K},   Ne a 0 → ∀ (u v : ι → K), Eq (hammingDist (instHSMul.hSMul a u) (instHSMul.hSMul a v)) (hammingDist u v)",
+      "EllipticCurveDeepHoles.le_codeDist_iff": "∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K] [inst_2 : DecidableEq K] {C : Submodule K (ι → K)}   {w : ι → K} {d : Nat},   Iff (instLENat.le d (EllipticCurveDeepHoles.codeDist C w))     (∀ (c : ι → K), SetLike.instMembership.mem C c → instLENat.le d (hammingDist w c))",
+      "EllipticCurveDeepHoles.mem_affinePoints_iff": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K) (p : Prod K K),   Iff (SetLike.instMembership.mem (EllipticCurveDeepHoles.affinePoints W) p) (W.toAffine.Equation p.fst p.snd)",
+      "EllipticCurveDeepHoles.mem_allPoints": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K) [inst_2 : W.IsElliptic]   (x : W.toAffine.Point), SetLike.instMembership.mem (EllipticCurveDeepHoles.allPoints W) x",
+      "EllipticCurveDeepHoles.mem_codeC2_iff": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K)   (c : EllipticCurveDeepHoles.AffinePt W → K),   Iff (SetLike.instMembership.mem (EllipticCurveDeepHoles.codeC2 W) c)     (Exists fun a => Exists fun b => Eq c fun P => instHAdd.hAdd a (instHMul.hMul b P.val.fst))",
+      "EllipticCurveDeepHoles.mem_codeC3_iff": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K)   (w : EllipticCurveDeepHoles.AffinePt W → K),   Iff (SetLike.instMembership.mem (EllipticCurveDeepHoles.codeC3 W) w)     (Exists fun a =>       Exists fun b =>         Exists fun c =>           Eq w fun P => instHAdd.hAdd (instHAdd.hAdd a (instHMul.hMul b P.val.fst)) (instHMul.hMul c P.val.snd))",
+      "EllipticCurveDeepHoles.mem_pairedAbscissas_iff": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF] (x : K),       Iff (SetLike.instMembership.mem (EllipticCurveDeepHoles.pairedAbscissas W) x)         (Exists fun P => And (Eq P.val.fst x) (Ne P.val.snd 0))",
+      "EllipticCurveDeepHoles.mem_pairedAbscissas_of_y_ne_zero": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF] {P : EllipticCurveDeepHoles.AffinePt W},       Ne P.val.snd 0 → SetLike.instMembership.mem (EllipticCurveDeepHoles.pairedAbscissas W) P.val.fst",
+      "EllipticCurveDeepHoles.mem_projAll": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] {r : Nat} (p : Projectivization K (Fin r → K)),   SetLike.instMembership.mem (EllipticCurveDeepHoles.projAll K r) p",
+      "EllipticCurveDeepHoles.mulVec_single": "∀ {r : Nat} {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Field K]   (H : Matrix (Fin r) ι K) (P : ι) (a : K),   Eq (H.mulVec (Pi.single P a)) (instHSMul.hSMul a (EllipticCurveDeepHoles.colVec H P))",
+      "EllipticCurveDeepHoles.n_sub_five_le_two_mul_pairSumCount": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] [W.IsCharNeTwoNF] (A : W.toAffine.Point),       instLENat.le (Fintype.card (EllipticCurveDeepHoles.AffinePt W))         (instHAdd.hAdd (instHMul.hMul 2 (EllipticCurveDeepHoles.pairSumCount W A)) 5)",
+      "EllipticCurveDeepHoles.neg_toPoint_eq": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K) [inst_2 : W.IsElliptic]   [inst_3 : W.IsCharNeTwoNF] (P : EllipticCurveDeepHoles.AffinePt W),   Eq (WeierstrassCurve.Affine.Point.instNeg.neg (EllipticCurveDeepHoles.toPoint W P))     (EllipticCurveDeepHoles.toPoint W (EllipticCurveDeepHoles.negAffinePt W P))",
+      "EllipticCurveDeepHoles.odd_card_field": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [DecidableEq K], Ne 2 0 → Odd (Fintype.card K)",
+      "EllipticCurveDeepHoles.proposedWords_eq_const_sign": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF],       instLENat.le (instHAdd.hAdd (Fintype.card K) 3) (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) →         Eq (EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W) (EllipticCurveDeepHoles.codeC3 W))           (Finset.filter             (fun w =>               Exists fun a =>                 Exists fun b =>                   Exists fun c =>                     Exists fun s0 =>                       And (Ne c 0)                         (Eq w                           (EllipticCurveDeepHoles.signWord W a b c fun x =>                             ite (SetLike.instMembership.mem (EllipticCurveDeepHoles.pairedAbscissas W) x) s0                               Bool.true)))             (EllipticCurveDeepHoles.signFamily W))",
+      "EllipticCurveDeepHoles.quarticBundleCorrection_nonneg": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (W : WeierstrassCurve K)   [inst_3 : W.IsElliptic], Int.instLEInt.le 0 (EllipticCurveDeepHoles.quarticBundleCorrection W)",
+      "EllipticCurveDeepHoles.quarticTwiceCorrection_nonneg": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (W : WeierstrassCurve K)   [inst_3 : W.IsElliptic], Int.instLEInt.le 0 (EllipticCurveDeepHoles.quarticTwiceCorrection W)",
+      "EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (W : WeierstrassCurve K)   [inst_3 : W.IsElliptic],   instLENat.le 3 (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) →     ∀ (H : Matrix (Fin 4) (EllipticCurveDeepHoles.AffinePt W) K),       (∀ (P Q R : EllipticCurveDeepHoles.AffinePt W),           Eq (Finset.instInsert.insert P (Finset.instInsert.insert Q (Finset.instSingleton.singleton R))).card 3 →             LinearIndependent K               (Matrix.vecCons (EllipticCurveDeepHoles.colVec H P)                 (Matrix.vecCons (EllipticCurveDeepHoles.colVec H Q)                   (Matrix.vecCons (EllipticCurveDeepHoles.colVec H R) Matrix.vecEmpty)))) →         EllipticCurveDeepHoles.CoplanarQuadrupleCriterion W H →           And (Int.instDvd.dvd 2 (EllipticCurveDeepHoles.quarticTwiceCorrection W))             (Eq (EllipticCurveDeepHoles.avoidingPointsR4 H).card.cast (EllipticCurveDeepHoles.quarticFormula W))",
+      "EllipticCurveDeepHoles.redundancy_four_M4_gt_one": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] [W.IsCharNeTwoNF],       instLENat.le (instHAdd.hAdd (Fintype.card K) 3) (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) →         EllipticCurveDeepHoles.HasseBound W → Int.instLTInt.lt 1 (EllipticCurveDeepHoles.quarticFormula W)",
+      "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] [W.IsCharNeTwoNF],       instLENat.le (instHAdd.hAdd (Fintype.card K) 3) (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) →         EllipticCurveDeepHoles.HasseBound W →           Real.instLE.le             (abs               (instHSub.hSub (EllipticCurveDeepHoles.quarticFormula W).cast                 (instHMul.hMul (5 / 8) (instHPow.hPow (Fintype.card K).cast 3))))             (instHMul.hMul 16 (instHPow.hPow (Fintype.card K).cast (5 / 2)))",
+      "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF],       instLENat.le (instHAdd.hAdd (Fintype.card K) 3) (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) →         ∀ (H : Matrix (Fin 4) (EllipticCurveDeepHoles.AffinePt W) K),           Function.Surjective H.mulVec →             (∀ (P Q R : EllipticCurveDeepHoles.AffinePt W),                 Eq (Finset.instInsert.insert P (Finset.instInsert.insert Q (Finset.instSingleton.singleton R))).card 3 →                   LinearIndependent K                     (Matrix.vecCons (EllipticCurveDeepHoles.colVec H P)                       (Matrix.vecCons (EllipticCurveDeepHoles.colVec H Q)                         (Matrix.vecCons (EllipticCurveDeepHoles.colVec H R) Matrix.vecEmpty)))) →               ∀ (Cext : Submodule K (EllipticCurveDeepHoles.AffinePt W → K)),                 Submodule.instPartialOrder.le H.mulVecLin.ker Cext →                   Eq (Module.finrank K (Subtype fun x => SetLike.instMembership.mem Cext x))                       (instHAdd.hAdd (Module.finrank K (Subtype fun x => SetLike.instMembership.mem H.mulVecLin.ker x))                         1) →                     (∀ (w : EllipticCurveDeepHoles.AffinePt W → K),                         SetLike.instMembership.mem Cext w →                           Not (SetLike.instMembership.mem H.mulVecLin.ker w) →                             instLENat.le 3 (EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w)) →                       And (Eq (EllipticCurveDeepHoles.coveringRadius H.mulVecLin.ker) 3)                         (And                           (∀ (w : EllipticCurveDeepHoles.AffinePt W → K),                             Iff (EllipticCurveDeepHoles.IsDeepHole H.mulVecLin.ker w)                               (Exists fun hv =>                                 SetLike.instMembership.mem (EllipticCurveDeepHoles.avoidingPointsR4 H)                                   (Projectivization.mk K (H.mulVec w) hv)))                           (And                             (Finset.instPartialOrder.le (EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext)                               (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker))                             (And                               (Eq (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker).card                                 (instHMul.hMul                                   (instHMul.hMul (EllipticCurveDeepHoles.avoidingPointsR4 H).card                                     (instHSub.hSub (Fintype.card K) 1))                                   (instHPow.hPow (Fintype.card K)                                     (instHSub.hSub (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) 4))))                               (Eq                                 (Finset.instSDiff.sdiff (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker)                                     (EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext)).card                                 (instHMul.hMul                                   (instHMul.hMul (instHSub.hSub (EllipticCurveDeepHoles.avoidingPointsR4 H).card 1)                                     (instHSub.hSub (Fintype.card K) 1))                                   (instHPow.hPow (Fintype.card K)                                     (instHSub.hSub (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) 4)))))))",
+      "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF],       instLENat.le (instHAdd.hAdd (Fintype.card K) 3) (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) →         ∀ (H : Matrix (Fin 3) (EllipticCurveDeepHoles.AffinePt W) K),           Function.Surjective H.mulVec →             (∀ (P Q : EllipticCurveDeepHoles.AffinePt W),                 Ne P Q →                   LinearIndependent K                     (Matrix.vecCons (EllipticCurveDeepHoles.colVec H P)                       (Matrix.vecCons (EllipticCurveDeepHoles.colVec H Q) Matrix.vecEmpty))) →               ∀ (Cext : Submodule K (EllipticCurveDeepHoles.AffinePt W → K)),                 Submodule.instPartialOrder.le H.mulVecLin.ker Cext →                   Eq (Module.finrank K (Subtype fun x => SetLike.instMembership.mem Cext x))                       (instHAdd.hAdd (Module.finrank K (Subtype fun x => SetLike.instMembership.mem H.mulVecLin.ker x))                         1) →                     (∀ (w : EllipticCurveDeepHoles.AffinePt W → K),                         SetLike.instMembership.mem Cext w →                           Not (SetLike.instMembership.mem H.mulVecLin.ker w) →                             instLENat.le 2 (EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w)) →                       And (Eq (EllipticCurveDeepHoles.coveringRadius H.mulVecLin.ker) 2)                         (And                           (∀ (w : EllipticCurveDeepHoles.AffinePt W → K),                             Iff (EllipticCurveDeepHoles.IsDeepHole H.mulVecLin.ker w)                               (Exists fun hv =>                                 SetLike.instMembership.mem (EllipticCurveDeepHoles.avoidingPointsR3 H)                                   (Projectivization.mk K (H.mulVec w) hv)))                           (And                             (Eq (EllipticCurveDeepHoles.avoidingPointsR3 H).card                               (instHSub.hSub                                 (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow (Fintype.card K) 2) (Fintype.card K)) 1)                                 (Fintype.card (EllipticCurveDeepHoles.AffinePt W))))                             (And (instLTNat.lt 1 (EllipticCurveDeepHoles.avoidingPointsR3 H).card)                               (And                                 (Finset.instPartialOrder.le (EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext)                                   (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker))                                 (And                                   (Eq (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker).card                                     (instHMul.hMul                                       (instHMul.hMul (EllipticCurveDeepHoles.avoidingPointsR3 H).card                                         (instHSub.hSub (Fintype.card K) 1))                                       (instHPow.hPow (Fintype.card K)                                         (instHSub.hSub (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) 3))))                                   (And                                     (Eq                                       (Finset.instSDiff.sdiff (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker)                                           (EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext)).card                                       (instHMul.hMul                                         (instHMul.hMul                                           (instHSub.hSub (EllipticCurveDeepHoles.avoidingPointsR3 H).card 1)                                           (instHSub.hSub (Fintype.card K) 1))                                         (instHPow.hPow (Fintype.card K)                                           (instHSub.hSub (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) 3))))                                     (instLTNat.lt 0                                       (Finset.instSDiff.sdiff (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker)                                           (EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext)).card)))))))",
+      "EllipticCurveDeepHoles.signWord_agree_card_le_three": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (W : WeierstrassCurve K)   [W.IsCharNeTwoNF] (a b c a' b' : K),   Ne c 0 →     ∀ (ε : K → Bool),       instLENat.le         (Finset.filter             (fun P => Eq (EllipticCurveDeepHoles.signWord W a b c ε P) (instHAdd.hAdd a' (instHMul.hMul b' P.val.fst)))             Finset.univ).card         3",
+      "EllipticCurveDeepHoles.signWord_dist_ge": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (W : WeierstrassCurve K)   [W.IsCharNeTwoNF] (a b c : K),   Ne c 0 →     ∀ (ε : K → Bool),       instLENat.le (instHSub.hSub (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) 3)         (EllipticCurveDeepHoles.codeDist (EllipticCurveDeepHoles.codeC2 W) (EllipticCurveDeepHoles.signWord W a b c ε))",
+      "EllipticCurveDeepHoles.signWord_eq_iff": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF],       instLENat.le (instHAdd.hAdd (Fintype.card K) 3) (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) →         ∀ {a₁ b₁ c₁ a₂ b₂ c₂ : K},           Ne c₁ 0 →             Ne c₂ 0 →               ∀ {ε₁ ε₂ : K → Bool},                 (∀ (x : K),                     Not (SetLike.instMembership.mem (EllipticCurveDeepHoles.pairedAbscissas W) x) →                       Eq (ε₁ x) Bool.true) →                   (∀ (x : K),                       Not (SetLike.instMembership.mem (EllipticCurveDeepHoles.pairedAbscissas W) x) →                         Eq (ε₂ x) Bool.true) →                     Iff                       (Eq (EllipticCurveDeepHoles.signWord W a₁ b₁ c₁ ε₁)                         (EllipticCurveDeepHoles.signWord W a₂ b₂ c₂ ε₂))                       (And (Eq a₁ a₂)                         (And (Eq b₁ b₂)                           (Or (And (Eq c₁ c₂) (Eq ε₁ ε₂))                             (And (Eq c₁ (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg c₂))                               (∀ (x : K),                                 SetLike.instMembership.mem (EllipticCurveDeepHoles.pairedAbscissas W) x →                                   Eq (ε₁ x) (ε₂ x).not)))))",
+      "EllipticCurveDeepHoles.ternaryCoords_mem": "∀ (i : Fin 6),   SetLike.instMembership.mem (EllipticCurveDeepHoles.affinePoints EllipticCurveDeepHoles.ternaryCurve)     (EllipticCurveDeepHoles.ternaryCoords i)",
+      "EllipticCurveDeepHoles.ternaryCurve_eq_iff": "∀ (x y : ZMod 3), Iff (EllipticCurveDeepHoles.ternaryCurve.toAffine.Equation x y) (Ne y 0)",
+      "EllipticCurveDeepHoles.ternaryCurve_isElliptic": "EllipticCurveDeepHoles.ternaryCurve.IsElliptic",
+      "EllipticCurveDeepHoles.ternary_card_affinePt": "Eq (Fintype.card (EllipticCurveDeepHoles.AffinePt EllipticCurveDeepHoles.ternaryCurve)) 6",
+      "EllipticCurveDeepHoles.ternary_card_deepHoles": "Eq (EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve)).card 216",
+      "EllipticCurveDeepHoles.ternary_card_pairedAbscissas": "Eq (EllipticCurveDeepHoles.pairedAbscissas EllipticCurveDeepHoles.ternaryCurve).card 3",
+      "EllipticCurveDeepHoles.ternary_dim2_counterexample": "And EllipticCurveDeepHoles.ternaryCurve.IsElliptic   (And EllipticCurveDeepHoles.ternaryCurve.IsCharNeTwoNF     (And (Eq (Fintype.card (EllipticCurveDeepHoles.AffinePt EllipticCurveDeepHoles.ternaryCurve)) 6)       (And         (∀ (i : Fin 6),           Exists fun h =>             Eq (EllipticCurveDeepHoles.ternaryWitness ⟨EllipticCurveDeepHoles.ternaryCoords i, h⟩)               (Matrix.vecCons 2                 (Matrix.vecCons 1                   (Matrix.vecCons 1 (Matrix.vecCons 2 (Matrix.vecCons 1 (Matrix.vecCons 2 Matrix.vecEmpty)))))                 i))         (And           (Eq             (EllipticCurveDeepHoles.coveringRadius (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve))             3)           (And             (Eq               (EllipticCurveDeepHoles.codeDist (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve)                 EllipticCurveDeepHoles.ternaryWitness)               3)             (And               (Not                 (SetLike.instMembership.mem (EllipticCurveDeepHoles.codeC3 EllipticCurveDeepHoles.ternaryCurve)                   EllipticCurveDeepHoles.ternaryWitness))               (And                 (Eq                   (EllipticCurveDeepHoles.deepHoles                       (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve)).card                   216)                 (And                   (Eq                     (EllipticCurveDeepHoles.proposedWords                         (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve)                         (EllipticCurveDeepHoles.codeC3 EllipticCurveDeepHoles.ternaryCurve)).card                     18)                   (And                     (Eq                       (Finset.instSDiff.sdiff                           (EllipticCurveDeepHoles.deepHoles                             (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve))                           (EllipticCurveDeepHoles.proposedWords                             (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve)                             (EllipticCurveDeepHoles.codeC3 EllipticCurveDeepHoles.ternaryCurve))).card                       198)                     (Eq (EllipticCurveDeepHoles.signFamily EllipticCurveDeepHoles.ternaryCurve).card 72))))))))))",
+      "EllipticCurveDeepHoles.three_le_card_field": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [DecidableEq K], Ne 2 0 → instLENat.le 3 (Fintype.card K)",
+      "EllipticCurveDeepHoles.toPoint_injective": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K) [inst_2 : W.IsElliptic],   Function.Injective (EllipticCurveDeepHoles.toPoint W)",
+      "EllipticCurveDeepHoles.toPoint_ne_zero": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K) [inst_2 : W.IsElliptic]   (P : EllipticCurveDeepHoles.AffinePt W), Ne (EllipticCurveDeepHoles.toPoint W P) 0",
+      "EllipticCurveDeepHoles.two_le_card_pairedAbscissas": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF],       instLENat.le (instHAdd.hAdd (Fintype.card K) 3) (Fintype.card (EllipticCurveDeepHoles.AffinePt W)) →         instLENat.le 2 (EllipticCurveDeepHoles.pairedAbscissas W).card",
+      "EllipticCurveDeepHoles.two_mul_pairSumCount_eq_card_good": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (W : WeierstrassCurve K)   [inst_3 : W.IsElliptic] (A : W.toAffine.Point),   Eq (instHMul.hMul 2 (EllipticCurveDeepHoles.pairSumCount W A))     (Finset.filter         (fun P =>           Exists fun Q =>             And (Ne Q P)               (Eq (instHAdd.hAdd (EllipticCurveDeepHoles.toPoint W P) (EllipticCurveDeepHoles.toPoint W Q)) A))         Finset.univ).card",
+      "EllipticCurveDeepHoles.two_mul_pairSumCount_le_n": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (W : WeierstrassCurve K)   [inst_3 : W.IsElliptic] (A : W.toAffine.Point),   instLENat.le (instHMul.hMul 2 (EllipticCurveDeepHoles.pairSumCount W A))     (Fintype.card (EllipticCurveDeepHoles.AffinePt W))",
+      "EllipticCurveDeepHoles.y_eq_zero_of_not_mem_pairedAbscissas": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K],   Ne 2 0 →     ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF] {P : EllipticCurveDeepHoles.AffinePt W},       Not (SetLike.instMembership.mem (EllipticCurveDeepHoles.pairedAbscissas W) P.val.fst) → Eq P.val.snd 0"
+    },
+    "verify_axiom_queries_count": 75,
+    "trusted_definition_surface": [
+      "EllipticCurveDeepHoles.AffinePt (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.CoplanarQuadrupleCriterion (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.HasseBound (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.IsDeepHole (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.affinePoints (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.allPoints (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.avoidingPointsR3 (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.avoidingPointsR4 (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.codeC2 (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.codeC3 (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.codeDist (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.colProjSet (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.colVec (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.commonEndpointCount (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.coveringRadius (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.negAffinePt (EllipticCurveDeepHoles.DimTwo)",
+      "EllipticCurveDeepHoles.negAffinePt._proof_2 (EllipticCurveDeepHoles.DimTwo)",
+      "EllipticCurveDeepHoles.onSecantLine (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.pairSumCount (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.pairedAbscissas (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.projAll (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.projAll._proof_1 (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.quarticBase (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.quarticBundleCorrection (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.quarticFormula (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.quarticTwiceCorrection (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.signFamily (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.signWord (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.ternaryCoords (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.ternaryCoords._proof_1 (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.ternaryCurve (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.ternaryWitness (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.ternaryWitness._proof_1 (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.toPoint (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.toPoint._proof_1 (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.toPoint._proof_2 (EllipticCurveDeepHoles.Defs)",
+      "EllipticCurveDeepHoles.totalSum (EllipticCurveDeepHoles.Defs)"
+    ],
+    "custom_definition_count": 39,
+    "spec_comparator_checked": 39,
+    "spec_comparator_theorems_checked": 7,
+    "spec_comparator_definitions_checked": 32,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K], 2 ≠ 0 → ∀ (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF], Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) → 2 ≤ (EllipticCurveDeepHoles.pairedAbscissas W).card ∧ EllipticCurveDeepHoles.coveringRadius (EllipticCurveDeepHoles.codeC2 W) = Fintype.card (EllipticCurveDeepHoles.AffinePt W) - 3 ∧ EllipticCurveDeepHoles.signFamily W ⊆ EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.codeC2 W) ∧ (EllipticCurveDeepHoles.signFamily W).card = 2 ^ ((EllipticCurveDeepHoles.pairedAbscissas W).card - 1) * (Fintype.card K - 1) * Fintype.card K ^ 2 ∧ EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W) (EllipticCurveDeepHoles.codeC3 W) = {w ∈ EllipticCurveDeepHoles.signFamily W | ∃ (a : K) (b : K) (c : K) (s0 : Bool), c ≠ 0 ∧ w = EllipticCurveDeepHoles.signWord W a b c fun (x : K) => if x ∈ EllipticCurveDeepHoles.pairedAbscissas W then s0 else true} ∧ (EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W) (EllipticCurveDeepHoles.codeC3 W)).card = (Fintype.card K - 1) * Fintype.card K ^ 2 ∧ (2 ^ ((EllipticCurveDeepHoles.pairedAbscissas W).card - 1) - 1) * (Fintype.card K - 1) * Fintype.card K ^ 2 ≤ (EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.codeC2 W) \\ EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W) (EllipticCurveDeepHoles.codeC3 W)).card ∧ 0 < (EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.codeC2 W) \\ EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W) (EllipticCurveDeepHoles.codeC3 W)).card",
+      "EllipticCurveDeepHoles.ternary_dim2_counterexample": "EllipticCurveDeepHoles.ternaryCurve.IsElliptic ∧ EllipticCurveDeepHoles.ternaryCurve.IsCharNeTwoNF ∧ Fintype.card (EllipticCurveDeepHoles.AffinePt EllipticCurveDeepHoles.ternaryCurve) = 6 ∧ (∀ (i : Fin 6), ∃ (h : EllipticCurveDeepHoles.ternaryCoords i ∈ EllipticCurveDeepHoles.affinePoints EllipticCurveDeepHoles.ternaryCurve), EllipticCurveDeepHoles.ternaryWitness ⟨EllipticCurveDeepHoles.ternaryCoords i, h⟩ = ![2, 1, 1, 2, 1, 2] i) ∧ EllipticCurveDeepHoles.coveringRadius (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) = 3 ∧ EllipticCurveDeepHoles.codeDist (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) EllipticCurveDeepHoles.ternaryWitness = 3 ∧ EllipticCurveDeepHoles.ternaryWitness ∉ EllipticCurveDeepHoles.codeC3 EllipticCurveDeepHoles.ternaryCurve ∧ (EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve)).card = 216 ∧ (EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) (EllipticCurveDeepHoles.codeC3 EllipticCurveDeepHoles.ternaryCurve)).card = 18 ∧ (EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) \\ EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) (EllipticCurveDeepHoles.codeC3 EllipticCurveDeepHoles.ternaryCurve)).card = 198 ∧ (EllipticCurveDeepHoles.signFamily EllipticCurveDeepHoles.ternaryCurve).card = 72",
+      "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K], 2 ≠ 0 → ∀ (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF], Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) → ∀ (H : Matrix (Fin 3) (EllipticCurveDeepHoles.AffinePt W) K), Function.Surjective H.mulVec → (∀ (P Q : EllipticCurveDeepHoles.AffinePt W), P ≠ Q → LinearIndependent K ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q]) → ∀ (Cext : Submodule K (EllipticCurveDeepHoles.AffinePt W → K)), H.mulVecLin.ker ≤ Cext → Module.finrank K ↥Cext = Module.finrank K ↥H.mulVecLin.ker + 1 → (∀ w ∈ Cext, w ∉ H.mulVecLin.ker → 2 ≤ EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w) → EllipticCurveDeepHoles.coveringRadius H.mulVecLin.ker = 2 ∧ (∀ (w : EllipticCurveDeepHoles.AffinePt W → K), EllipticCurveDeepHoles.IsDeepHole H.mulVecLin.ker w ↔ ∃ (hv : H.mulVec w ≠ 0), Projectivization.mk K (H.mulVec w) hv ∈ EllipticCurveDeepHoles.avoidingPointsR3 H) ∧ (EllipticCurveDeepHoles.avoidingPointsR3 H).card = Fintype.card K ^ 2 + Fintype.card K + 1 - Fintype.card (EllipticCurveDeepHoles.AffinePt W) ∧ 1 < (EllipticCurveDeepHoles.avoidingPointsR3 H).card ∧ EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext ⊆ EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker ∧ (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker).card = (EllipticCurveDeepHoles.avoidingPointsR3 H).card * (Fintype.card K - 1) * Fintype.card K ^ (Fintype.card (EllipticCurveDeepHoles.AffinePt W) - 3) ∧ (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker \\ EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext).card = ((EllipticCurveDeepHoles.avoidingPointsR3 H).card - 1) * (Fintype.card K - 1) * Fintype.card K ^ (Fintype.card (EllipticCurveDeepHoles.AffinePt W) - 3) ∧ 0 < (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker \\ EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext).card",
+      "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K], 2 ≠ 0 → ∀ (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF], Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) → ∀ (H : Matrix (Fin 4) (EllipticCurveDeepHoles.AffinePt W) K), Function.Surjective H.mulVec → (∀ (P Q R : EllipticCurveDeepHoles.AffinePt W), {P, Q, R}.card = 3 → LinearIndependent K ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q, EllipticCurveDeepHoles.colVec H R]) → ∀ (Cext : Submodule K (EllipticCurveDeepHoles.AffinePt W → K)), H.mulVecLin.ker ≤ Cext → Module.finrank K ↥Cext = Module.finrank K ↥H.mulVecLin.ker + 1 → (∀ w ∈ Cext, w ∉ H.mulVecLin.ker → 3 ≤ EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w) → EllipticCurveDeepHoles.coveringRadius H.mulVecLin.ker = 3 ∧ (∀ (w : EllipticCurveDeepHoles.AffinePt W → K), EllipticCurveDeepHoles.IsDeepHole H.mulVecLin.ker w ↔ ∃ (hv : H.mulVec w ≠ 0), Projectivization.mk K (H.mulVec w) hv ∈ EllipticCurveDeepHoles.avoidingPointsR4 H) ∧ EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext ⊆ EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker ∧ (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker).card = (EllipticCurveDeepHoles.avoidingPointsR4 H).card * (Fintype.card K - 1) * Fintype.card K ^ (Fintype.card (EllipticCurveDeepHoles.AffinePt W) - 4) ∧ (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker \\ EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext).card = ((EllipticCurveDeepHoles.avoidingPointsR4 H).card - 1) * (Fintype.card K - 1) * Fintype.card K ^ (Fintype.card (EllipticCurveDeepHoles.AffinePt W) - 4)",
+      "EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K] (W : WeierstrassCurve K) [inst_3 : W.IsElliptic], 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) → ∀ (H : Matrix (Fin 4) (EllipticCurveDeepHoles.AffinePt W) K), (∀ (P Q R : EllipticCurveDeepHoles.AffinePt W), {P, Q, R}.card = 3 → LinearIndependent K ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q, EllipticCurveDeepHoles.colVec H R]) → EllipticCurveDeepHoles.CoplanarQuadrupleCriterion W H → 2 ∣ EllipticCurveDeepHoles.quarticTwiceCorrection W ∧ ↑(EllipticCurveDeepHoles.avoidingPointsR4 H).card = EllipticCurveDeepHoles.quarticFormula W",
+      "EllipticCurveDeepHoles.redundancy_four_M4_gt_one": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K], 2 ≠ 0 → ∀ (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] [W.IsCharNeTwoNF], Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) → EllipticCurveDeepHoles.HasseBound W → 1 < EllipticCurveDeepHoles.quarticFormula W",
+      "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic": "∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [inst_2 : DecidableEq K], 2 ≠ 0 → ∀ (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] [W.IsCharNeTwoNF], Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) → EllipticCurveDeepHoles.HasseBound W → |↑(EllipticCurveDeepHoles.quarticFormula W) - 5 / 8 * ↑(Fintype.card K) ^ 3| ≤ 16 * ↑(Fintype.card K) ^ (5 / 2)"
+    },
+    "statement_sha256": {
+      "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family": "8a3634676502670f53f6bceb64630fb20b5f3be396f72a6be4221925d5db22eb",
+      "EllipticCurveDeepHoles.ternary_dim2_counterexample": "4c9a12d7b8aaef1f0a2d3544ceb97bcd9e9e7ddddb94dd0699758f69152459bd",
+      "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness": "16f38fae85a593703f8a349c73812afb2346524c14a845c28da28a4b0072feea",
+      "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization": "9c0f27f29f34daa175fab352f9ad94b06499334dd740121a405b46493260586f",
+      "EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula": "f952e7c466fa7309d12bb9e4d686b8cc094aa9f2edb282da9a84fa898a7082dd",
+      "EllipticCurveDeepHoles.redundancy_four_M4_gt_one": "09cf168743a8f2411cb9f07fc406aa5aea9c7b557e6c526168cf71b1c4bc051e",
+      "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic": "efac2d4e44579ed71b21883e7f81dfac7732a46d71cdc0276c2ee377eeea0c59"
+    },
+    "binders": {
+      "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family": 9,
+      "EllipticCurveDeepHoles.ternary_dim2_counterexample": 0,
+      "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness": 16,
+      "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization": 16,
+      "EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula": 10,
+      "EllipticCurveDeepHoles.redundancy_four_M4_gt_one": 10,
+      "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic": 10
+    },
+    "witness_coverage": {
+      "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family": "required",
+      "EllipticCurveDeepHoles.ternary_dim2_counterexample": "inapplicable",
+      "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness": "required",
+      "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization": "required",
+      "EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula": "required",
+      "EllipticCurveDeepHoles.redundancy_four_M4_gt_one": "required",
+      "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic": "required"
+    },
+    "nonvacuity": {
+      "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)), True",
+      "EllipticCurveDeepHoles.ternary_dim2_counterexample": "True",
+      "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (H : Matrix (Fin 3) (EllipticCurveDeepHoles.AffinePt W) K) (_ : Function.Surjective H.mulVec) (_ : ∀ (P Q : EllipticCurveDeepHoles.AffinePt W), P ≠ Q → LinearIndependent K ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q]) (Cext : Submodule K (EllipticCurveDeepHoles.AffinePt W → K)) (_ : H.mulVecLin.ker ≤ Cext) (_ : Module.finrank K ↥Cext = Module.finrank K ↥H.mulVecLin.ker + 1) (_ : ∀ w ∈ Cext, w ∉ H.mulVecLin.ker → 2 ≤ EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w), True",
+      "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (H : Matrix (Fin 4) (EllipticCurveDeepHoles.AffinePt W) K) (_ : Function.Surjective H.mulVec) (_ : ∀ (P Q R : EllipticCurveDeepHoles.AffinePt W), {P, Q, R}.card = 3 → LinearIndependent K ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q, EllipticCurveDeepHoles.colVec H R]) (Cext : Submodule K (EllipticCurveDeepHoles.AffinePt W → K)) (_ : H.mulVecLin.ker ≤ Cext) (_ : Module.finrank K ↥Cext = Module.finrank K ↥H.mulVecLin.ker + 1) (_ : ∀ w ∈ Cext, w ∉ H.mulVecLin.ker → 3 ≤ EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w), True",
+      "EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (W : WeierstrassCurve K) (inst_3 : W.IsElliptic) (_ : 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (H : Matrix (Fin 4) (EllipticCurveDeepHoles.AffinePt W) K) (_ : ∀ (P Q R : EllipticCurveDeepHoles.AffinePt W), {P, Q, R}.card = 3 → LinearIndependent K ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q, EllipticCurveDeepHoles.colVec H R]) (_ : EllipticCurveDeepHoles.CoplanarQuadrupleCriterion W H), True",
+      "EllipticCurveDeepHoles.redundancy_four_M4_gt_one": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (_ : EllipticCurveDeepHoles.HasseBound W), True",
+      "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (_ : EllipticCurveDeepHoles.HasseBound W), True"
+    },
+    "witnesses": {
+      "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family": [
+        "EllipticCurveDeepHoles.Sanity.witness_dim2_deep_holes_and_sign_family"
+      ],
+      "EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula": [
+        "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_M4_exact_group_formula"
+      ],
+      "EllipticCurveDeepHoles.redundancy_four_M4_gt_one": [
+        "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_M4_gt_one",
+        "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_M4_uniform_asymptotic"
+      ],
+      "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic": [
+        "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_M4_gt_one",
+        "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_M4_uniform_asymptotic"
+      ],
+      "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization": [
+        "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_deep_holes_characterization"
+      ],
+      "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness": [
+        "EllipticCurveDeepHoles.Sanity.witness_redundancy_three_deep_holes_and_strictness"
+      ],
+      "EllipticCurveDeepHoles.ternary_dim2_counterexample": []
+    },
+    "surface": [
+      "EllipticCurveDeepHoles.signWord",
+      "EllipticCurveDeepHoles.affinePoints",
+      "EllipticCurveDeepHoles.AffinePt",
+      "EllipticCurveDeepHoles.codeC3",
+      "EllipticCurveDeepHoles.proposedWords",
+      "EllipticCurveDeepHoles.deepHoles",
+      "EllipticCurveDeepHoles.IsDeepHole",
+      "EllipticCurveDeepHoles.coveringRadius",
+      "EllipticCurveDeepHoles.codeDist",
+      "EllipticCurveDeepHoles.signFamily",
+      "EllipticCurveDeepHoles.pairedAbscissas",
+      "EllipticCurveDeepHoles.codeC2",
+      "EllipticCurveDeepHoles.ternaryWitness",
+      "EllipticCurveDeepHoles.ternaryCurve",
+      "EllipticCurveDeepHoles.ternaryCoords",
+      "EllipticCurveDeepHoles.avoidingPointsR3",
+      "EllipticCurveDeepHoles.projAll",
+      "EllipticCurveDeepHoles.colProjSet",
+      "EllipticCurveDeepHoles.colVec",
+      "EllipticCurveDeepHoles.avoidingPointsR4",
+      "EllipticCurveDeepHoles.onSecantLine",
+      "EllipticCurveDeepHoles.quarticFormula",
+      "EllipticCurveDeepHoles.quarticBundleCorrection",
+      "EllipticCurveDeepHoles.pairSumCount",
+      "EllipticCurveDeepHoles.toPoint",
+      "EllipticCurveDeepHoles.allPoints",
+      "EllipticCurveDeepHoles.totalSum",
+      "EllipticCurveDeepHoles.quarticTwiceCorrection",
+      "EllipticCurveDeepHoles.commonEndpointCount",
+      "EllipticCurveDeepHoles.quarticBase",
+      "EllipticCurveDeepHoles.CoplanarQuadrupleCriterion",
+      "EllipticCurveDeepHoles.HasseBound"
+    ],
+    "domain_model_surface": [
+      "EllipticCurveDeepHoles.signWord",
+      "EllipticCurveDeepHoles.affinePoints",
+      "EllipticCurveDeepHoles.AffinePt",
+      "EllipticCurveDeepHoles.codeC3",
+      "EllipticCurveDeepHoles.proposedWords",
+      "EllipticCurveDeepHoles.deepHoles",
+      "EllipticCurveDeepHoles.IsDeepHole",
+      "EllipticCurveDeepHoles.coveringRadius",
+      "EllipticCurveDeepHoles.codeDist",
+      "EllipticCurveDeepHoles.signFamily",
+      "EllipticCurveDeepHoles.pairedAbscissas",
+      "EllipticCurveDeepHoles.codeC2",
+      "EllipticCurveDeepHoles.ternaryWitness",
+      "EllipticCurveDeepHoles.ternaryCurve",
+      "EllipticCurveDeepHoles.ternaryCoords",
+      "EllipticCurveDeepHoles.avoidingPointsR3",
+      "EllipticCurveDeepHoles.projAll",
+      "EllipticCurveDeepHoles.colProjSet",
+      "EllipticCurveDeepHoles.colVec",
+      "EllipticCurveDeepHoles.avoidingPointsR4",
+      "EllipticCurveDeepHoles.onSecantLine",
+      "EllipticCurveDeepHoles.quarticFormula",
+      "EllipticCurveDeepHoles.quarticBundleCorrection",
+      "EllipticCurveDeepHoles.pairSumCount",
+      "EllipticCurveDeepHoles.toPoint",
+      "EllipticCurveDeepHoles.allPoints",
+      "EllipticCurveDeepHoles.totalSum",
+      "EllipticCurveDeepHoles.quarticTwiceCorrection",
+      "EllipticCurveDeepHoles.commonEndpointCount",
+      "EllipticCurveDeepHoles.quarticBase",
+      "EllipticCurveDeepHoles.CoplanarQuadrupleCriterion",
+      "EllipticCurveDeepHoles.HasseBound"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "EllipticCurveDeepHoles.codeDist",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "EllipticCurveDeepHoles.coveringRadius",
+        "details": [
+          "Finset.sup"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "EllipticCurveDeepHoles.quarticFormula",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Int"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.avoidingPointsR4",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.Sanity.H4"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_avoidingPointsR4_neg",
+        "statement": "(EllipticCurveDeepHoles.avoidingPointsR4 EllipticCurveDeepHoles.Sanity.H4).card ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.signFamily"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_signFamily_neg",
+        "statement": "0 ∉ EllipticCurveDeepHoles.signFamily EllipticCurveDeepHoles.ternaryCurve"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.coveringRadius",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.Sanity.H4",
+          "EllipticCurveDeepHoles.avoidingPointsR4",
+          "EllipticCurveDeepHoles.quarticTwiceCorrection",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve",
+          "EllipticCurveDeepHoles.quarticFormula"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.instantiation_C4_and_C5",
+        "statement": "EllipticCurveDeepHoles.coveringRadius EllipticCurveDeepHoles.Sanity.H4.mulVecLin.ker = 3 ∧ (EllipticCurveDeepHoles.avoidingPointsR4 EllipticCurveDeepHoles.Sanity.H4).card = 12 ∧ 2 ∣ EllipticCurveDeepHoles.quarticTwiceCorrection EllipticCurveDeepHoles.ternaryCurve ∧ EllipticCurveDeepHoles.quarticFormula EllipticCurveDeepHoles.ternaryCurve = 12"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.pairedAbscissas"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_pairedAbscissas_neg",
+        "statement": "0 ∉ EllipticCurveDeepHoles.pairedAbscissas { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := -1, a₆ := 0 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.commonEndpointCount",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_commonEndpointCount_aff",
+        "statement": "EllipticCurveDeepHoles.commonEndpointCount EllipticCurveDeepHoles.ternaryCurve 0 0 ≤ 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.ternaryCoords"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_ternaryCoords_aff",
+        "statement": "EllipticCurveDeepHoles.ternaryCoords 0 = (0, 1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.allPoints",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve",
+          "EllipticCurveDeepHoles.toPoint",
+          "EllipticCurveDeepHoles.Sanity.p01"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_allPoints",
+        "statement": "0 ∈ EllipticCurveDeepHoles.allPoints EllipticCurveDeepHoles.ternaryCurve ∧ EllipticCurveDeepHoles.toPoint EllipticCurveDeepHoles.ternaryCurve EllipticCurveDeepHoles.Sanity.p01 ≠ 0 ∧ (EllipticCurveDeepHoles.allPoints EllipticCurveDeepHoles.ternaryCurve).card = 7"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.quarticBase"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_quarticBase",
+        "statement": "EllipticCurveDeepHoles.quarticBase 3 6 = 4 ∧ EllipticCurveDeepHoles.quarticBase 7 12 = -8 ∧ EllipticCurveDeepHoles.quarticBase 9 15 = -35"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.coveringRadius",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.codeC2",
+          "EllipticCurveDeepHoles.signFamily"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.instantiation_C1",
+        "statement": "EllipticCurveDeepHoles.coveringRadius (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) = 3 ∧ (EllipticCurveDeepHoles.signFamily EllipticCurveDeepHoles.ternaryCurve).card = 72"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.proposedWords",
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.codeC2",
+          "EllipticCurveDeepHoles.codeC3",
+          "EllipticCurveDeepHoles.ternaryWitness"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_proposedWords_neg",
+        "statement": "EllipticCurveDeepHoles.ternaryWitness ∉ EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) (EllipticCurveDeepHoles.codeC3 EllipticCurveDeepHoles.ternaryCurve)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.totalSum",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_totalSum_aff",
+        "statement": "EllipticCurveDeepHoles.totalSum EllipticCurveDeepHoles.ternaryCurve = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.deepHoles",
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.codeC2"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_deepHoles_neg",
+        "statement": "0 ∉ EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.projAll"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_projAll_neg",
+        "statement": "(EllipticCurveDeepHoles.projAll (ZMod 3) 3).card ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.allPoints",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_allPoints_neg",
+        "statement": "(EllipticCurveDeepHoles.allPoints EllipticCurveDeepHoles.ternaryCurve).card ≠ 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.colVec",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.Sanity.H3",
+          "EllipticCurveDeepHoles.Sanity.p01"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_colVec_aff",
+        "statement": "EllipticCurveDeepHoles.colVec EllipticCurveDeepHoles.Sanity.H3 EllipticCurveDeepHoles.Sanity.p01 2 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.quarticTwiceCorrection",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_quarticTwiceCorrection_neg",
+        "statement": "EllipticCurveDeepHoles.quarticTwiceCorrection EllipticCurveDeepHoles.ternaryCurve ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.CoplanarQuadrupleCriterion",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve",
+          "EllipticCurveDeepHoles.Sanity.H4"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_CoplanarQuadrupleCriterion_aff",
+        "statement": "EllipticCurveDeepHoles.CoplanarQuadrupleCriterion EllipticCurveDeepHoles.ternaryCurve EllipticCurveDeepHoles.Sanity.H4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.avoidingPointsR3",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.Sanity.H3"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_avoidingPointsR3_neg",
+        "statement": "(EllipticCurveDeepHoles.avoidingPointsR3 EllipticCurveDeepHoles.Sanity.H3).card ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.toPoint",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve",
+          "EllipticCurveDeepHoles.Sanity.p01"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_toPoint_neg",
+        "statement": "EllipticCurveDeepHoles.toPoint EllipticCurveDeepHoles.ternaryCurve EllipticCurveDeepHoles.Sanity.p01 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.HasseBound"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_M4_gt_one",
+        "statement": "∃ (K : Type) (x : Field K) (x_1 : Fintype K) (x_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (_ : EllipticCurveDeepHoles.HasseBound W), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.quarticFormula",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_quarticFormula_neg",
+        "statement": "EllipticCurveDeepHoles.quarticFormula EllipticCurveDeepHoles.ternaryCurve ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.coveringRadius",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.codeC2"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_coveringRadius_neg",
+        "statement": "EllipticCurveDeepHoles.coveringRadius (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.totalSum",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve",
+          "EllipticCurveDeepHoles.toPoint",
+          "EllipticCurveDeepHoles.Sanity.p01"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_totalSum_neg",
+        "statement": "EllipticCurveDeepHoles.totalSum EllipticCurveDeepHoles.ternaryCurve ≠ EllipticCurveDeepHoles.toPoint EllipticCurveDeepHoles.ternaryCurve EllipticCurveDeepHoles.Sanity.p01"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.commonEndpointCount",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_commonEndpointCount_neg",
+        "statement": "EllipticCurveDeepHoles.commonEndpointCount EllipticCurveDeepHoles.ternaryCurve 0 0 ≠ 7"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.pairSumCount",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_pairSumCount_aff",
+        "statement": "0 < EllipticCurveDeepHoles.pairSumCount EllipticCurveDeepHoles.ternaryCurve 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_affinePoints_neg",
+        "statement": "(0, 0) ∉ EllipticCurveDeepHoles.affinePoints EllipticCurveDeepHoles.ternaryCurve"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.pairedAbscissas",
+          "EllipticCurveDeepHoles.ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_pairedAbscissas",
+        "statement": "0 ∈ EllipticCurveDeepHoles.pairedAbscissas EllipticCurveDeepHoles.ternaryCurve ∧ 0 ∉ EllipticCurveDeepHoles.pairedAbscissas { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := -1, a₆ := 0 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_ternaryCurve_neg",
+        "statement": "EllipticCurveDeepHoles.ternaryCurve.a₆ ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.ternaryCoords"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_ternaryCoords_neg",
+        "statement": "EllipticCurveDeepHoles.ternaryCoords 0 ≠ (0, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_affinePoints",
+        "statement": "(0, 1) ∈ EllipticCurveDeepHoles.affinePoints EllipticCurveDeepHoles.ternaryCurve ∧ (0, 0) ∉ EllipticCurveDeepHoles.affinePoints EllipticCurveDeepHoles.ternaryCurve"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.coveringRadius",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.Sanity.H3",
+          "EllipticCurveDeepHoles.avoidingPointsR3",
+          "EllipticCurveDeepHoles.deepHoles",
+          "EllipticCurveDeepHoles.proposedWords",
+          "EllipticCurveDeepHoles.Sanity.H2"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.instantiation_C3",
+        "statement": "EllipticCurveDeepHoles.coveringRadius EllipticCurveDeepHoles.Sanity.H3.mulVecLin.ker = 2 ∧ (EllipticCurveDeepHoles.avoidingPointsR3 EllipticCurveDeepHoles.Sanity.H3).card = 7 ∧ (EllipticCurveDeepHoles.deepHoles EllipticCurveDeepHoles.Sanity.H3.mulVecLin.ker).card = 378 ∧ (EllipticCurveDeepHoles.deepHoles EllipticCurveDeepHoles.Sanity.H3.mulVecLin.ker \\ EllipticCurveDeepHoles.proposedWords EllipticCurveDeepHoles.Sanity.H3.mulVecLin.ker EllipticCurveDeepHoles.Sanity.H2.mulVecLin.ker).card = 324"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.ternaryWitness",
+          "EllipticCurveDeepHoles.Sanity.p01"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_ternaryWitness_neg",
+        "statement": "EllipticCurveDeepHoles.ternaryWitness EllipticCurveDeepHoles.Sanity.p01 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.projAll",
+          "EllipticCurveDeepHoles.Sanity.sanity_projAll_aff._proof_1"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_projAll_aff",
+        "statement": "Projectivization.mk (ZMod 3) ![1, 0, 0] EllipticCurveDeepHoles.Sanity.sanity_projAll_aff._proof_1 ∈ EllipticCurveDeepHoles.projAll (ZMod 3) 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.colProjSet",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.Sanity.sanity_projAll_aff._proof_1"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_colProjSet_neg",
+        "statement": "Projectivization.mk (ZMod 3) ![1, 0, 0] EllipticCurveDeepHoles.Sanity.sanity_projAll_aff._proof_1 ∉ EllipticCurveDeepHoles.colProjSet 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.quarticBase"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_quarticBase_neg",
+        "statement": "EllipticCurveDeepHoles.quarticBase 7 12 ≠ 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.HasseBound",
+          "EllipticCurveDeepHoles.ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_hasse_ternary",
+        "statement": "EllipticCurveDeepHoles.HasseBound EllipticCurveDeepHoles.ternaryCurve"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.onSecantLine",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.Sanity.sanity_onSecantLine_neg._proof_1"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_onSecantLine_neg",
+        "statement": "¬EllipticCurveDeepHoles.onSecantLine 0 (Projectivization.mk (ZMod 3) ![1, 0, 0, 0] EllipticCurveDeepHoles.Sanity.sanity_onSecantLine_neg._proof_1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.HasseBound"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_M4_uniform_asymptotic",
+        "statement": "∃ (K : Type) (x : Field K) (x_1 : Fintype K) (x_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (_ : EllipticCurveDeepHoles.HasseBound W), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.CoplanarQuadrupleCriterion",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve",
+          "EllipticCurveDeepHoles.AffinePt"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_CoplanarQuadrupleCriterion_neg",
+        "statement": "¬EllipticCurveDeepHoles.CoplanarQuadrupleCriterion EllipticCurveDeepHoles.ternaryCurve 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.IsDeepHole",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.codeC2"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_IsDeepHole_neg",
+        "statement": "¬EllipticCurveDeepHoles.IsDeepHole (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.signWord",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.Sanity.p01"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_signWord_neg",
+        "statement": "EllipticCurveDeepHoles.signWord EllipticCurveDeepHoles.ternaryCurve 0 0 1 (fun (x : ZMod 3) => true) EllipticCurveDeepHoles.Sanity.p01 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.affinePoints"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_AffinePt_neg",
+        "statement": "Fintype.card (EllipticCurveDeepHoles.AffinePt EllipticCurveDeepHoles.ternaryCurve) ≠ 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.codeDist",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.codeC2",
+          "EllipticCurveDeepHoles.ternaryWitness"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_codeDist_neg",
+        "statement": "EllipticCurveDeepHoles.codeDist (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) EllipticCurveDeepHoles.ternaryWitness ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.onSecantLine",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.Sanity.H4",
+          "EllipticCurveDeepHoles.colVec",
+          "EllipticCurveDeepHoles.Sanity.p01",
+          "EllipticCurveDeepHoles.Sanity.sanity_onSecantLine_aff._proof_8"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_onSecantLine_aff",
+        "statement": "EllipticCurveDeepHoles.onSecantLine EllipticCurveDeepHoles.Sanity.H4 (Projectivization.mk (ZMod 3) (EllipticCurveDeepHoles.colVec EllipticCurveDeepHoles.Sanity.H4 EllipticCurveDeepHoles.Sanity.p01) EllipticCurveDeepHoles.Sanity.sanity_onSecantLine_aff._proof_8)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.quarticFormula",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.instantiation_C6_and_C7",
+        "statement": "1 < EllipticCurveDeepHoles.quarticFormula EllipticCurveDeepHoles.ternaryCurve ∧ |↑(EllipticCurveDeepHoles.quarticFormula EllipticCurveDeepHoles.ternaryCurve) - 5 / 8 * ↑(Fintype.card (ZMod 3)) ^ 3| ≤ 16 * ↑(Fintype.card (ZMod 3)) ^ (5 / 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.codeC2",
+          "EllipticCurveDeepHoles.ternaryWitness"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_codeC2_neg",
+        "statement": "EllipticCurveDeepHoles.ternaryWitness ∉ EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.quarticBundleCorrection",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_quarticBundleCorrection_aff",
+        "statement": "0 ≤ EllipticCurveDeepHoles.quarticBundleCorrection EllipticCurveDeepHoles.ternaryCurve"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.codeDist",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.codeC2",
+          "EllipticCurveDeepHoles.IsDeepHole",
+          "EllipticCurveDeepHoles.ternaryWitness",
+          "EllipticCurveDeepHoles.signFamily",
+          "EllipticCurveDeepHoles.proposedWords",
+          "EllipticCurveDeepHoles.codeC3",
+          "EllipticCurveDeepHoles.signWord"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_codeDist_and_deepHole",
+        "statement": "EllipticCurveDeepHoles.codeDist (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) 0 = 0 ∧ ¬EllipticCurveDeepHoles.IsDeepHole (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) 0 ∧ EllipticCurveDeepHoles.IsDeepHole (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) EllipticCurveDeepHoles.ternaryWitness ∧ EllipticCurveDeepHoles.ternaryWitness ∈ EllipticCurveDeepHoles.signFamily EllipticCurveDeepHoles.ternaryCurve ∧ EllipticCurveDeepHoles.ternaryWitness ∉ EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) (EllipticCurveDeepHoles.codeC3 EllipticCurveDeepHoles.ternaryCurve) ∧ (EllipticCurveDeepHoles.signWord EllipticCurveDeepHoles.ternaryCurve 0 0 1 fun (x : ZMod 3) => true) ∈ EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) (EllipticCurveDeepHoles.codeC3 EllipticCurveDeepHoles.ternaryCurve)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.colVec",
+          "EllipticCurveDeepHoles.codeDist"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.witness_redundancy_three_deep_holes_and_strictness",
+        "statement": "∃ (K : Type) (x : Field K) (x_1 : Fintype K) (x_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (H : Matrix (Fin 3) (EllipticCurveDeepHoles.AffinePt W) K) (_ : Function.Surjective H.mulVec) (_ : ∀ (P Q : EllipticCurveDeepHoles.AffinePt W), P ≠ Q → LinearIndependent K ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q]) (Cext : Submodule K (EllipticCurveDeepHoles.AffinePt W → K)) (_ : H.mulVecLin.ker ≤ Cext) (_ : Module.finrank K ↥Cext = Module.finrank K ↥H.mulVecLin.ker + 1) (_ : ∀ w ∈ Cext, w ∉ H.mulVecLin.ker → 2 ≤ EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.codeC3",
+          "EllipticCurveDeepHoles.ternaryWitness"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_codeC3_neg",
+        "statement": "EllipticCurveDeepHoles.ternaryWitness ∉ EllipticCurveDeepHoles.codeC3 EllipticCurveDeepHoles.ternaryCurve"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.colVec",
+          "EllipticCurveDeepHoles.CoplanarQuadrupleCriterion"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_M4_exact_group_formula",
+        "statement": "∃ (K : Type) (x : Field K) (x_1 : Fintype K) (x_2 : DecidableEq K) (W : WeierstrassCurve K) (x_3 : W.IsElliptic) (_ : 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (H : Matrix (Fin 4) (EllipticCurveDeepHoles.AffinePt W) K) (_ : ∀ (P Q R : EllipticCurveDeepHoles.AffinePt W), {P, Q, R}.card = 3 → LinearIndependent K ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q, EllipticCurveDeepHoles.colVec H R]) (_ : EllipticCurveDeepHoles.CoplanarQuadrupleCriterion W H), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.pairSumCount",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_pairSumCount_neg",
+        "statement": "EllipticCurveDeepHoles.pairSumCount EllipticCurveDeepHoles.ternaryCurve 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.colProjSet",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.Sanity.H3",
+          "EllipticCurveDeepHoles.colVec",
+          "EllipticCurveDeepHoles.Sanity.p01",
+          "EllipticCurveDeepHoles.Sanity.sanity_colProjSet_aff._proof_1"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_colProjSet_aff",
+        "statement": "Projectivization.mk (ZMod 3) (EllipticCurveDeepHoles.colVec EllipticCurveDeepHoles.Sanity.H3 EllipticCurveDeepHoles.Sanity.p01) EllipticCurveDeepHoles.Sanity.sanity_colProjSet_aff._proof_1 ∈ EllipticCurveDeepHoles.colProjSet EllipticCurveDeepHoles.Sanity.H3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.HasseBound",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.affinePoints"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_HasseBound_neg",
+        "statement": "¬(EllipticCurveDeepHoles.HasseBound EllipticCurveDeepHoles.ternaryCurve → Fintype.card (EllipticCurveDeepHoles.AffinePt EllipticCurveDeepHoles.ternaryCurve) = Fintype.card (ZMod 3))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.quarticBundleCorrection",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.instIsElliptic_ternaryCurve"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_quarticBundleCorrection_neg",
+        "statement": "EllipticCurveDeepHoles.quarticBundleCorrection EllipticCurveDeepHoles.ternaryCurve ≠ -1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.affinePoints",
+          "EllipticCurveDeepHoles.colVec",
+          "EllipticCurveDeepHoles.codeDist"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_deep_holes_characterization",
+        "statement": "∃ (K : Type) (x : Field K) (x_1 : Fintype K) (x_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (H : Matrix (Fin 4) (EllipticCurveDeepHoles.AffinePt W) K) (_ : Function.Surjective H.mulVec) (_ : ∀ (P Q R : EllipticCurveDeepHoles.AffinePt W), {P, Q, R}.card = 3 → LinearIndependent K ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q, EllipticCurveDeepHoles.colVec H R]) (Cext : Submodule K (EllipticCurveDeepHoles.AffinePt W → K)) (_ : H.mulVecLin.ker ≤ Cext) (_ : Module.finrank K ↥Cext = Module.finrank K ↥H.mulVecLin.ker + 1) (_ : ∀ w ∈ Cext, w ∉ H.mulVecLin.ker → 3 ≤ EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.affinePoints"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.witness_dim2_deep_holes_and_sign_family",
+        "statement": "∃ (K : Type) (x : Field K) (x_1 : Fintype K) (x_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "EllipticCurveDeepHoles.colVec",
+          "EllipticCurveDeepHoles.AffinePt",
+          "EllipticCurveDeepHoles.ternaryCurve",
+          "EllipticCurveDeepHoles.Sanity.H3",
+          "EllipticCurveDeepHoles.Sanity.p01"
+        ],
+        "name": "EllipticCurveDeepHoles.Sanity.sanity_colVec_neg",
+        "statement": "EllipticCurveDeepHoles.colVec EllipticCurveDeepHoles.Sanity.H3 EllipticCurveDeepHoles.Sanity.p01 2 ≠ 0"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "EllipticCurveDeepHoles.Sanity.instantiation_C1",
+        "EllipticCurveDeepHoles.Sanity.instantiation_C3",
+        "EllipticCurveDeepHoles.Sanity.instantiation_C4_and_C5",
+        "EllipticCurveDeepHoles.Sanity.instantiation_C6_and_C7",
+        "EllipticCurveDeepHoles.Sanity.sanity_CoplanarQuadrupleCriterion_aff",
+        "EllipticCurveDeepHoles.Sanity.sanity_affinePoints",
+        "EllipticCurveDeepHoles.Sanity.sanity_allPoints",
+        "EllipticCurveDeepHoles.Sanity.sanity_codeDist_and_deepHole",
+        "EllipticCurveDeepHoles.Sanity.sanity_colProjSet_aff",
+        "EllipticCurveDeepHoles.Sanity.sanity_colVec_aff",
+        "EllipticCurveDeepHoles.Sanity.sanity_commonEndpointCount_aff",
+        "EllipticCurveDeepHoles.Sanity.sanity_hasse_ternary",
+        "EllipticCurveDeepHoles.Sanity.sanity_onSecantLine_aff",
+        "EllipticCurveDeepHoles.Sanity.sanity_pairSumCount_aff",
+        "EllipticCurveDeepHoles.Sanity.sanity_pairedAbscissas",
+        "EllipticCurveDeepHoles.Sanity.sanity_projAll_aff",
+        "EllipticCurveDeepHoles.Sanity.sanity_quarticBase",
+        "EllipticCurveDeepHoles.Sanity.sanity_quarticBundleCorrection_aff",
+        "EllipticCurveDeepHoles.Sanity.sanity_ternaryCoords_aff",
+        "EllipticCurveDeepHoles.Sanity.sanity_totalSum_aff"
+      ],
+      "negative": [
+        "EllipticCurveDeepHoles.Sanity.sanity_AffinePt_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_CoplanarQuadrupleCriterion_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_HasseBound_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_IsDeepHole_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_affinePoints_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_allPoints_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_avoidingPointsR3_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_avoidingPointsR4_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_codeC2_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_codeC3_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_codeDist_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_colProjSet_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_colVec_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_commonEndpointCount_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_coveringRadius_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_deepHoles_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_onSecantLine_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_pairSumCount_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_pairedAbscissas_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_projAll_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_proposedWords_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_quarticBase_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_quarticBundleCorrection_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_quarticFormula_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_quarticTwiceCorrection_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_signFamily_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_signWord_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_ternaryCoords_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_ternaryCurve_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_ternaryWitness_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_toPoint_neg",
+        "EllipticCurveDeepHoles.Sanity.sanity_totalSum_neg"
+      ]
+    }
+  },
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "d1e0cac800e4ed74df11b41eb4e9df8bb982450688e605574da15827bdada645",
+      "reader_sha256": "663533f39525c82d8d86b2de2a586bc28e96fa8e88e6270c959974d4d9414f73",
+      "reason": "manifest-name-sync"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "e344a65ba7cbe9e7e212f2de5a3ae609c08f67b1b2a78ee6bd49f0c03d6c69cd",
+    "lake-manifest.json": "663533f39525c82d8d86b2de2a586bc28e96fa8e88e6270c959974d4d9414f73",
+    "lakefile.toml": "8f55c0814e28809b58bf2871f0fb01d3ce9489772331ce5288c4a6df0a22593c",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "a6b2957d2fd6859bc0486cf5e1c849fb484b6f6b395b9cd1e579d9390d4c0a85",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "EllipticCurveDeepHoles.codeDist",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "EllipticCurveDeepHoles.coveringRadius",
+        "details": [
+          "Finset.sup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "EllipticCurveDeepHoles.quarticFormula",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Int"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      }
+    ],
+    "nonvacuity": {
+      "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)), True",
+      "EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (W : WeierstrassCurve K) (inst_3 : W.IsElliptic) (_ : 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (H : Matrix (Fin 4) (EllipticCurveDeepHoles.AffinePt W) K) (_ : ∀ (P Q R : EllipticCurveDeepHoles.AffinePt W), {P, Q, R}.card = 3 → LinearIndependent K ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q, EllipticCurveDeepHoles.colVec H R]) (_ : EllipticCurveDeepHoles.CoplanarQuadrupleCriterion W H), True",
+      "EllipticCurveDeepHoles.redundancy_four_M4_gt_one": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (_ : EllipticCurveDeepHoles.HasseBound W), True",
+      "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (_ : EllipticCurveDeepHoles.HasseBound W), True",
+      "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (H : Matrix (Fin 4) (EllipticCurveDeepHoles.AffinePt W) K) (_ : Function.Surjective H.mulVec) (_ : ∀ (P Q R : EllipticCurveDeepHoles.AffinePt W), {P, Q, R}.card = 3 → LinearIndependent K ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q, EllipticCurveDeepHoles.colVec H R]) (Cext : Submodule K (EllipticCurveDeepHoles.AffinePt W → K)) (_ : H.mulVecLin.ker ≤ Cext) (_ : Module.finrank K ↥Cext = Module.finrank K ↥H.mulVecLin.ker + 1) (_ : ∀ w ∈ Cext, w ∉ H.mulVecLin.ker → 3 ≤ EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w), True",
+      "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (H : Matrix (Fin 3) (EllipticCurveDeepHoles.AffinePt W) K) (_ : Function.Surjective H.mulVec) (_ : ∀ (P Q : EllipticCurveDeepHoles.AffinePt W), P ≠ Q → LinearIndependent K ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q]) (Cext : Submodule K (EllipticCurveDeepHoles.AffinePt W → K)) (_ : H.mulVecLin.ker ≤ Cext) (_ : Module.finrank K ↥Cext = Module.finrank K ↥H.mulVecLin.ker + 1) (_ : ∀ w ∈ Cext, w ∉ H.mulVecLin.ker → 2 ≤ EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w), True",
+      "EllipticCurveDeepHoles.ternary_dim2_counterexample": "True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family": "8a3634676502670f53f6bceb64630fb20b5f3be396f72a6be4221925d5db22eb",
+      "EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula": "f952e7c466fa7309d12bb9e4d686b8cc094aa9f2edb282da9a84fa898a7082dd",
+      "EllipticCurveDeepHoles.redundancy_four_M4_gt_one": "09cf168743a8f2411cb9f07fc406aa5aea9c7b557e6c526168cf71b1c4bc051e",
+      "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic": "efac2d4e44579ed71b21883e7f81dfac7732a46d71cdc0276c2ee377eeea0c59",
+      "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization": "9c0f27f29f34daa175fab352f9ad94b06499334dd740121a405b46493260586f",
+      "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness": "16f38fae85a593703f8a349c73812afb2346524c14a845c28da28a4b0072feea",
+      "EllipticCurveDeepHoles.ternary_dim2_counterexample": "4c9a12d7b8aaef1f0a2d3544ceb97bcd9e9e7ddddb94dd0699758f69152459bd"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "EllipticCurveDeepHoles"
+}

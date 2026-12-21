@@ -1,0 +1,452 @@
+{
+  "schema_version": 2,
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "target": "EllipticCurveDeepHoles",
+  "spec_module": "Challenge",
+  "sources_sha256": "03f1d35063fd193778740c52fa27036e917f27afce698650d43ddeb2de956323",
+  "discipline": "info-coding",
+  "scope": {
+    "axiom_reports": 75,
+    "specification_definitions": 32,
+    "compared_theorems": 7,
+    "supporting": 68,
+    "note": "axiom_reports counts the 75 explicitly listed #print axioms queries in Verify.lean, not every public declaration in Mathlib or Sanity."
+  },
+  "open_problems": [],
+  "external_hypotheses": [
+    {
+      "declaration": "EllipticCurveDeepHoles.CoplanarQuadrupleCriterion",
+      "name": "EllipticCurveDeepHoles.CoplanarQuadrupleCriterion",
+      "class": "external_literature_not_in_mathlib",
+      "citation": "J. H. Silverman, The Arithmetic of Elliptic Curves, 2nd ed., Springer (2009), Ch. III Prop. 3.4 / Cor. 3.5.",
+      "used_by": [
+        "C5"
+      ],
+      "statement": "Four distinct columns are dependent iff their point sum is T. For the evaluation kernel this uses the complementary zero divisor, E ≃ Pic⁰(E) and rational principal-divisor descent. The citation supplies the geometric input, not a statement about arbitrary matrices."
+    },
+    {
+      "declaration": "EllipticCurveDeepHoles.HasseBound",
+      "name": "EllipticCurveDeepHoles.HasseBound",
+      "class": "external_literature_not_in_mathlib",
+      "citation": "H. Hasse (1936), also A. V. Sutherland, MIT 18.783 Lecture 8 (2019), p. 1.",
+      "used_by": [
+        "C6",
+        "C7"
+      ],
+      "statement": "The Hasse inequality |#E(K) − (q+1)| ≤ 2√q becomes (n−q)² ≤ 4q."
+    }
+  ],
+  "out_of_scope_note": "The ledger covers seven statements. Arbitrary-origin model transport, the general Riemann–Roch evaluation-code specialization of C3–C4, the geometric justification of C5 for those codes and a proof of Hasse for C6–C7 are outside those statements. No other dimensions are classified.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "For every odd-characteristic finite field `K` (`q = |K|`) and smooth Weierstrass elliptic curve `W` in characteristic-not-2 normal form (`y² = x³ + a₂ x² + a₄ x + a₆`) with `n = |D| ≥ q + 3` (`N = n + 1 ≥ q + 4`), the number `s` of paired abscissas satisfies `s ≥ 2`, the dimension-2 evaluation code `C₂ = span{1, x}` has covering radius `ρ(C₂) = n - 3`, the fiber-sign family `signFamily W` is contained in `deepHoles (codeC2 W)` and has exact cardinality `2^(s - 1) (q - 1) q²`, the proposed set `C₃ \\ C₂` equals the constant-sign subset of `signFamily W` of cardinality `(q - 1) q²`, and at least `(2^(s - 1) - 1) (q - 1) q² > 0` deep holes of `C₂` are missed by `C₃ \\ C₂`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family",
+      "lean_statement_sha256": "8a3634676502670f53f6bceb64630fb20b5f3be396f72a6be4221925d5db22eb",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "EllipticCurveDeepHoles.Sanity.witness_dim2_deep_holes_and_sign_family"
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "Over `𝔽₃` (`ZMod 3`), the elliptic curve `y² = x³ - x + 1` is smooth in characteristic-not-2 normal form with `n = 6` (`N = 7 = q + 4`) affine points `ternaryCoords` in lexicographic order, the explicit received word `ternaryWitness` evaluates to `(2, 1, 1, 2, 1, 2)` along `ternaryCoords` and satisfies `ρ(C₂) = 3`, `d(ternaryWitness, C₂) = 3`, and `ternaryWitness ∉ C₃`, and the exact counts are `216` deep holes of `C₂`, `18` proposed words in `C₃ \\ C₂`, `198` missed deep holes, and `72` words in the fiber-sign family.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "EllipticCurveDeepHoles.ternary_dim2_counterexample",
+      "lean_statement_sha256": "4c9a12d7b8aaef1f0a2d3544ceb97bcd9e9e7ddddb94dd0699758f69152459bd",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "For every odd-characteristic finite field `K` (`q = |K|`), smooth Weierstrass elliptic curve `W` in characteristic-not-2 normal form with `n ≥ q + 3`, surjective `3 × n` parity-check matrix `H` whose pairwise columns are linearly independent, and codimension-1 extension `C_ext` of `ker H` whose non-codewords have distance at least `2` from `ker H`, the code `ker H` has covering radius `2`, a word `w` is a deep hole iff `H w ≠ 0` and its projective syndrome avoids all column points `X_P` (`avoidingPointsR3 H`), the avoiding count satisfies `M₃ = q² + q + 1 - n > 1`, `proposedWords (ker H) C_ext ⊆ deepHoles (ker H)`, total deep holes equal `M₃ (q - 1) q^(n - 3)`, and missed deep holes equal `(M₃ - 1) (q - 1) q^(n - 3) > 0`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness",
+      "lean_statement_sha256": "16f38fae85a593703f8a349c73812afb2346524c14a845c28da28a4b0072feea",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "EllipticCurveDeepHoles.Sanity.witness_redundancy_three_deep_holes_and_strictness"
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "For every odd-characteristic finite field `K` (`q = |K|`), smooth Weierstrass elliptic curve `W` in characteristic-not-2 normal form with `n ≥ q + 3`, surjective `4 × n` parity-check matrix `H` whose triples of distinct columns are linearly independent, and codimension-1 extension `C_ext` of `ker H` whose non-codewords have distance at least `3` from `ker H`, the code `ker H` has covering radius `3`, a word `w` is a deep hole iff `H w ≠ 0` and its projective syndrome avoids all secant lines through distinct column pairs `X_P, X_Q` (`avoidingPointsR4 H`), `proposedWords (ker H) C_ext ⊆ deepHoles (ker H)`, total deep holes equal `M₄ (q - 1) q^(n - 4)`, and missed deep holes equal `(M₄ - 1) (q - 1) q^(n - 4)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization",
+      "lean_statement_sha256": "9c0f27f29f34daa175fab352f9ad94b06499334dd740121a405b46493260586f",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_deep_holes_characterization"
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "For every smooth elliptic curve `W` over a finite field `K` with `n ≥ 3` affine points and every `4 × n` parity-check matrix `H` whose triples of distinct columns are linearly independent and which satisfies the atomic `E ≃ Pic⁰(E)` coplanar-quadruple sum criterion `CoplanarQuadrupleCriterion W H`, the doubled non-bundle intersection correction `quarticTwiceCorrection W` is even and the avoiding count satisfies `M₄ = (avoidingPointsR4 H).card = quarticFormula W`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula",
+      "lean_statement_sha256": "f952e7c466fa7309d12bb9e4d686b8cc094aa9f2edb282da9a84fa898a7082dd",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_M4_exact_group_formula"
+    },
+    {
+      "claim_id": "C6",
+      "informal_statement": "For every odd-characteristic finite field `K` (`q = |K|`) and smooth Weierstrass elliptic curve `W` in characteristic-not-2 normal form with `n ≥ q + 3` satisfying Hasse's bound `(n - q)² ≤ 4 q` (`HasseBound W`), the exact group formula strictly exceeds one: `1 < quarticFormula W`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "EllipticCurveDeepHoles.redundancy_four_M4_gt_one",
+      "lean_statement_sha256": "09cf168743a8f2411cb9f07fc406aa5aea9c7b557e6c526168cf71b1c4bc051e",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_M4_gt_one"
+    },
+    {
+      "claim_id": "C7",
+      "informal_statement": "For every odd-characteristic finite field `K` (`q = |K|`) and smooth Weierstrass elliptic curve `W` in characteristic-not-2 normal form with `n ≥ q + 3` satisfying Hasse's bound `(n - q)² ≤ 4 q` (`HasseBound W`), the exact group formula satisfies the uniform asymptotic bound `|quarticFormula W - (5 / 8) q³| ≤ 16 q^(5 / 2)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic",
+      "lean_statement_sha256": "efac2d4e44579ed71b21883e7f81dfac7732a46d71cdc0276c2ee377eeea0c59",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "EllipticCurveDeepHoles.Sanity.witness_redundancy_four_M4_uniform_asymptotic"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "EllipticCurveDeepHoles.codeDist",
+      "kind": "junk_value_api",
+      "justification": "The zero codeword belongs to every submodule, so the distance set contains d(w,0). A nonempty set of naturals has an attained least element. See codeDist_nonempty and exists_mem_codeDist."
+    },
+    {
+      "declaration": "EllipticCurveDeepHoles.coveringRadius",
+      "kind": "junk_value_api",
+      "justification": "The zero function belongs to the universe of received words for every coordinate type. With finite coordinates and field this supremum is an attained maximum, even at length zero."
+    },
+    {
+      "declaration": "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family",
+      "kind": "nat_truncating_sub",
+      "justification": "Odd field order gives q≥3 and n≥q+3≥6. The theorem proves s≥2. Thus n−3, q−1 and s−1 are ordinary differences, and 2^(s−1)≥2 before subtracting one."
+    },
+    {
+      "declaration": "EllipticCurveDeepHoles.quarticBase",
+      "kind": "nat_truncating_sub",
+      "justification": "Static flag only. Both q and n are cast to integers before subtraction and the natural choose count is cast before multiplication. The negative values −8 at (7,12) and −35 at (9,15) in sanity_quarticBase rule out saturation."
+    },
+    {
+      "declaration": "EllipticCurveDeepHoles.quarticFormula",
+      "kind": "division_operator",
+      "justification": "Euclidean division in ℤ uses positive divisor 2. On the nonfixed range A ↦ T−A is a fixed-point-free involution preserving h_A h_B−j_AB by symmetry, so every contribution is paired. C5 also proves divisibility. The pairing alone works for C6 and C7."
+    },
+    {
+      "declaration": "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic",
+      "kind": "division_operator",
+      "justification": "The coefficient 5/8 and exponent 5/2 are both real divisions with nonzero denominators. The right power has positive real base q and a real exponent. The integer formula is cast before subtraction."
+    },
+    {
+      "declaration": "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization",
+      "kind": "nat_truncating_sub",
+      "justification": "q≥3 and n≥q+3 ensure q−1 and n−4 are safe. The strict dimension increase supplies an extra word. Its distance ≥3 excludes syndrome zero and every two-column span, so M₄≥1 before subtraction. See hM4_ge1 in Syndrome.lean."
+    },
+    {
+      "declaration": "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness",
+      "kind": "nat_truncating_sub",
+      "justification": "q≥3 and n≥q+3 protect q−1 and n−3. Pair independence gives n distinct projective points in a plane of size q²+q+1. Also n≤2q by the fiber bound, so the complement has size at least q²−q+1>1. Neither subtraction truncates."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "EllipticCurveDeepHoles.affinePoints",
+      "discipline": "info-coding",
+      "canonical_reference": "Weierstrass affine equation, target setting D",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Filtering all coordinate pairs retains precisely the rational solutions. Smoothness at the uses excludes singular points. Infinity has no affine pair."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.AffinePt",
+      "discipline": "info-coding",
+      "canonical_reference": "Rational evaluation set D in sources/target.md",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The subtype carries one index per solution. Proof irrelevance prevents duplicate coordinates and reordering preserves distance."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.toPoint",
+      "discipline": "info-coding",
+      "canonical_reference": "Mathlib WeierstrassCurve.Affine.Point.mk",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The equation evidence and ellipticity give the group point with the same coordinates. Distinct affine inputs remain distinct and never give the identity."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.allPoints",
+      "discipline": "info-coding",
+      "canonical_reference": "E(K) = D ∪ {O}, sources/target.md",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The image of every affine index plus the identity covers both constructors of the point type. This includes the zero sum class."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.codeDist",
+      "discipline": "info-coding",
+      "canonical_reference": "Minimum Hamming distance to a code, target setting",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The possible distances use the full submodule. Zero provides a witness and the natural infimum is attained."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.coveringRadius",
+      "discipline": "info-coding",
+      "canonical_reference": "Hamming covering radius, target setting",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The supremum ranges over all received words. This finite set includes the zero word even for an empty coordinate type."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.IsDeepHole",
+      "discipline": "info-coding",
+      "canonical_reference": "Deep hole definition, sources/target.md",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Equality with the global maximum expresses attainment without a strictness assumption or membership filter."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.deepHoles",
+      "discipline": "info-coding",
+      "canonical_reference": "DH in sources/target.md",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The finite filter counts actual maximizing words, including different representatives of one coset."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.proposedWords",
+      "discipline": "info-coding",
+      "canonical_reference": "Zhang–Wan Conjecture 1.4 as quoted in sources/target.md",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Membership in the extension and exclusion from the smaller space implement the indicated difference. Inclusion holds in the applications."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.codeC2",
+      "discipline": "info-coding",
+      "canonical_reference": "C1 and the genus-one basis of L(2O)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The span of evaluated 1 and x on D is exactly the specified space. Their pole orders are 0 and 2. At least two abscissas occur since n exceeds two."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.codeC3",
+      "discipline": "info-coding",
+      "canonical_reference": "C1–C2 and the genus-one basis of L(3O)",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Adjoining the evaluated y of pole order three gives the proposed larger span. Opposite nonzero ordinates above a paired x distinguish y from any affine function of x."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.pairedAbscissas",
+      "discipline": "info-coding",
+      "canonical_reference": "Two-point fibers, sources/target.md part 1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Exactly two distinct affine indices must have that abscissa. A singleton with y zero fails this test."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.signWord",
+      "discipline": "info-coding",
+      "canonical_reference": "Signed evaluation in sources/target.md part 1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "One Boolean per abscissa multiplies only the y term by plus or minus one. No pointwise independent sign within a fiber is possible."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.signFamily",
+      "discipline": "info-coding",
+      "canonical_reference": "C1 fiber-sign construction",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The filter requires nonzero c and positive signs off paired fibers. It counts functions once despite the global sign and coefficient symmetry."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.ternaryCurve",
+      "discipline": "info-coding",
+      "canonical_reference": "C2 explicit cubic over the field of order three",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Coefficients (0,0,0,−1,1) give the required equation. The derivative of the cubic is constant −1 in this field."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.ternaryCoords",
+      "discipline": "info-coding",
+      "canonical_reference": "C2 order using representatives 0,1,2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The six entries exhaust the three abscissas with ordinates 1 then 2. Each satisfies the equation since x³=x."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.ternaryWitness",
+      "discipline": "info-coding",
+      "canonical_reference": "C2 missed word",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The Boolean is false precisely at zero. This exchanges the first two ordinates and preserves the other four."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.colVec",
+      "discipline": "info-coding",
+      "canonical_reference": "Parity-check columns X_P, sources/target.md part 2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Evaluation at a fixed column over all Fin r rows gives the syndrome of the corresponding coordinate unit vector."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.projAll",
+      "discipline": "info-coding",
+      "canonical_reference": "Projective space of the syndrome vector space",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Mathlib projectivization uses nonzero vectors up to unit scaling. The source converts the full universe to a finite set."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.colProjSet",
+      "discipline": "info-coding",
+      "canonical_reference": "Projective column set in part 2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The nonzero proof permits taking the class and the set removes duplicates. Independence in the relevant theorems prevents zero or proportional columns."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.onSecantLine",
+      "discipline": "info-coding",
+      "canonical_reference": "Projective join of distinct column points, part 2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Two distinct indices and two unrestricted coefficients include the endpoints. The span condition is invariant under rescaling the representative. Triple independence with n ≥ 3 ensures genuine lines."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.avoidingPointsR3",
+      "discipline": "info-coding",
+      "canonical_reference": "M₃ avoidance locus in C3",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Complementing the column classes in the whole projective plane excludes exactly the nonzero one-coordinate syndromes."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.avoidingPointsR4",
+      "discipline": "info-coding",
+      "canonical_reference": "M₄ avoidance locus in C4–C5",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Negating existence of a secant through the point removes the union of closed lines in projective three-space, including the column classes."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.totalSum",
+      "discipline": "info-coding",
+      "canonical_reference": "Group sum T in sources/target.md part 2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The sum takes every affine point once in the elliptic curve group, with no coordinatewise addition."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.pairSumCount",
+      "discipline": "info-coding",
+      "canonical_reference": "Unordered pair count h_A, part 2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Two-element subsets of D exclude repeats and count each ordering just once. The group sum is tested against A."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.commonEndpointCount",
+      "discipline": "info-coding",
+      "canonical_reference": "Shared endpoint count j_(A,B), part 2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The filtered objects are endpoints. Each has a distinct partner for each prescribed sum. A≠B ensures different partners wherever the correction uses j."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.quarticBase",
+      "discipline": "info-coding",
+      "canonical_reference": "First line of the M₄ formula in sources/target.md",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Projective space size minus n endpoints and q−1 interior points per unordered pair is signed. The base may be negative."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.quarticTwiceCorrection",
+      "discipline": "info-coding",
+      "canonical_reference": "Nonfixed part of the M₄ formula, part 2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Both A and T−A occur when distinct. The integer product of pair counts loses one for each common endpoint, with no division yet."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.quarticBundleCorrection",
+      "discipline": "info-coding",
+      "canonical_reference": "Fixed part of the M₄ formula, part 2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each solution of 2A=T contributes the positive part of h_A−1. Empty and singleton bundles give zero."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.quarticFormula",
+      "discipline": "info-coding",
+      "canonical_reference": "C5 and the displayed M₄ identity in part 2",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Only the nonfixed sum is divided by two. The fixed-point-free pairing makes the division exact, and C5 explicitly proves divisibility."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.CoplanarQuadrupleCriterion",
+      "discipline": "info-coding",
+      "canonical_reference": "C5 incidence premise, Silverman III.3.4–3.5 applied to the complementary divisor",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The four-element guard enforces distinct indices. Dependence is equivalent by hypothesis to sum T. This is a matrix condition for C5. Its specialization to divisor codes needs an external argument."
+    },
+    {
+      "decl": "EllipticCurveDeepHoles.HasseBound",
+      "discipline": "info-coding",
+      "canonical_reference": "Hasse (1936), Sutherland 18.783 Lecture 8 (2019), p. 1",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Since N=n+1, the squared deviation from q+1 is (n−q)² in integers. Squaring the nonnegative absolute-value bound is reversible."
+    }
+  ]
+}

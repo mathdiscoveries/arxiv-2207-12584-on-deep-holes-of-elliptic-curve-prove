@@ -1,0 +1,511 @@
+@EllipticCurveDeepHoles.affinePt_eq_cubic : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  (W : WeierstrassCurve K) [W.IsCharNeTwoNF] (P : EllipticCurveDeepHoles.AffinePt W),
+  (↑P).2 ^ 2 = (↑P).1 ^ 3 + W.a₂ * (↑P).1 ^ 2 + W.a₄ * (↑P).1 + W.a₆
+@EllipticCurveDeepHoles.card_affinePt_le_two_mul_q : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [DecidableEq K] (W : WeierstrassCurve K) [W.IsCharNeTwoNF],
+  Fintype.card (EllipticCurveDeepHoles.AffinePt W) ≤ 2 * Fintype.card K
+@EllipticCurveDeepHoles.card_allPoints : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K)
+  [inst_2 : W.IsElliptic],
+  (EllipticCurveDeepHoles.allPoints W).card = Fintype.card (EllipticCurveDeepHoles.AffinePt W) + 1
+@EllipticCurveDeepHoles.card_double_eq_le_four : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] [W.IsCharNeTwoNF] (B : W.toAffine.Point),
+      {P ∈ EllipticCurveDeepHoles.allPoints W | P + P = B}.card ≤ 4
+@EllipticCurveDeepHoles.card_fiber_le_two : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K] (W : WeierstrassCurve K) [W.IsCharNeTwoNF] (x : K), {P | (↑P).1 = x}.card ≤ 2
+@EllipticCurveDeepHoles.card_ker_mulVecLin : ∀ {r : ℕ} {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [DecidableEq ι]
+  [inst_2 : Field K] [inst_3 : Fintype K] [DecidableEq K],
+  r ≤ Fintype.card ι →
+    ∀ (H : Matrix (Fin r) ι K),
+      Function.Surjective H.mulVec →
+        Module.finrank K ↥H.mulVecLin.ker = Fintype.card ι - r ∧
+          Nat.card ↥H.mulVecLin.ker = Fintype.card K ^ (Fintype.card ι - r)
+@EllipticCurveDeepHoles.card_nonInv_bounds : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] [W.IsCharNeTwoNF],
+      have NonInv := {A ∈ EllipticCurveDeepHoles.allPoints W | A + A ≠ EllipticCurveDeepHoles.totalSum W};
+      have Inv := {A ∈ EllipticCurveDeepHoles.allPoints W | A + A = EllipticCurveDeepHoles.totalSum W};
+      Inv.card ≤ 4 ∧ NonInv.card + Inv.card = Fintype.card (EllipticCurveDeepHoles.AffinePt W) + 1
+EllipticCurveDeepHoles.card_projAll : ∀ (K : Type u_1) [inst : Field K] [inst_1 : Fintype K] (r : ℕ),
+  (EllipticCurveDeepHoles.projAll K r).card = ∑ i ∈ Finset.range r, Fintype.card K ^ i
+@EllipticCurveDeepHoles.card_proposedWords_C2_C3 : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF],
+      Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) →
+        (EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W)
+              (EllipticCurveDeepHoles.codeC3 W)).card =
+          (Fintype.card K - 1) * Fintype.card K ^ 2
+@EllipticCurveDeepHoles.card_proposedWords_codim_one : ∀ {r : ℕ} {ι : Type u_1} {K : Type u_2} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : Fintype K] [inst_4 : DecidableEq K],
+  r ≤ Fintype.card ι →
+    ∀ (H : Matrix (Fin r) ι K),
+      Function.Surjective H.mulVec →
+        ∀ (Cext : Submodule K (ι → K)),
+          H.mulVecLin.ker ≤ Cext →
+            Module.finrank K ↥Cext = Module.finrank K ↥H.mulVecLin.ker + 1 →
+              (EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext).card =
+                (Fintype.card K - 1) * Fintype.card K ^ (Fintype.card ι - r)
+@EllipticCurveDeepHoles.card_signFamily : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF],
+      Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) →
+        (EllipticCurveDeepHoles.signFamily W).card =
+          2 ^ ((EllipticCurveDeepHoles.pairedAbscissas W).card - 1) * (Fintype.card K - 1) * Fintype.card K ^ 2
+@EllipticCurveDeepHoles.card_twoTorsion_le_four : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] [W.IsCharNeTwoNF],
+      {P ∈ EllipticCurveDeepHoles.allPoints W | P + P = 0}.card ≤ 4
+@EllipticCurveDeepHoles.card_words_mapping_to_projSet : ∀ {r : ℕ} {ι : Type u_1} {K : Type u_2} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : Fintype K] [DecidableEq K],
+  r ≤ Fintype.card ι →
+    ∀ (H : Matrix (Fin r) ι K),
+      Function.Surjective H.mulVec →
+        ∀ (S : Finset (Projectivization K (Fin r → K))),
+          {w | ∃ (hv : H.mulVec w ≠ 0), Projectivization.mk K (H.mulVec w) hv ∈ S}.card =
+            S.card * (Fintype.card K - 1) * Fintype.card K ^ (Fintype.card ι - r)
+@EllipticCurveDeepHoles.card_zeroY_le_three : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K] (W : WeierstrassCurve K) [W.IsCharNeTwoNF], {P | (↑P).2 = 0}.card ≤ 3
+@EllipticCurveDeepHoles.codeDist_add_mem : ∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K]
+  [inst_2 : DecidableEq K] {C : Submodule K (ι → K)} {w c : ι → K},
+  c ∈ C → EllipticCurveDeepHoles.codeDist C (w + c) = EllipticCurveDeepHoles.codeDist C w
+@EllipticCurveDeepHoles.codeDist_codeC2_le : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF],
+      Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) →
+        ∀ (w : EllipticCurveDeepHoles.AffinePt W → K),
+          EllipticCurveDeepHoles.codeDist (EllipticCurveDeepHoles.codeC2 W) w ≤
+            Fintype.card (EllipticCurveDeepHoles.AffinePt W) - 3
+@EllipticCurveDeepHoles.codeDist_ker_le_one_iff : ∀ {r : ℕ} {ι : Type u_1} {K : Type u_2} [inst : Fintype ι]
+  [DecidableEq ι] [inst_2 : Field K] [inst_3 : DecidableEq K] (H : Matrix (Fin r) ι K) (w : ι → K),
+  EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w ≤ 1 ↔
+    H.mulVec w = 0 ∨ ∃ P a, H.mulVec w = a • EllipticCurveDeepHoles.colVec H P
+@EllipticCurveDeepHoles.codeDist_ker_le_three_of_span : ∀ {r : ℕ} {ι : Type u_1} {K : Type u_2} [inst : Fintype ι]
+  [DecidableEq ι] [inst_2 : Field K] [inst_3 : DecidableEq K] (H : Matrix (Fin r) ι K) (w : ι → K) {P Q R : ι}
+  {a b c : K},
+  H.mulVec w =
+      a • EllipticCurveDeepHoles.colVec H P + b • EllipticCurveDeepHoles.colVec H Q +
+        c • EllipticCurveDeepHoles.colVec H R →
+    EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w ≤ 3
+@EllipticCurveDeepHoles.codeDist_ker_le_two_iff : ∀ {r : ℕ} {ι : Type u_1} {K : Type u_2} [inst : Fintype ι]
+  [DecidableEq ι] [inst_2 : Field K] [inst_3 : DecidableEq K],
+  2 ≤ Fintype.card ι →
+    ∀ (H : Matrix (Fin r) ι K) (w : ι → K),
+      EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w ≤ 2 ↔
+        ∃ P Q a b, P ≠ Q ∧ H.mulVec w = a • EllipticCurveDeepHoles.colVec H P + b • EllipticCurveDeepHoles.colVec H Q
+@EllipticCurveDeepHoles.codeDist_le_coveringRadius : ∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : Fintype K] [inst_4 : DecidableEq K] (C : Submodule K (ι → K))
+  (w : ι → K), EllipticCurveDeepHoles.codeDist C w ≤ EllipticCurveDeepHoles.coveringRadius C
+@EllipticCurveDeepHoles.codeDist_le_iff : ∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K]
+  [inst_2 : DecidableEq K] {C : Submodule K (ι → K)} {w : ι → K} {d : ℕ},
+  EllipticCurveDeepHoles.codeDist C w ≤ d ↔ ∃ c ∈ C, hammingDist w c ≤ d
+@EllipticCurveDeepHoles.codeDist_le_of_mem : ∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K]
+  [inst_2 : DecidableEq K] {C : Submodule K (ι → K)} {w c : ι → K},
+  c ∈ C → EllipticCurveDeepHoles.codeDist C w ≤ hammingDist w c
+@EllipticCurveDeepHoles.codeDist_nonempty : ∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K]
+  [inst_2 : DecidableEq K] (C : Submodule K (ι → K)) (w : ι → K), {d | ∃ c ∈ C, hammingDist w c = d}.Nonempty
+@EllipticCurveDeepHoles.codeDist_smul : ∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K]
+  [inst_2 : DecidableEq K] {C : Submodule K (ι → K)} {a : K},
+  a ≠ 0 → ∀ (w : ι → K), EllipticCurveDeepHoles.codeDist C (a • w) = EllipticCurveDeepHoles.codeDist C w
+@EllipticCurveDeepHoles.commonEndpointCount_le_mul : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K] (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] {A B : W.toAffine.Point},
+  A ≠ B →
+    EllipticCurveDeepHoles.commonEndpointCount W A B ≤
+      EllipticCurveDeepHoles.pairSumCount W A * EllipticCurveDeepHoles.pairSumCount W B
+@EllipticCurveDeepHoles.commonEndpointCount_le_n : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K] (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] (A B : W.toAffine.Point),
+  EllipticCurveDeepHoles.commonEndpointCount W A B ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)
+@EllipticCurveDeepHoles.coveringRadius_eq_of_bounds : ∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : Fintype K] [inst_4 : DecidableEq K] {C : Submodule K (ι → K)}
+  {ρ : ℕ},
+  (∀ (w : ι → K), EllipticCurveDeepHoles.codeDist C w ≤ ρ) →
+    (∃ w, ρ ≤ EllipticCurveDeepHoles.codeDist C w) → EllipticCurveDeepHoles.coveringRadius C = ρ
+@EllipticCurveDeepHoles.coveringRadius_le_iff : ∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] [inst_2 : Field K] [inst_3 : Fintype K] [inst_4 : DecidableEq K] {C : Submodule K (ι → K)}
+  {ρ : ℕ}, EllipticCurveDeepHoles.coveringRadius C ≤ ρ ↔ ∀ (w : ι → K), EllipticCurveDeepHoles.codeDist C w ≤ ρ
+@EllipticCurveDeepHoles.cubic_poly_roots_le_three : ∀ {K : Type u_1} [inst : Field K] (c a₂ a₄ a₆ d₀ d₁ : K),
+  c ≠ 0 →
+    have F :=
+      Polynomial.C (c ^ 2) *
+          (Polynomial.X ^ 3 + Polynomial.C a₂ * Polynomial.X ^ 2 + Polynomial.C a₄ * Polynomial.X + Polynomial.C a₆) -
+        (Polynomial.C d₀ + Polynomial.C d₁ * Polynomial.X) ^ 2;
+    F ≠ 0 ∧ F.natDegree ≤ 3
+@EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF],
+      Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) →
+        2 ≤ (EllipticCurveDeepHoles.pairedAbscissas W).card ∧
+          EllipticCurveDeepHoles.coveringRadius (EllipticCurveDeepHoles.codeC2 W) =
+              Fintype.card (EllipticCurveDeepHoles.AffinePt W) - 3 ∧
+            EllipticCurveDeepHoles.signFamily W ⊆ EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.codeC2 W) ∧
+              (EllipticCurveDeepHoles.signFamily W).card =
+                  2 ^ ((EllipticCurveDeepHoles.pairedAbscissas W).card - 1) * (Fintype.card K - 1) *
+                    Fintype.card K ^ 2 ∧
+                EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W)
+                      (EllipticCurveDeepHoles.codeC3 W) =
+                    {w ∈ EllipticCurveDeepHoles.signFamily W |
+                      ∃ a b c s0,
+                        c ≠ 0 ∧
+                          w =
+                            EllipticCurveDeepHoles.signWord W a b c fun x =>
+                              if x ∈ EllipticCurveDeepHoles.pairedAbscissas W then s0 else true} ∧
+                  (EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W)
+                          (EllipticCurveDeepHoles.codeC3 W)).card =
+                      (Fintype.card K - 1) * Fintype.card K ^ 2 ∧
+                    (2 ^ ((EllipticCurveDeepHoles.pairedAbscissas W).card - 1) - 1) * (Fintype.card K - 1) *
+                          Fintype.card K ^ 2 ≤
+                        (EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.codeC2 W) \
+                            EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W)
+                              (EllipticCurveDeepHoles.codeC3 W)).card ∧
+                      0 <
+                        (EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.codeC2 W) \
+                            EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W)
+                              (EllipticCurveDeepHoles.codeC3 W)).card
+@EllipticCurveDeepHoles.equation_charNeTwo_iff : ∀ {K : Type u_1} [inst : Field K] (W : WeierstrassCurve K)
+  [W.IsCharNeTwoNF] (x y : K), W.toAffine.Equation x y ↔ y ^ 2 = x ^ 3 + W.a₂ * x ^ 2 + W.a₄ * x + W.a₆
+@EllipticCurveDeepHoles.exists_mem_codeDist : ∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K]
+  [inst_2 : DecidableEq K] (C : Submodule K (ι → K)) (w : ι → K),
+  ∃ c ∈ C, hammingDist w c = EllipticCurveDeepHoles.codeDist C w
+@EllipticCurveDeepHoles.exists_span_two_in_dim_three : ∀ {K : Type u_1} {V : Type u_2} [inst : Field K]
+  [inst_1 : Fintype K] [DecidableEq K] [inst_3 : AddCommGroup V] [inst_4 : Module K V],
+  Module.finrank K V = 3 →
+    ∀ {ι : Type u_3} [inst_5 : Fintype ι] [DecidableEq ι],
+      Fintype.card K + 1 < Fintype.card ι →
+        ∀ (f : ι → V),
+          (∀ (P Q : ι), P ≠ Q → LinearIndependent K ![f P, f Q]) → ∀ (v : V), ∃ P Q a b, P ≠ Q ∧ v = a • f P + b • f Q
+@EllipticCurveDeepHoles.fiber_eq_or_neg : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  (W : WeierstrassCurve K) [inst_2 : W.IsCharNeTwoNF] {P Q : EllipticCurveDeepHoles.AffinePt W},
+  (↑Q).1 = (↑P).1 → Q = P ∨ Q = EllipticCurveDeepHoles.negAffinePt W P
+@EllipticCurveDeepHoles.fiber_y_eq_or_neg : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  (W : WeierstrassCurve K) [W.IsCharNeTwoNF] {P Q : EllipticCurveDeepHoles.AffinePt W},
+  (↑Q).1 = (↑P).1 → (↑Q).2 = (↑P).2 ∨ (↑Q).2 = -(↑P).2
+@EllipticCurveDeepHoles.hammingDist_add_right : ∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K]
+  [inst_2 : DecidableEq K] (u v c : ι → K), hammingDist (u + c) (v + c) = hammingDist u v
+@EllipticCurveDeepHoles.hammingDist_eq_card_sub_agree : ∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [Field K]
+  [inst_2 : DecidableEq K] (u v : ι → K), hammingDist u v + {i | u i = v i}.card = Fintype.card ι
+@EllipticCurveDeepHoles.hammingDist_smul : ∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K]
+  [inst_2 : DecidableEq K] {a : K}, a ≠ 0 → ∀ (u v : ι → K), hammingDist (a • u) (a • v) = hammingDist u v
+@EllipticCurveDeepHoles.le_codeDist_iff : ∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : Field K]
+  [inst_2 : DecidableEq K] {C : Submodule K (ι → K)} {w : ι → K} {d : ℕ},
+  d ≤ EllipticCurveDeepHoles.codeDist C w ↔ ∀ c ∈ C, d ≤ hammingDist w c
+@EllipticCurveDeepHoles.mem_affinePoints_iff : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  (W : WeierstrassCurve K) (p : K × K), p ∈ EllipticCurveDeepHoles.affinePoints W ↔ W.toAffine.Equation p.1 p.2
+@EllipticCurveDeepHoles.mem_allPoints : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K)
+  [inst_2 : W.IsElliptic] (x : W.toAffine.Point), x ∈ EllipticCurveDeepHoles.allPoints W
+@EllipticCurveDeepHoles.mem_codeC2_iff : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K)
+  (c : EllipticCurveDeepHoles.AffinePt W → K), c ∈ EllipticCurveDeepHoles.codeC2 W ↔ ∃ a b, c = fun P => a + b * (↑P).1
+@EllipticCurveDeepHoles.mem_codeC3_iff : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K)
+  (w : EllipticCurveDeepHoles.AffinePt W → K),
+  w ∈ EllipticCurveDeepHoles.codeC3 W ↔ ∃ a b c, w = fun P => a + b * (↑P).1 + c * (↑P).2
+@EllipticCurveDeepHoles.mem_pairedAbscissas_iff : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF] (x : K),
+      x ∈ EllipticCurveDeepHoles.pairedAbscissas W ↔ ∃ P, (↑P).1 = x ∧ (↑P).2 ≠ 0
+@EllipticCurveDeepHoles.mem_pairedAbscissas_of_y_ne_zero : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF] {P : EllipticCurveDeepHoles.AffinePt W},
+      (↑P).2 ≠ 0 → (↑P).1 ∈ EllipticCurveDeepHoles.pairedAbscissas W
+@EllipticCurveDeepHoles.mem_projAll : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] {r : ℕ}
+  (p : Projectivization K (Fin r → K)), p ∈ EllipticCurveDeepHoles.projAll K r
+@EllipticCurveDeepHoles.mulVec_single : ∀ {r : ℕ} {ι : Type u_1} {K : Type u_2} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] [inst_2 : Field K] (H : Matrix (Fin r) ι K) (P : ι) (a : K),
+  H.mulVec (Pi.single P a) = a • EllipticCurveDeepHoles.colVec H P
+@EllipticCurveDeepHoles.n_sub_five_le_two_mul_pairSumCount : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] [W.IsCharNeTwoNF] (A : W.toAffine.Point),
+      Fintype.card (EllipticCurveDeepHoles.AffinePt W) ≤ 2 * EllipticCurveDeepHoles.pairSumCount W A + 5
+@EllipticCurveDeepHoles.neg_toPoint_eq : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] (W : WeierstrassCurve K)
+  [inst_2 : W.IsElliptic] [inst_3 : W.IsCharNeTwoNF] (P : EllipticCurveDeepHoles.AffinePt W),
+  -EllipticCurveDeepHoles.toPoint W P = EllipticCurveDeepHoles.toPoint W (EllipticCurveDeepHoles.negAffinePt W P)
+@EllipticCurveDeepHoles.odd_card_field : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [DecidableEq K],
+  2 ≠ 0 → Odd (Fintype.card K)
+@EllipticCurveDeepHoles.proposedWords_eq_const_sign : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF],
+      Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) →
+        EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.codeC2 W) (EllipticCurveDeepHoles.codeC3 W) =
+          {w ∈ EllipticCurveDeepHoles.signFamily W |
+            ∃ a b c s0,
+              c ≠ 0 ∧
+                w =
+                  EllipticCurveDeepHoles.signWord W a b c fun x =>
+                    if x ∈ EllipticCurveDeepHoles.pairedAbscissas W then s0 else true}
+@EllipticCurveDeepHoles.quarticBundleCorrection_nonneg : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K] (W : WeierstrassCurve K) [inst_3 : W.IsElliptic],
+  0 ≤ EllipticCurveDeepHoles.quarticBundleCorrection W
+@EllipticCurveDeepHoles.quarticTwiceCorrection_nonneg : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K] (W : WeierstrassCurve K) [inst_3 : W.IsElliptic],
+  0 ≤ EllipticCurveDeepHoles.quarticTwiceCorrection W
+@EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K] (W : WeierstrassCurve K) [inst_3 : W.IsElliptic],
+  3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) →
+    ∀ (H : Matrix (Fin 4) (EllipticCurveDeepHoles.AffinePt W) K),
+      (∀ (P Q R : EllipticCurveDeepHoles.AffinePt W),
+          {P, Q, R}.card = 3 →
+            LinearIndependent K
+              ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q,
+                EllipticCurveDeepHoles.colVec H R]) →
+        EllipticCurveDeepHoles.CoplanarQuadrupleCriterion W H →
+          2 ∣ EllipticCurveDeepHoles.quarticTwiceCorrection W ∧
+            ↑(EllipticCurveDeepHoles.avoidingPointsR4 H).card = EllipticCurveDeepHoles.quarticFormula W
+@EllipticCurveDeepHoles.redundancy_four_M4_gt_one : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] [W.IsCharNeTwoNF],
+      Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) →
+        EllipticCurveDeepHoles.HasseBound W → 1 < EllipticCurveDeepHoles.quarticFormula W
+@EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] [W.IsCharNeTwoNF],
+      Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) →
+        EllipticCurveDeepHoles.HasseBound W →
+          |↑(EllipticCurveDeepHoles.quarticFormula W) - 5 / 8 * ↑(Fintype.card K) ^ 3| ≤
+            16 * ↑(Fintype.card K) ^ (5 / 2)
+@EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization : ∀ {K : Type u_1} [inst : Field K]
+  [inst_1 : Fintype K] [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF],
+      Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) →
+        ∀ (H : Matrix (Fin 4) (EllipticCurveDeepHoles.AffinePt W) K),
+          Function.Surjective H.mulVec →
+            (∀ (P Q R : EllipticCurveDeepHoles.AffinePt W),
+                {P, Q, R}.card = 3 →
+                  LinearIndependent K
+                    ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q,
+                      EllipticCurveDeepHoles.colVec H R]) →
+              ∀ (Cext : Submodule K (EllipticCurveDeepHoles.AffinePt W → K)),
+                H.mulVecLin.ker ≤ Cext →
+                  Module.finrank K ↥Cext = Module.finrank K ↥H.mulVecLin.ker + 1 →
+                    (∀ w ∈ Cext, w ∉ H.mulVecLin.ker → 3 ≤ EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w) →
+                      EllipticCurveDeepHoles.coveringRadius H.mulVecLin.ker = 3 ∧
+                        (∀ (w : EllipticCurveDeepHoles.AffinePt W → K),
+                            EllipticCurveDeepHoles.IsDeepHole H.mulVecLin.ker w ↔
+                              ∃ (hv : H.mulVec w ≠ 0),
+                                Projectivization.mk K (H.mulVec w) hv ∈ EllipticCurveDeepHoles.avoidingPointsR4 H) ∧
+                          EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext ⊆
+                              EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker ∧
+                            (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker).card =
+                                (EllipticCurveDeepHoles.avoidingPointsR4 H).card * (Fintype.card K - 1) *
+                                  Fintype.card K ^ (Fintype.card (EllipticCurveDeepHoles.AffinePt W) - 4) ∧
+                              (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker \
+                                    EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext).card =
+                                ((EllipticCurveDeepHoles.avoidingPointsR4 H).card - 1) * (Fintype.card K - 1) *
+                                  Fintype.card K ^ (Fintype.card (EllipticCurveDeepHoles.AffinePt W) - 4)
+@EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness : ∀ {K : Type u_1} [inst : Field K]
+  [inst_1 : Fintype K] [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF],
+      Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) →
+        ∀ (H : Matrix (Fin 3) (EllipticCurveDeepHoles.AffinePt W) K),
+          Function.Surjective H.mulVec →
+            (∀ (P Q : EllipticCurveDeepHoles.AffinePt W),
+                P ≠ Q → LinearIndependent K ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q]) →
+              ∀ (Cext : Submodule K (EllipticCurveDeepHoles.AffinePt W → K)),
+                H.mulVecLin.ker ≤ Cext →
+                  Module.finrank K ↥Cext = Module.finrank K ↥H.mulVecLin.ker + 1 →
+                    (∀ w ∈ Cext, w ∉ H.mulVecLin.ker → 2 ≤ EllipticCurveDeepHoles.codeDist H.mulVecLin.ker w) →
+                      EllipticCurveDeepHoles.coveringRadius H.mulVecLin.ker = 2 ∧
+                        (∀ (w : EllipticCurveDeepHoles.AffinePt W → K),
+                            EllipticCurveDeepHoles.IsDeepHole H.mulVecLin.ker w ↔
+                              ∃ (hv : H.mulVec w ≠ 0),
+                                Projectivization.mk K (H.mulVec w) hv ∈ EllipticCurveDeepHoles.avoidingPointsR3 H) ∧
+                          (EllipticCurveDeepHoles.avoidingPointsR3 H).card =
+                              Fintype.card K ^ 2 + Fintype.card K + 1 -
+                                Fintype.card (EllipticCurveDeepHoles.AffinePt W) ∧
+                            1 < (EllipticCurveDeepHoles.avoidingPointsR3 H).card ∧
+                              EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext ⊆
+                                  EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker ∧
+                                (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker).card =
+                                    (EllipticCurveDeepHoles.avoidingPointsR3 H).card * (Fintype.card K - 1) *
+                                      Fintype.card K ^ (Fintype.card (EllipticCurveDeepHoles.AffinePt W) - 3) ∧
+                                  (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker \
+                                          EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext).card =
+                                      ((EllipticCurveDeepHoles.avoidingPointsR3 H).card - 1) * (Fintype.card K - 1) *
+                                        Fintype.card K ^ (Fintype.card (EllipticCurveDeepHoles.AffinePt W) - 3) ∧
+                                    0 <
+                                      (EllipticCurveDeepHoles.deepHoles H.mulVecLin.ker \
+                                          EllipticCurveDeepHoles.proposedWords H.mulVecLin.ker Cext).card
+@EllipticCurveDeepHoles.signWord_agree_card_le_three : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K] (W : WeierstrassCurve K) [W.IsCharNeTwoNF] (a b c a' b' : K),
+  c ≠ 0 → ∀ (ε : K → Bool), {P | EllipticCurveDeepHoles.signWord W a b c ε P = a' + b' * (↑P).1}.card ≤ 3
+@EllipticCurveDeepHoles.signWord_dist_ge : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K] (W : WeierstrassCurve K) [W.IsCharNeTwoNF] (a b c : K),
+  c ≠ 0 →
+    ∀ (ε : K → Bool),
+      Fintype.card (EllipticCurveDeepHoles.AffinePt W) - 3 ≤
+        EllipticCurveDeepHoles.codeDist (EllipticCurveDeepHoles.codeC2 W) (EllipticCurveDeepHoles.signWord W a b c ε)
+@EllipticCurveDeepHoles.signWord_eq_iff : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF],
+      Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) →
+        ∀ {a₁ b₁ c₁ a₂ b₂ c₂ : K},
+          c₁ ≠ 0 →
+            c₂ ≠ 0 →
+              ∀ {ε₁ ε₂ : K → Bool},
+                (∀ x ∉ EllipticCurveDeepHoles.pairedAbscissas W, ε₁ x = true) →
+                  (∀ x ∉ EllipticCurveDeepHoles.pairedAbscissas W, ε₂ x = true) →
+                    (EllipticCurveDeepHoles.signWord W a₁ b₁ c₁ ε₁ = EllipticCurveDeepHoles.signWord W a₂ b₂ c₂ ε₂ ↔
+                      a₁ = a₂ ∧
+                        b₁ = b₂ ∧
+                          (c₁ = c₂ ∧ ε₁ = ε₂ ∨ c₁ = -c₂ ∧ ∀ x ∈ EllipticCurveDeepHoles.pairedAbscissas W, ε₁ x = !ε₂ x))
+EllipticCurveDeepHoles.ternaryCoords_mem : ∀ (i : Fin 6),
+  EllipticCurveDeepHoles.ternaryCoords i ∈ EllipticCurveDeepHoles.affinePoints EllipticCurveDeepHoles.ternaryCurve
+EllipticCurveDeepHoles.ternaryCurve_eq_iff : ∀ (x y : ZMod 3),
+  EllipticCurveDeepHoles.ternaryCurve.toAffine.Equation x y ↔ y ≠ 0
+EllipticCurveDeepHoles.ternaryCurve_isElliptic : EllipticCurveDeepHoles.ternaryCurve.IsElliptic
+EllipticCurveDeepHoles.ternary_card_affinePt : Fintype.card
+    (EllipticCurveDeepHoles.AffinePt EllipticCurveDeepHoles.ternaryCurve) =
+  6
+EllipticCurveDeepHoles.ternary_card_deepHoles : (EllipticCurveDeepHoles.deepHoles
+      (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve)).card =
+  216
+EllipticCurveDeepHoles.ternary_card_pairedAbscissas : (EllipticCurveDeepHoles.pairedAbscissas
+      EllipticCurveDeepHoles.ternaryCurve).card =
+  3
+EllipticCurveDeepHoles.ternary_dim2_counterexample : EllipticCurveDeepHoles.ternaryCurve.IsElliptic ∧
+  EllipticCurveDeepHoles.ternaryCurve.IsCharNeTwoNF ∧
+    Fintype.card (EllipticCurveDeepHoles.AffinePt EllipticCurveDeepHoles.ternaryCurve) = 6 ∧
+      (∀ (i : Fin 6),
+          ∃ (h :
+            EllipticCurveDeepHoles.ternaryCoords i ∈
+              EllipticCurveDeepHoles.affinePoints EllipticCurveDeepHoles.ternaryCurve),
+            EllipticCurveDeepHoles.ternaryWitness ⟨EllipticCurveDeepHoles.ternaryCoords i, h⟩ = ![2, 1, 1, 2, 1, 2] i) ∧
+        EllipticCurveDeepHoles.coveringRadius (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) = 3 ∧
+          EllipticCurveDeepHoles.codeDist (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve)
+                EllipticCurveDeepHoles.ternaryWitness =
+              3 ∧
+            EllipticCurveDeepHoles.ternaryWitness ∉ EllipticCurveDeepHoles.codeC3 EllipticCurveDeepHoles.ternaryCurve ∧
+              (EllipticCurveDeepHoles.deepHoles
+                      (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve)).card =
+                  216 ∧
+                (EllipticCurveDeepHoles.proposedWords
+                        (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve)
+                        (EllipticCurveDeepHoles.codeC3 EllipticCurveDeepHoles.ternaryCurve)).card =
+                    18 ∧
+                  (EllipticCurveDeepHoles.deepHoles
+                            (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve) \
+                          EllipticCurveDeepHoles.proposedWords
+                            (EllipticCurveDeepHoles.codeC2 EllipticCurveDeepHoles.ternaryCurve)
+                            (EllipticCurveDeepHoles.codeC3 EllipticCurveDeepHoles.ternaryCurve)).card =
+                      198 ∧
+                    (EllipticCurveDeepHoles.signFamily EllipticCurveDeepHoles.ternaryCurve).card = 72
+@EllipticCurveDeepHoles.three_le_card_field : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K] [DecidableEq K],
+  2 ≠ 0 → 3 ≤ Fintype.card K
+@EllipticCurveDeepHoles.toPoint_injective : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  (W : WeierstrassCurve K) [inst_2 : W.IsElliptic], Function.Injective (EllipticCurveDeepHoles.toPoint W)
+@EllipticCurveDeepHoles.toPoint_ne_zero : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  (W : WeierstrassCurve K) [inst_2 : W.IsElliptic] (P : EllipticCurveDeepHoles.AffinePt W),
+  EllipticCurveDeepHoles.toPoint W P ≠ 0
+@EllipticCurveDeepHoles.two_le_card_pairedAbscissas : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF],
+      Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) →
+        2 ≤ (EllipticCurveDeepHoles.pairedAbscissas W).card
+@EllipticCurveDeepHoles.two_mul_pairSumCount_eq_card_good : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K] (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] (A : W.toAffine.Point),
+  2 * EllipticCurveDeepHoles.pairSumCount W A =
+    {P | ∃ Q, Q ≠ P ∧ EllipticCurveDeepHoles.toPoint W P + EllipticCurveDeepHoles.toPoint W Q = A}.card
+@EllipticCurveDeepHoles.two_mul_pairSumCount_le_n : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K] (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] (A : W.toAffine.Point),
+  2 * EllipticCurveDeepHoles.pairSumCount W A ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)
+@EllipticCurveDeepHoles.y_eq_zero_of_not_mem_pairedAbscissas : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [W.IsCharNeTwoNF] {P : EllipticCurveDeepHoles.AffinePt W},
+      (↑P).1 ∉ EllipticCurveDeepHoles.pairedAbscissas W → (↑P).2 = 0
+'EllipticCurveDeepHoles.affinePt_eq_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.card_affinePt_le_two_mul_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.card_allPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.card_double_eq_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.card_fiber_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.card_ker_mulVecLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.card_nonInv_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.card_projAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.card_proposedWords_C2_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.card_proposedWords_codim_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.card_signFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.card_twoTorsion_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.card_words_mapping_to_projSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.card_zeroY_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.codeDist_add_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.codeDist_codeC2_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.codeDist_ker_le_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.codeDist_ker_le_three_of_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.codeDist_ker_le_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.codeDist_le_coveringRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.codeDist_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.codeDist_le_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.codeDist_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.codeDist_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.commonEndpointCount_le_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.commonEndpointCount_le_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.coveringRadius_eq_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.coveringRadius_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.cubic_poly_roots_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.equation_charNeTwo_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.exists_mem_codeDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.exists_span_two_in_dim_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.fiber_eq_or_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.fiber_y_eq_or_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.hammingDist_add_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.hammingDist_eq_card_sub_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.hammingDist_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.le_codeDist_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.mem_affinePoints_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.mem_allPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.mem_codeC2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.mem_codeC3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.mem_pairedAbscissas_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.mem_pairedAbscissas_of_y_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.mem_projAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.mulVec_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.n_sub_five_le_two_mul_pairSumCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.neg_toPoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.odd_card_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.proposedWords_eq_const_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.quarticBundleCorrection_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.quarticTwiceCorrection_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipticCurveDeepHoles.redundancy_four_M4_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EllipticCurveDeepHoles.signWord_agree_card_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.signWord_dist_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.signWord_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.ternaryCoords_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.ternaryCurve_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.ternaryCurve_isElliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.ternary_card_affinePt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.ternary_card_deepHoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.ternary_card_pairedAbscissas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.ternary_dim2_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.three_le_card_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.toPoint_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.toPoint_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.two_le_card_pairedAbscissas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.two_mul_pairSumCount_eq_card_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.two_mul_pairSumCount_le_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.y_eq_zero_of_not_mem_pairedAbscissas' depends on axioms: [propext, Classical.choice, Quot.sound]

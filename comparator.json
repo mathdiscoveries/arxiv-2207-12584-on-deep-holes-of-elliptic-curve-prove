@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family",
+    "EllipticCurveDeepHoles.ternary_dim2_counterexample",
+    "EllipticCurveDeepHoles.redundancy_three_deep_holes_and_strictness",
+    "EllipticCurveDeepHoles.redundancy_four_deep_holes_characterization",
+    "EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula",
+    "EllipticCurveDeepHoles.redundancy_four_M4_gt_one",
+    "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
