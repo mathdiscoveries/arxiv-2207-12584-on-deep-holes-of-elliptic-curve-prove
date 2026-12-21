@@ -23,11 +23,12 @@ import Mathlib.Tactic.Ring
 
 Proves `redundancy_four_M4_gt_one` (`C6`: `1 < quarticFormula W`) and
 `redundancy_four_M4_uniform_asymptotic` (`C7`: `|quarticFormula W - (5/8) q³| ≤ 16 q^(5/2)`)
-for `Φ(E) = quarticFormula W` from atomic `HasseBound W` and the proved elliptic 2-torsion
-bound `|E(K)[2]| ≤ 4`, covering all odd prime powers `q` including the involution lower-bound
-cases `(7, 12)` and `(9, 15)`. Transferring these bounds to `M₄ = (avoidingPointsR4 H).card`
-uses `C5`'s matrix hypotheses (`n ≥ 3`, 3-column linear independence, and
-`CoplanarQuadrupleCriterion W H`).
+for `Φ(E) = quarticFormula W` on every odd-characteristic smooth `char ≠ 2` normal-form
+elliptic curve with `n ≥ q + 3` (`N ≥ q + 4`) satisfying atomic `HasseBound W`, using the
+proved elliptic 2-torsion bound `|E(K)[2]| ≤ 4` and covering all odd prime powers `q`
+including the involution lower-bound cases `(7, 12)` and `(9, 15)`. Transferring these
+bounds to `M₄ = (avoidingPointsR4 H).card` uses `C5`'s matrix hypotheses (`n ≥ 3`, 3-column
+linear independence, and `CoplanarQuadrupleCriterion W H`).
 -/
 
 @[expose] public section
@@ -402,7 +403,8 @@ private lemma quarticBase_gt_one_of_11_to_24 {q n : ℕ} (hq1 : 11 ≤ q) (hq2 :
   · exact hbound 23 32 (by decide) (by decide) hhasse (by norm_num) (by decide)
   · exact hbound 24 33 (by decide) (by decide) hhasse (by norm_num) (by decide)
 
-/-- **C6 (Strictness `Φ(E) > 1` for `Φ(E) = quarticFormula W`, conditional only on `HasseBound`;
+/-- **C6 (Strictness `Φ(E) > 1` for `Φ(E) = quarticFormula W` on odd-characteristic smooth
+`char ≠ 2` normal-form curves with `n ≥ q + 3` (`N ≥ q + 4`) satisfying atomic `HasseBound W`;
 transfers to `M₄` under `C5`'s hypotheses `n ≥ 3`, 3-column independence, and
 `CoplanarQuadrupleCriterion W H`).** -/
 theorem redundancy_four_M4_gt_one
@@ -594,8 +596,9 @@ private lemma asymp_bounds_real {Q R t b tw bd : ℝ}
       linarith only [hbd_hi, ht_hi, hR_le_Q, hQ_le_Q2R, hQ2R0]
     linarith only [hb_le, htw_le, hbd_le, hQ2R0]
 
-/-- **C7 (Uniform leading term `Φ(E) = (5/8) q³ + O(q^(5/2))` for `Φ(E) = quarticFormula W`,
-conditional only on `HasseBound`; transfers to `M₄` under `C5`'s hypotheses `n ≥ 3`, 3-column
+/-- **C7 (Uniform leading term `Φ(E) = (5/8) q³ + O(q^(5/2))` for `Φ(E) = quarticFormula W`
+on odd-characteristic smooth `char ≠ 2` normal-form curves with `n ≥ q + 3` (`N ≥ q + 4`)
+satisfying atomic `HasseBound W`; transfers to `M₄` under `C5`'s hypotheses `n ≥ 3`, 3-column
 independence, and `CoplanarQuadrupleCriterion W H`).** -/
 theorem redundancy_four_M4_uniform_asymptotic
     (hodd : (2 : K) ≠ 0) (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF]

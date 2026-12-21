@@ -19,10 +19,12 @@ import Mathlib.Tactic.Ring
 # Dimension-Two Deep Holes and Fiber-Sign Construction (`C1`)
 
 Proves foundational finite-field, elliptic-curve fiber/2-torsion, and Hamming-distance
-lemmas together with `dim2_deep_holes_and_sign_family` (`C1`), establishing
-`ρ(C₂) = n - 3`, the exact fiber-sign family of `2^(s - 1) (q - 1) q²` deep holes,
-identification of `C₃ \ C₂` as the constant-sign subset, and at least
-`(2^(s - 1) - 1) (q - 1) q² > 0` missed deep holes.
+lemmas together with `dim2_deep_holes_and_sign_family` (`C1`) for the normal-form
+coordinate spans `C₂ = span{1, x}` and `C₃ = span{1, x, y}` (`n ≥ q + 3`), establishing
+`ρ(C₂) = n - 3` (with the decisive distance lower bound proved directly by injecting
+matching abscissas into the roots of a cubic polynomial), the exact fiber-sign family
+of `2^(s - 1) (q - 1) q²` deep holes, identification of `C₃ \ C₂` as the constant-sign
+subset, and at least `(2^(s - 1) - 1) (q - 1) q² > 0` missed deep holes.
 -/
 
 @[expose] public section
@@ -933,7 +935,9 @@ lemma card_proposedWords_C2_C3 {K : Type*} [Field K] [Fintype K] [DecidableEq K]
   rw [hParam]
   ring
 
-/-- **C1 (`k = 2` general refutation and sign-family classification, unconditional).** -/
+/-- **C1 (`k = 2` coordinate-span refutation and sign-family classification, unconditional
+for smooth `char ≠ 2` normal-form curves with `n ≥ q + 3`; arbitrary-origin / divisor-space
+bridge is written).** -/
 theorem dim2_deep_holes_and_sign_family
     {K : Type*} [Field K] [Fintype K] [DecidableEq K]
     (hodd : (2 : K) ≠ 0) (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF]

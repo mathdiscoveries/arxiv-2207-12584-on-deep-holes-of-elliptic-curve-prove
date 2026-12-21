@@ -4,7 +4,7 @@
   "blocking_reds": 0,
   "target": "EllipticCurveDeepHoles",
   "spec_module": "Challenge",
-  "sources_sha256": "8a2db4db382c67c183c9ac986f183411163105897084c2615025f812465be5ec",
+  "sources_sha256": "d9b94cd455ec2dd93de8b2840b2b9428401fe508786213172f439f301c947621",
   "discipline": "info-coding",
   "scope": {
     "axiom_reports": 75,

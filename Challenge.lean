@@ -31,15 +31,19 @@ public import Mathlib.Order.Lattice.Nat
 Formal specification and all 7 compared theorems (`C1`–`C7`) addressing Conjecture 1.4
 of Jun Zhang and Daqing Wan (*On Deep Holes of Elliptic Curve Codes*, `arXiv:2207.12584v1`,
 *IEEE Trans. Inf. Theory* 69(7), 2023, `doi:10.1109/TIT.2023.3257320`): unconditional
-refutation across every admissible odd-characteristic elliptic curve (`N = |E(F_q)| ≥ q + 4`)
-at dimension `k = 2` (`C1`–`C2`), conditional general parity-check matrix / projective-syndrome
+dimension `k = 2` refutation for coordinate spans `C₂ = span{1, x}` vs. `C₃ = span{1, x, y}`
+across every smooth `char ≠ 2` normal-form odd-characteristic elliptic curve with `n ≥ q + 3`
+(`N = |E(F_q)| ≥ q + 4`, `C1`–`C2`), conditional general parity-check matrix / projective-syndrome
 classifications at redundancies `r = n - k ∈ {3, 4}` (`C3`–`C4`), the exact group formula
 `M₄ = quarticFormula W` (`C5`, conditional on `n ≥ 3`, 3-column independence, and atomic
 `CoplanarQuadrupleCriterion`), and the group-formula bounds `1 < Φ(E)` and
-`|Φ(E) - (5/8) q³| ≤ 16 q^(5/2)` for `Φ(E) = quarticFormula W` under atomic `HasseBound`
-(`C6`–`C7`, transferring to `M₄` under `C5`'s hypotheses). The universal specialization to
-Zhang–Wan's evaluation codes `C_L(D, k O)` at redundancies `r ∈ {3, 4}` is a written
-corollary using classical Riemann–Roch and divisor arguments.
+`|Φ(E) - (5/8) q³| ≤ 16 q^(5/2)` for `Φ(E) = quarticFormula W` on smooth `char ≠ 2`
+normal-form odd-characteristic elliptic curves with `n ≥ q + 3` (`N ≥ q + 4`) satisfying
+atomic `HasseBound` (`C6`–`C7`, transferring to `M₄` under `C5`'s hypotheses). Identifying
+`C₂, C₃` with divisor-space codes `C_L(D, 2O), C_L(D, 3O)` for an arbitrary chosen origin
+at `k = 2`, and the universal specialization to Zhang–Wan's evaluation codes `C_L(D, k O)`
+at redundancies `r ∈ {3, 4}`, are written classical bridges using odd-characteristic
+normal-form reduction, Riemann–Roch, and divisor arguments.
 -/
 
 @[expose] public section
@@ -234,11 +238,14 @@ def HasseBound {K : Type*} [Field K] [Fintype K]
 
 /-! ## Compared Theorems (`C1`–`C7`, all core) -/
 
-/-- **C1 (`k = 2` general refutation and sign-family classification, unconditional):**
-For every odd-characteristic finite field `K` and smooth `char ≠ 2` Weierstrass curve `W`
-with `N = n + 1 ≥ q + 4`, `s ≥ 2`, `ρ(C₂) = n - 3`, the fiber-sign family consists of
-`2^(s - 1) (q - 1) q²` distinct deep holes, its constant-sign subset equals `C₃ \ C₂` of
-size `(q - 1) q²`, and at least `(2^(s - 1) - 1) (q - 1) q² > 0` deep holes are missed. -/
+/-- **C1 (`k = 2` coordinate-span refutation and sign-family classification, unconditional):**
+For every odd-characteristic finite field `K` and smooth `char ≠ 2` normal-form Weierstrass
+curve `W` with `n ≥ q + 3` (`N = n + 1 ≥ q + 4`), `s ≥ 2`, `ρ(C₂) = n - 3`, the fiber-sign
+family consists of `2^(s - 1) (q - 1) q²` distinct deep holes of `C₂ = span{1, x}`, its
+constant-sign subset equals `C₃ \ C₂` (`C₃ = span{1, x, y}`) of size `(q - 1) q²`, and at
+least `(2^(s - 1) - 1) (q - 1) q² > 0` deep holes are missed. Passing from an arbitrary
+chosen origin and divisor-space codes `C_L(D, 2O), C_L(D, 3O)` to these normal-form spans
+is a written classical bridge. -/
 theorem dim2_deep_holes_and_sign_family
     {K : Type*} [Field K] [Fintype K] [DecidableEq K]
     (hodd : (2 : K) ≠ 0) (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF]
@@ -366,11 +373,13 @@ theorem redundancy_four_M4_exact_group_formula
     ((avoidingPointsR4 H).card : ℤ) = quarticFormula W := by
   sorry
 
-/-- **C6 (Strictness `Φ(E) > 1` for every odd prime power, conditional only on `HasseBound`):**
-For every odd-characteristic finite field `K` and smooth `char ≠ 2` Weierstrass curve `W`
-with `N ≥ q + 4` satisfying Hasse's bound, `1 < quarticFormula W` (`Φ(E) > 1`).
-Transferring this strict lower bound to `M₄ = (avoidingPointsR4 H).card` uses `C5`'s matrix
-hypotheses (`n ≥ 3`, 3-column independence, and `CoplanarQuadrupleCriterion W H`). -/
+/-- **C6 (Strictness `Φ(E) > 1` for admissible odd-characteristic curves with `n ≥ q + 3`
+and atomic `HasseBound`):**
+For every odd-characteristic finite field `K` and smooth `char ≠ 2` normal-form Weierstrass
+curve `W` with `n ≥ q + 3` (`N ≥ q + 4`) satisfying atomic `HasseBound W`,
+`1 < quarticFormula W` (`Φ(E) > 1`). Transferring this strict lower bound to
+`M₄ = (avoidingPointsR4 H).card` uses `C5`'s matrix hypotheses (`n ≥ 3`, 3-column
+independence, and `CoplanarQuadrupleCriterion W H`). -/
 theorem redundancy_four_M4_gt_one
     {K : Type*} [Field K] [Fintype K] [DecidableEq K]
     (hodd : (2 : K) ≠ 0) (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF]
@@ -379,11 +388,13 @@ theorem redundancy_four_M4_gt_one
     1 < quarticFormula W := by
   sorry
 
-/-- **C7 (Uniform leading term `Φ(E) = (5/8) q³ + O(q^(5/2))`, conditional only on `HasseBound`):**
-For every odd-characteristic finite field `K` and smooth `char ≠ 2` Weierstrass curve `W`
-with `N ≥ q + 4` satisfying Hasse's bound, `|quarticFormula W - (5/8) q³| ≤ 16 q^(5/2)`.
-Transferring this bound to `M₄ = (avoidingPointsR4 H).card` uses `C5`'s matrix hypotheses
-(`n ≥ 3`, 3-column independence, and `CoplanarQuadrupleCriterion W H`). -/
+/-- **C7 (Uniform leading term `Φ(E) = (5/8) q³ + O(q^(5/2))` for admissible
+odd-characteristic curves with `n ≥ q + 3` and atomic `HasseBound`):**
+For every odd-characteristic finite field `K` and smooth `char ≠ 2` normal-form Weierstrass
+curve `W` with `n ≥ q + 3` (`N ≥ q + 4`) satisfying atomic `HasseBound W`,
+`|quarticFormula W - (5/8) q³| ≤ 16 q^(5/2)`. Transferring this bound to
+`M₄ = (avoidingPointsR4 H).card` uses `C5`'s matrix hypotheses (`n ≥ 3`, 3-column
+independence, and `CoplanarQuadrupleCriterion W H`). -/
 theorem redundancy_four_M4_uniform_asymptotic
     {K : Type*} [Field K] [Fintype K] [DecidableEq K]
     (hodd : (2 : K) ≠ 0) (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF]
