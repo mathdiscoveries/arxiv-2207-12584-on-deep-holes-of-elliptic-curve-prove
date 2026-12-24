@@ -6,9 +6,9 @@ Companion page: https://mathdiscoveries.org/results/arxiv-2207-12584-on-deep-hol
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
-## Compared Theorems (`7/7` Lean Core; `7/8` Manuscript Main Claims)
+## Compared Theorems
 
-All seven Lean-compared theorems are proved in `Solution.lean` and the audited `EllipticCurveDeepHoles` library modules with zero `sorry`, zero `native_decide`, and only the standard axioms `{propext, Classical.choice, Quot.sound}` across the 162 explicitly listed declarations in [EllipticCurveDeepHoles/Verify.lean](EllipticCurveDeepHoles/Verify.lean). (The companion manuscript tracks 8 main claims: these 7 Lean-verified theorems plus written Corollary 8 combining Theorems 4–6 with classical Riemann–Roch for functional codes. The supporting theorems `evalCode_redundancy_four` and `evalCode_redundancy_four_strict` prove the counts of that corollary for normal-form curves, the second under `HasseBound`.) By design of the Palomar Comparator interface, [Challenge.lean](Challenge.lean) holds 7 intentional `sorry` theorem stubs checked against `Solution.lean` via [comparator.json](comparator.json):
+All seven Lean-compared theorems are proved in `Solution.lean` and the audited `EllipticCurveDeepHoles` library modules with zero `sorry`, zero `native_decide`, and only the standard axioms `{propext, Classical.choice, Quot.sound}` across the 162 explicitly listed declarations in [EllipticCurveDeepHoles/Verify.lean](EllipticCurveDeepHoles/Verify.lean). (Of the 8 main results of the companion paper, Lean proves 4 in full (`C1`–`C4`) and 3 given cited results: `C5` takes `CoplanarQuadrupleCriterion`, and `C6` and `C7` take `HasseBound`. Corollary 8, which combines Theorems 4–6 with classical Riemann–Roch for functional codes, has a written proof. Outside the comparison, the supporting theorems `evalCode_redundancy_four` and `evalCode_redundancy_four_strict` prove the counts of that corollary for normal-form curves, the second under `HasseBound`.) By design of the Palomar Comparator interface, [Challenge.lean](Challenge.lean) holds 7 intentional `sorry` theorem stubs checked against `Solution.lean` via [comparator.json](comparator.json):
 
 | ID | Declaration | Scope & Hypotheses | Module |
 |---|---|---|---|
