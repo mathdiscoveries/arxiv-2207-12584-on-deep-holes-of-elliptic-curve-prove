@@ -11,3 +11,8 @@ public import EllipticCurveDeepHoles.TernaryWitness
 public import EllipticCurveDeepHoles.Syndrome
 public import EllipticCurveDeepHoles.QuarticFormula
 public import EllipticCurveDeepHoles.StrictAndAsymp
+public import EllipticCurveDeepHoles.EvaluationCode
+public import EllipticCurveDeepHoles.DivisorSum
+public import EllipticCurveDeepHoles.EllipticCodes
+public import EllipticCurveDeepHoles.NormalForm
+public import EllipticCurveDeepHoles.UnboundedFamily

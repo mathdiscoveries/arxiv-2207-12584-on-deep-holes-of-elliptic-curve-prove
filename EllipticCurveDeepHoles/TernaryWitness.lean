@@ -18,8 +18,8 @@ import Mathlib.Tactic.Ring
 
 Proves `ternary_dim2_counterexample` (`C2`) for `y² = x³ - x + 1` over `ZMod 3`
 (`N = 7 = q + 4`, `n = 6`), using a direct algebraic characterization of the `216`
-deep holes of `C₂` (words taking distinct values on every two-point fiber) with zero
-brute-force enumeration.
+deep holes of `C₂` (words taking distinct values on every two-point fiber), without
+enumerating all `729` received words.
 -/
 
 @[expose] public section

@@ -151,7 +151,9 @@ section OpenSecants
 variable {K : Type*} [Field K] [Fintype K] [DecidableEq K]
 variable {W : WeierstrassCurve K}
 
-/-- A projective point lies on the open secant line (excluding endpoints) of a 2-point set `s`. -/
+/-- The representative of a projective point is a combination, with both coefficients nonzero, of
+the columns at the two distinct indices in `s`. When those columns are independent, the
+points of this form are their secant line with both endpoints removed. -/
 private def onOpenSecant (H : Matrix (Fin 4) (AffinePt W) K)
     (s : Finset (AffinePt W)) (p : ℙ K (Fin 4 → K)) : Prop :=
   ∃ (P Q : AffinePt W) (a b : K),

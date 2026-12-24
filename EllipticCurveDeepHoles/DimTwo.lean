@@ -936,8 +936,8 @@ lemma card_proposedWords_C2_C3 {K : Type*} [Field K] [Fintype K] [DecidableEq K]
   ring
 
 /-- **C1 (`k = 2` coordinate-span refutation and sign-family classification, unconditional
-for smooth `char ≠ 2` normal-form curves with `n ≥ q + 3`; arbitrary-origin / divisor-space
-bridge is written).** -/
+for smooth `char ≠ 2` normal-form curves with `n ≥ q + 3`). The spans are identified with
+`C_L(D, 2O)` and `C_L(D, 3O)` in `EvaluationCode.lean`.** -/
 theorem dim2_deep_holes_and_sign_family
     {K : Type*} [Field K] [Fintype K] [DecidableEq K]
     (hodd : (2 : K) ≠ 0) (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF]

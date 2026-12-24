@@ -10,13 +10,26 @@ import EllipticCurveDeepHoles
 /-!
 # Verification Audit for `EllipticCurveDeepHoles`
 
-Type-checks and prints the axiom dependencies of all 75 public theorems and lemmas
+Type-checks and prints the axiom dependencies of all 162 public theorems and lemmas
 exported by `EllipticCurveDeepHoles` (including all seven compared theorems `C1`–`C7`).
 -/
 
+#check @EllipticCurveDeepHoles.XYIdeal_injective
+#check @EllipticCurveDeepHoles.XYIdeal_isMaximal
+#check @EllipticCurveDeepHoles.XYIdeal_pairwise_isCoprime
+#check @EllipticCurveDeepHoles.add_mul_linear_mem_degreeLT
+#check @EllipticCurveDeepHoles.admissible_curves_unbounded
 #check @EllipticCurveDeepHoles.affinePt_eq_cubic
+#check @EllipticCurveDeepHoles.basisMap_apply
+#check @EllipticCurveDeepHoles.basisMap_injective
+#check @EllipticCurveDeepHoles.card_add_three_le_cubeCurve
+#check @EllipticCurveDeepHoles.card_affinePt_cubeCurve
+#check @EllipticCurveDeepHoles.card_affinePt_cubeCurve_eq
+#check @EllipticCurveDeepHoles.card_affinePt_cubeCurve_three
 #check @EllipticCurveDeepHoles.card_affinePt_le_two_mul_q
 #check @EllipticCurveDeepHoles.card_allPoints
+#check @EllipticCurveDeepHoles.card_cube_fiber
+#check @EllipticCurveDeepHoles.card_cube_fiber_of_mem
 #check @EllipticCurveDeepHoles.card_double_eq_le_four
 #check @EllipticCurveDeepHoles.card_fiber_le_two
 #check @EllipticCurveDeepHoles.card_ker_mulVecLin
@@ -24,12 +37,15 @@ exported by `EllipticCurveDeepHoles` (including all seven compared theorems `C1`
 #check @EllipticCurveDeepHoles.card_projAll
 #check @EllipticCurveDeepHoles.card_proposedWords_C2_C3
 #check @EllipticCurveDeepHoles.card_proposedWords_codim_one
+#check @EllipticCurveDeepHoles.card_proposedWords_evalCode
 #check @EllipticCurveDeepHoles.card_signFamily
 #check @EllipticCurveDeepHoles.card_twoTorsion_le_four
 #check @EllipticCurveDeepHoles.card_words_mapping_to_projSet
 #check @EllipticCurveDeepHoles.card_zeroY_le_three
+#check @EllipticCurveDeepHoles.card_zeros_le
 #check @EllipticCurveDeepHoles.codeDist_add_mem
 #check @EllipticCurveDeepHoles.codeDist_codeC2_le
+#check @EllipticCurveDeepHoles.codeDist_evalCode_ge
 #check @EllipticCurveDeepHoles.codeDist_ker_le_one_iff
 #check @EllipticCurveDeepHoles.codeDist_ker_le_three_of_span
 #check @EllipticCurveDeepHoles.codeDist_ker_le_two_iff
@@ -37,34 +53,93 @@ exported by `EllipticCurveDeepHoles` (including all seven compared theorems `C1`
 #check @EllipticCurveDeepHoles.codeDist_le_iff
 #check @EllipticCurveDeepHoles.codeDist_le_of_mem
 #check @EllipticCurveDeepHoles.codeDist_nonempty
+#check @EllipticCurveDeepHoles.codeDist_relabel
 #check @EllipticCurveDeepHoles.codeDist_smul
 #check @EllipticCurveDeepHoles.commonEndpointCount_le_mul
 #check @EllipticCurveDeepHoles.commonEndpointCount_le_n
+#check @EllipticCurveDeepHoles.conjecture_fails
+#check @EllipticCurveDeepHoles.coplanarQuadrupleCriterion_of_ker_eq
 #check @EllipticCurveDeepHoles.coveringRadius_eq_of_bounds
 #check @EllipticCurveDeepHoles.coveringRadius_le_iff
+#check @EllipticCurveDeepHoles.cubeCurve_equation_iff
+#check @EllipticCurveDeepHoles.cubeCurve_isElliptic
+#check @EllipticCurveDeepHoles.cube_sub_eq_iff
 #check @EllipticCurveDeepHoles.cubic_poly_roots_le_three
+#check @EllipticCurveDeepHoles.deepHoles_eq_proposed_relabel
 #check @EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family
+#check @EllipticCurveDeepHoles.eight_dvd_natCard_point_cubeCurve
+#check @EllipticCurveDeepHoles.eq_zero_of_card_zeros_gt
+#check @EllipticCurveDeepHoles.equation_affinePt
 #check @EllipticCurveDeepHoles.equation_charNeTwo_iff
+#check @EllipticCurveDeepHoles.evalAt_Y
+#check @EllipticCurveDeepHoles.evalAt_algebraMap
+#check @EllipticCurveDeepHoles.evalAt_basis
+#check @EllipticCurveDeepHoles.evalAt_eq_zero_iff
+#check @EllipticCurveDeepHoles.evalCode_dim_two
+#check @EllipticCurveDeepHoles.evalCode_mono
+#check @EllipticCurveDeepHoles.evalCode_redundancy_four
+#check @EllipticCurveDeepHoles.evalCode_redundancy_four_strict
+#check @EllipticCurveDeepHoles.evalCode_redundancy_three
+#check @EllipticCurveDeepHoles.evalCode_squareForm
+#check @EllipticCurveDeepHoles.evalCode_squareForm_comp
+#check @EllipticCurveDeepHoles.evalCode_three
+#check @EllipticCurveDeepHoles.evalCode_two
+#check @EllipticCurveDeepHoles.evalMap_apply
+#check @EllipticCurveDeepHoles.evalMap_injOn_poleSpace
+#check @EllipticCurveDeepHoles.evalMap_surjective
+#check @EllipticCurveDeepHoles.evalOn_surjective
+#check @EllipticCurveDeepHoles.eval_add_mul_linear
+#check @EllipticCurveDeepHoles.exists_cubeSub_of_trace_eq_zero
 #check @EllipticCurveDeepHoles.exists_mem_codeDist
+#check @EllipticCurveDeepHoles.exists_parityCheck
+#check @EllipticCurveDeepHoles.exists_pow_four_eq_neg_one
 #check @EllipticCurveDeepHoles.exists_span_two_in_dim_three
+#check @EllipticCurveDeepHoles.exists_vanishing_of_sum_eq_zero
 #check @EllipticCurveDeepHoles.fiber_eq_or_neg
 #check @EllipticCurveDeepHoles.fiber_y_eq_or_neg
+#check @EllipticCurveDeepHoles.finite_quotient_span
+#check @EllipticCurveDeepHoles.finrank_evalCode
+#check @EllipticCurveDeepHoles.finrank_poleSpace
 #check @EllipticCurveDeepHoles.hammingDist_add_right
 #check @EllipticCurveDeepHoles.hammingDist_eq_card_sub_agree
+#check @EllipticCurveDeepHoles.hammingDist_evalCode_ge
 #check @EllipticCurveDeepHoles.hammingDist_smul
+#check @EllipticCurveDeepHoles.hasPoleBound_iff
+#check @EllipticCurveDeepHoles.hasseBound_cubeCurve
+#check @EllipticCurveDeepHoles.injective_of_card_four
+#check @EllipticCurveDeepHoles.injective_of_card_three
+#check @EllipticCurveDeepHoles.isDeepHole_relabel
 #check @EllipticCurveDeepHoles.le_codeDist_iff
+#check @EllipticCurveDeepHoles.linearIndependent_cols_of_ker_eq
 #check @EllipticCurveDeepHoles.mem_affinePoints_iff
 #check @EllipticCurveDeepHoles.mem_allPoints
 #check @EllipticCurveDeepHoles.mem_codeC2_iff
 #check @EllipticCurveDeepHoles.mem_codeC3_iff
+#check @EllipticCurveDeepHoles.mem_evalCode_iff
+#check @EllipticCurveDeepHoles.mem_evalCode_squareForm_of_comp
+#check @EllipticCurveDeepHoles.mem_ker_evalOn
 #check @EllipticCurveDeepHoles.mem_pairedAbscissas_iff
 #check @EllipticCurveDeepHoles.mem_pairedAbscissas_of_y_ne_zero
+#check @EllipticCurveDeepHoles.mem_pointsIdeal_iff
+#check @EllipticCurveDeepHoles.mem_poleSpace_basis_iff
+#check @EllipticCurveDeepHoles.mem_poleSpace_iff
 #check @EllipticCurveDeepHoles.mem_projAll
+#check @EllipticCurveDeepHoles.mulVec_eq_sum_colVec
 #check @EllipticCurveDeepHoles.mulVec_single
+#check @EllipticCurveDeepHoles.mulVec_surjective_of_ker_eq
 #check @EllipticCurveDeepHoles.n_sub_five_le_two_mul_pairSumCount
+#check @EllipticCurveDeepHoles.natCard_point_cubeCurve
+#check @EllipticCurveDeepHoles.natDegree_norm_coordinate_x
+#check @EllipticCurveDeepHoles.natDegree_norm_coordinate_y
+#check @EllipticCurveDeepHoles.natDegree_norm_le_iff
+#check @EllipticCurveDeepHoles.natDegree_norm_mul
 #check @EllipticCurveDeepHoles.neg_toPoint_eq
+#check @EllipticCurveDeepHoles.not_linearIndependent_colVec_iff
 #check @EllipticCurveDeepHoles.odd_card_field
+#check @EllipticCurveDeepHoles.poleSpace_three
+#check @EllipticCurveDeepHoles.poleSpace_two
 #check @EllipticCurveDeepHoles.proposedWords_eq_const_sign
+#check @EllipticCurveDeepHoles.quarticBase_table
 #check @EllipticCurveDeepHoles.quarticBundleCorrection_nonneg
 #check @EllipticCurveDeepHoles.quarticTwiceCorrection_nonneg
 #check @EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula
@@ -75,6 +150,15 @@ exported by `EllipticCurveDeepHoles` (including all seven compared theorems `C1`
 #check @EllipticCurveDeepHoles.signWord_agree_card_le_three
 #check @EllipticCurveDeepHoles.signWord_dist_ge
 #check @EllipticCurveDeepHoles.signWord_eq_iff
+#check @EllipticCurveDeepHoles.sq_card_affinePt_cubeCurve_sub
+#check @EllipticCurveDeepHoles.squareEquiv_fst
+#check @EllipticCurveDeepHoles.squareEquiv_snd
+#check @EllipticCurveDeepHoles.squareEquiv_val
+#check @EllipticCurveDeepHoles.squareForm_isElliptic
+#check @EllipticCurveDeepHoles.stdAddChar_three_sum
+#check @EllipticCurveDeepHoles.sum_eq_zero_of_vanishing
+#check @EllipticCurveDeepHoles.sum_toPoint_eq_zero_iff
+#check @EllipticCurveDeepHoles.sum_traceChar_sq
 #check @EllipticCurveDeepHoles.ternaryCoords_mem
 #check @EllipticCurveDeepHoles.ternaryCurve_eq_iff
 #check @EllipticCurveDeepHoles.ternaryCurve_isElliptic
@@ -82,17 +166,33 @@ exported by `EllipticCurveDeepHoles` (including all seven compared theorems `C1`
 #check @EllipticCurveDeepHoles.ternary_card_deepHoles
 #check @EllipticCurveDeepHoles.ternary_card_pairedAbscissas
 #check @EllipticCurveDeepHoles.ternary_dim2_counterexample
+#check @EllipticCurveDeepHoles.three_eq_zero_of_charThree
 #check @EllipticCurveDeepHoles.three_le_card_field
 #check @EllipticCurveDeepHoles.toPoint_injective
 #check @EllipticCurveDeepHoles.toPoint_ne_zero
+#check @EllipticCurveDeepHoles.trace_cubeSub
+#check @EllipticCurveDeepHoles.trace_ne_zero_map
 #check @EllipticCurveDeepHoles.two_le_card_pairedAbscissas
 #check @EllipticCurveDeepHoles.two_mul_pairSumCount_eq_card_good
 #check @EllipticCurveDeepHoles.two_mul_pairSumCount_le_n
 #check @EllipticCurveDeepHoles.y_eq_zero_of_not_mem_pairedAbscissas
 
+#print axioms EllipticCurveDeepHoles.XYIdeal_injective
+#print axioms EllipticCurveDeepHoles.XYIdeal_isMaximal
+#print axioms EllipticCurveDeepHoles.XYIdeal_pairwise_isCoprime
+#print axioms EllipticCurveDeepHoles.add_mul_linear_mem_degreeLT
+#print axioms EllipticCurveDeepHoles.admissible_curves_unbounded
 #print axioms EllipticCurveDeepHoles.affinePt_eq_cubic
+#print axioms EllipticCurveDeepHoles.basisMap_apply
+#print axioms EllipticCurveDeepHoles.basisMap_injective
+#print axioms EllipticCurveDeepHoles.card_add_three_le_cubeCurve
+#print axioms EllipticCurveDeepHoles.card_affinePt_cubeCurve
+#print axioms EllipticCurveDeepHoles.card_affinePt_cubeCurve_eq
+#print axioms EllipticCurveDeepHoles.card_affinePt_cubeCurve_three
 #print axioms EllipticCurveDeepHoles.card_affinePt_le_two_mul_q
 #print axioms EllipticCurveDeepHoles.card_allPoints
+#print axioms EllipticCurveDeepHoles.card_cube_fiber
+#print axioms EllipticCurveDeepHoles.card_cube_fiber_of_mem
 #print axioms EllipticCurveDeepHoles.card_double_eq_le_four
 #print axioms EllipticCurveDeepHoles.card_fiber_le_two
 #print axioms EllipticCurveDeepHoles.card_ker_mulVecLin
@@ -100,12 +200,15 @@ exported by `EllipticCurveDeepHoles` (including all seven compared theorems `C1`
 #print axioms EllipticCurveDeepHoles.card_projAll
 #print axioms EllipticCurveDeepHoles.card_proposedWords_C2_C3
 #print axioms EllipticCurveDeepHoles.card_proposedWords_codim_one
+#print axioms EllipticCurveDeepHoles.card_proposedWords_evalCode
 #print axioms EllipticCurveDeepHoles.card_signFamily
 #print axioms EllipticCurveDeepHoles.card_twoTorsion_le_four
 #print axioms EllipticCurveDeepHoles.card_words_mapping_to_projSet
 #print axioms EllipticCurveDeepHoles.card_zeroY_le_three
+#print axioms EllipticCurveDeepHoles.card_zeros_le
 #print axioms EllipticCurveDeepHoles.codeDist_add_mem
 #print axioms EllipticCurveDeepHoles.codeDist_codeC2_le
+#print axioms EllipticCurveDeepHoles.codeDist_evalCode_ge
 #print axioms EllipticCurveDeepHoles.codeDist_ker_le_one_iff
 #print axioms EllipticCurveDeepHoles.codeDist_ker_le_three_of_span
 #print axioms EllipticCurveDeepHoles.codeDist_ker_le_two_iff
@@ -113,34 +216,93 @@ exported by `EllipticCurveDeepHoles` (including all seven compared theorems `C1`
 #print axioms EllipticCurveDeepHoles.codeDist_le_iff
 #print axioms EllipticCurveDeepHoles.codeDist_le_of_mem
 #print axioms EllipticCurveDeepHoles.codeDist_nonempty
+#print axioms EllipticCurveDeepHoles.codeDist_relabel
 #print axioms EllipticCurveDeepHoles.codeDist_smul
 #print axioms EllipticCurveDeepHoles.commonEndpointCount_le_mul
 #print axioms EllipticCurveDeepHoles.commonEndpointCount_le_n
+#print axioms EllipticCurveDeepHoles.conjecture_fails
+#print axioms EllipticCurveDeepHoles.coplanarQuadrupleCriterion_of_ker_eq
 #print axioms EllipticCurveDeepHoles.coveringRadius_eq_of_bounds
 #print axioms EllipticCurveDeepHoles.coveringRadius_le_iff
+#print axioms EllipticCurveDeepHoles.cubeCurve_equation_iff
+#print axioms EllipticCurveDeepHoles.cubeCurve_isElliptic
+#print axioms EllipticCurveDeepHoles.cube_sub_eq_iff
 #print axioms EllipticCurveDeepHoles.cubic_poly_roots_le_three
+#print axioms EllipticCurveDeepHoles.deepHoles_eq_proposed_relabel
 #print axioms EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family
+#print axioms EllipticCurveDeepHoles.eight_dvd_natCard_point_cubeCurve
+#print axioms EllipticCurveDeepHoles.eq_zero_of_card_zeros_gt
+#print axioms EllipticCurveDeepHoles.equation_affinePt
 #print axioms EllipticCurveDeepHoles.equation_charNeTwo_iff
+#print axioms EllipticCurveDeepHoles.evalAt_Y
+#print axioms EllipticCurveDeepHoles.evalAt_algebraMap
+#print axioms EllipticCurveDeepHoles.evalAt_basis
+#print axioms EllipticCurveDeepHoles.evalAt_eq_zero_iff
+#print axioms EllipticCurveDeepHoles.evalCode_dim_two
+#print axioms EllipticCurveDeepHoles.evalCode_mono
+#print axioms EllipticCurveDeepHoles.evalCode_redundancy_four
+#print axioms EllipticCurveDeepHoles.evalCode_redundancy_four_strict
+#print axioms EllipticCurveDeepHoles.evalCode_redundancy_three
+#print axioms EllipticCurveDeepHoles.evalCode_squareForm
+#print axioms EllipticCurveDeepHoles.evalCode_squareForm_comp
+#print axioms EllipticCurveDeepHoles.evalCode_three
+#print axioms EllipticCurveDeepHoles.evalCode_two
+#print axioms EllipticCurveDeepHoles.evalMap_apply
+#print axioms EllipticCurveDeepHoles.evalMap_injOn_poleSpace
+#print axioms EllipticCurveDeepHoles.evalMap_surjective
+#print axioms EllipticCurveDeepHoles.evalOn_surjective
+#print axioms EllipticCurveDeepHoles.eval_add_mul_linear
+#print axioms EllipticCurveDeepHoles.exists_cubeSub_of_trace_eq_zero
 #print axioms EllipticCurveDeepHoles.exists_mem_codeDist
+#print axioms EllipticCurveDeepHoles.exists_parityCheck
+#print axioms EllipticCurveDeepHoles.exists_pow_four_eq_neg_one
 #print axioms EllipticCurveDeepHoles.exists_span_two_in_dim_three
+#print axioms EllipticCurveDeepHoles.exists_vanishing_of_sum_eq_zero
 #print axioms EllipticCurveDeepHoles.fiber_eq_or_neg
 #print axioms EllipticCurveDeepHoles.fiber_y_eq_or_neg
+#print axioms EllipticCurveDeepHoles.finite_quotient_span
+#print axioms EllipticCurveDeepHoles.finrank_evalCode
+#print axioms EllipticCurveDeepHoles.finrank_poleSpace
 #print axioms EllipticCurveDeepHoles.hammingDist_add_right
 #print axioms EllipticCurveDeepHoles.hammingDist_eq_card_sub_agree
+#print axioms EllipticCurveDeepHoles.hammingDist_evalCode_ge
 #print axioms EllipticCurveDeepHoles.hammingDist_smul
+#print axioms EllipticCurveDeepHoles.hasPoleBound_iff
+#print axioms EllipticCurveDeepHoles.hasseBound_cubeCurve
+#print axioms EllipticCurveDeepHoles.injective_of_card_four
+#print axioms EllipticCurveDeepHoles.injective_of_card_three
+#print axioms EllipticCurveDeepHoles.isDeepHole_relabel
 #print axioms EllipticCurveDeepHoles.le_codeDist_iff
+#print axioms EllipticCurveDeepHoles.linearIndependent_cols_of_ker_eq
 #print axioms EllipticCurveDeepHoles.mem_affinePoints_iff
 #print axioms EllipticCurveDeepHoles.mem_allPoints
 #print axioms EllipticCurveDeepHoles.mem_codeC2_iff
 #print axioms EllipticCurveDeepHoles.mem_codeC3_iff
+#print axioms EllipticCurveDeepHoles.mem_evalCode_iff
+#print axioms EllipticCurveDeepHoles.mem_evalCode_squareForm_of_comp
+#print axioms EllipticCurveDeepHoles.mem_ker_evalOn
 #print axioms EllipticCurveDeepHoles.mem_pairedAbscissas_iff
 #print axioms EllipticCurveDeepHoles.mem_pairedAbscissas_of_y_ne_zero
+#print axioms EllipticCurveDeepHoles.mem_pointsIdeal_iff
+#print axioms EllipticCurveDeepHoles.mem_poleSpace_basis_iff
+#print axioms EllipticCurveDeepHoles.mem_poleSpace_iff
 #print axioms EllipticCurveDeepHoles.mem_projAll
+#print axioms EllipticCurveDeepHoles.mulVec_eq_sum_colVec
 #print axioms EllipticCurveDeepHoles.mulVec_single
+#print axioms EllipticCurveDeepHoles.mulVec_surjective_of_ker_eq
 #print axioms EllipticCurveDeepHoles.n_sub_five_le_two_mul_pairSumCount
+#print axioms EllipticCurveDeepHoles.natCard_point_cubeCurve
+#print axioms EllipticCurveDeepHoles.natDegree_norm_coordinate_x
+#print axioms EllipticCurveDeepHoles.natDegree_norm_coordinate_y
+#print axioms EllipticCurveDeepHoles.natDegree_norm_le_iff
+#print axioms EllipticCurveDeepHoles.natDegree_norm_mul
 #print axioms EllipticCurveDeepHoles.neg_toPoint_eq
+#print axioms EllipticCurveDeepHoles.not_linearIndependent_colVec_iff
 #print axioms EllipticCurveDeepHoles.odd_card_field
+#print axioms EllipticCurveDeepHoles.poleSpace_three
+#print axioms EllipticCurveDeepHoles.poleSpace_two
 #print axioms EllipticCurveDeepHoles.proposedWords_eq_const_sign
+#print axioms EllipticCurveDeepHoles.quarticBase_table
 #print axioms EllipticCurveDeepHoles.quarticBundleCorrection_nonneg
 #print axioms EllipticCurveDeepHoles.quarticTwiceCorrection_nonneg
 #print axioms EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula
@@ -151,6 +313,15 @@ exported by `EllipticCurveDeepHoles` (including all seven compared theorems `C1`
 #print axioms EllipticCurveDeepHoles.signWord_agree_card_le_three
 #print axioms EllipticCurveDeepHoles.signWord_dist_ge
 #print axioms EllipticCurveDeepHoles.signWord_eq_iff
+#print axioms EllipticCurveDeepHoles.sq_card_affinePt_cubeCurve_sub
+#print axioms EllipticCurveDeepHoles.squareEquiv_fst
+#print axioms EllipticCurveDeepHoles.squareEquiv_snd
+#print axioms EllipticCurveDeepHoles.squareEquiv_val
+#print axioms EllipticCurveDeepHoles.squareForm_isElliptic
+#print axioms EllipticCurveDeepHoles.stdAddChar_three_sum
+#print axioms EllipticCurveDeepHoles.sum_eq_zero_of_vanishing
+#print axioms EllipticCurveDeepHoles.sum_toPoint_eq_zero_iff
+#print axioms EllipticCurveDeepHoles.sum_traceChar_sq
 #print axioms EllipticCurveDeepHoles.ternaryCoords_mem
 #print axioms EllipticCurveDeepHoles.ternaryCurve_eq_iff
 #print axioms EllipticCurveDeepHoles.ternaryCurve_isElliptic
@@ -158,9 +329,12 @@ exported by `EllipticCurveDeepHoles` (including all seven compared theorems `C1`
 #print axioms EllipticCurveDeepHoles.ternary_card_deepHoles
 #print axioms EllipticCurveDeepHoles.ternary_card_pairedAbscissas
 #print axioms EllipticCurveDeepHoles.ternary_dim2_counterexample
+#print axioms EllipticCurveDeepHoles.three_eq_zero_of_charThree
 #print axioms EllipticCurveDeepHoles.three_le_card_field
 #print axioms EllipticCurveDeepHoles.toPoint_injective
 #print axioms EllipticCurveDeepHoles.toPoint_ne_zero
+#print axioms EllipticCurveDeepHoles.trace_cubeSub
+#print axioms EllipticCurveDeepHoles.trace_ne_zero_map
 #print axioms EllipticCurveDeepHoles.two_le_card_pairedAbscissas
 #print axioms EllipticCurveDeepHoles.two_mul_pairSumCount_eq_card_good
 #print axioms EllipticCurveDeepHoles.two_mul_pairSumCount_le_n

@@ -957,6 +957,19 @@ lemma witness_redundancy_four_M4_exact_group_formula :
     ternaryCurve, ternaryCurve_isElliptic, by rw [ternary_card_affinePt]; norm_num,
     H4, H4_hcol3, H4_coplanar, trivial⟩
 
+/-- The hypotheses of `C5` other than the cited `CoplanarQuadrupleCriterion` hold together, for
+`ternaryCurve` and the matrix `H4`. -/
+theorem redundancy_four_M4_exact_group_formula_nonvacuous :
+    ∃ (K : Type) (_ : Field K) (_ : Fintype K) (_ : DecidableEq K)
+      (W : WeierstrassCurve K) (_ : W.IsElliptic)
+      (_ : 3 ≤ Fintype.card (AffinePt W))
+      (H : Matrix (Fin 4) (AffinePt W) K),
+      ∃ (_ : ∀ P Q R : AffinePt W, ({P, Q, R} : Finset (AffinePt W)).card = 3 →
+        LinearIndependent K ![colVec H P, colVec H Q, colVec H R]), True :=
+  ⟨ZMod 3, inferInstance, inferInstance, inferInstance,
+    ternaryCurve, ternaryCurve_isElliptic, by rw [ternary_card_affinePt]; norm_num,
+    H4, H4_hcol3, trivial⟩
+
 lemma witness_redundancy_four_M4_gt_one :
     ∃ (K : Type) (_ : Field K) (_ : Fintype K) (_ : DecidableEq K) (_ : (2 : K) ≠ 0)
       (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF)
@@ -975,7 +988,7 @@ lemma witness_redundancy_four_M4_uniform_asymptotic :
     ternaryCurve, ternaryCurve_isElliptic, instIsCharNeTwoNF_ternaryCurve,
     by rw [ZMod.card, ternary_card_affinePt], sanity_hasse_ternary, trivial⟩
 
-/-! ## Standalone Affirmative and Negative Definition Calibrations (All 32 Public Defs) -/
+/-! ## Standalone negative checks for all 32 public definitions and affirmative checks for 10 -/
 
 lemma sanity_affinePoints_neg : ((0 : ZMod 3), (0 : ZMod 3)) ∉ affinePoints ternaryCurve :=
   sanity_affinePoints.2
@@ -1180,5 +1193,57 @@ lemma sanity_HasseBound_neg :
   exact absurd h63 (by decide)
 
 end ConcreteTheoremInstantiations
+
+/-! ## Evaluation codes on `ternaryCurve` -/
+
+open Polynomial in
+open scoped Polynomial.Bivariate in
+/-- `x` has pole order at most two at infinity, and `y` does not. -/
+lemma sanity_poleSpace :
+    algebraMap (ZMod 3)[X] ternaryCurve.toAffine.CoordinateRing X ∈ poleSpace ternaryCurve 2 ∧
+    WeierstrassCurve.Affine.CoordinateRing.mk ternaryCurve.toAffine Y ∉
+      poleSpace ternaryCurve 2 := by
+  rw [mem_poleSpace_iff, mem_poleSpace_iff, natDegree_norm_coordinate_x,
+    natDegree_norm_coordinate_y]
+  decide
+
+open Polynomial in
+open scoped Polynomial.Bivariate in
+/-- `x ∈ L(2O)` and `y ∉ L(2O)` for the definition of `L(jO)` in the function field. -/
+lemma sanity_hasPoleBound :
+    HasPoleBound ternaryCurve 2 (algebraMap _ ternaryCurve.toAffine.FunctionField
+      (algebraMap (ZMod 3)[X] ternaryCurve.toAffine.CoordinateRing X)) ∧
+    ¬ HasPoleBound ternaryCurve 2 (algebraMap _ ternaryCurve.toAffine.FunctionField
+      (WeierstrassCurve.Affine.CoordinateRing.mk ternaryCurve.toAffine Y)) := by
+  refine ⟨(hasPoleBound_iff _ _ _).mpr ⟨_, sanity_poleSpace.1, rfl⟩, fun h => ?_⟩
+  obtain ⟨g, hg, he⟩ := (hasPoleBound_iff _ _ _).mp h
+  exact sanity_poleSpace.2 (IsFractionRing.injective _ ternaryCurve.toAffine.FunctionField he ▸ hg)
+
+/-- `H4` and `H3` are parity-check matrices of the evaluation codes `C_{n-4}` and `C_{n-3}` of
+`ternaryCurve`, so the hypothesis of `evalCode_redundancy_four` and `evalCode_redundancy_three`
+holds there. -/
+lemma instantiation_evalCode_ker :
+    LinearMap.ker H4.mulVecLin =
+      evalCode ternaryCurve (Fintype.card (AffinePt ternaryCurve) - 4) ∧
+    LinearMap.ker H3.mulVecLin =
+      evalCode ternaryCurve (Fintype.card (AffinePt ternaryCurve) - 3) := by
+  rw [ternary_card_affinePt]
+  exact ⟨H4_ker_eq_codeC2.trans (evalCode_two ternaryCurve).symm,
+    H3_ker_eq_codeC3.trans (evalCode_three ternaryCurve).symm⟩
+
+lemma sanity_evalCode_neg : ternaryWitness ∉ evalCode ternaryCurve 3 := by
+  rw [evalCode_three]
+  exact ternary_dim2_counterexample.2.2.2.2.2.2.1
+
+/-- `conjecture_fails` on `ternaryCurve`, where `n = 6` and `HasseBound` is proved. -/
+lemma instantiation_conjecture_fails :
+    deepHoles (evalCode ternaryCurve 2) ≠
+      proposedWords (evalCode ternaryCurve 2) (evalCode ternaryCurve 3) ∧
+    deepHoles (evalCode ternaryCurve 3) ≠
+      proposedWords (evalCode ternaryCurve 3) (evalCode ternaryCurve 4) := by
+  have h := conjecture_fails (by decide) ternaryCurve
+    (by rw [ZMod.card, ternary_card_affinePt])
+  rw [ternary_card_affinePt] at h
+  exact ⟨h.2.2 sanity_hasse_ternary, h.2.1⟩
 
 end EllipticCurveDeepHoles.Sanity

@@ -28,7 +28,7 @@ public import Mathlib.Order.Lattice.Nat
 /-!
 # Counterexamples and Deep-Hole Classifications for Elliptic Curve Codes
 
-Formal specification and all 7 compared theorems (`C1`–`C7`) addressing Conjecture 1.4
+Shared definitions for the 7 compared theorems (`C1`–`C7`) addressing Conjecture 1.4
 of Jun Zhang and Daqing Wan (*On Deep Holes of Elliptic Curve Codes*, `arXiv:2207.12584v1`,
 *IEEE Trans. Inf. Theory* 69(7), 2023, `doi:10.1109/TIT.2023.3257320`): unconditional
 dimension `k = 2` refutation for coordinate spans `C₂ = span{1, x}` vs. `C₃ = span{1, x, y}`
@@ -39,11 +39,12 @@ classifications at redundancies `r = n - k ∈ {3, 4}` (`C3`–`C4`), the exact 
 `CoplanarQuadrupleCriterion`), and the group-formula bounds `1 < Φ(E)` and
 `|Φ(E) - (5/8) q³| ≤ 16 q^(5/2)` for `Φ(E) = quarticFormula W` on smooth `char ≠ 2`
 normal-form odd-characteristic elliptic curves with `n ≥ q + 3` (`N ≥ q + 4`) satisfying
-atomic `HasseBound` (`C6`–`C7`, transferring to `M₄` under `C5`'s hypotheses). Identifying
-`C₂, C₃` with divisor-space codes `C_L(D, 2O), C_L(D, 3O)` for an arbitrary chosen origin
-at `k = 2`, and the universal specialization to Zhang–Wan's evaluation codes `C_L(D, k O)`
-at redundancies `r ∈ {3, 4}`, are written classical bridges using odd-characteristic
-normal-form reduction, Riemann–Roch, and divisor arguments.
+atomic `HasseBound` (`C6`–`C7`, transferring to `M₄` under `C5`'s hypotheses). The
+library also proves, as supporting theorems outside this comparison, that `C₂, C₃` are the
+codes `C_L(D, 2O), C_L(D, 3O)` for `O` at infinity and that `C3`–`C7` apply to the evaluation
+codes `C_L(D, k O)` at redundancies `r ∈ {3, 4}`, where `HasseBound` stays a cited hypothesis
+of the bounds from `C6`–`C7`. The choice of a Weierstrass equation with a given rational point
+at infinity is classical and is not formalized.
 -/
 
 @[expose] public section
@@ -100,12 +101,12 @@ noncomputable def proposedWords {ι K : Type*} [Fintype ι] [DecidableEq ι] [Fi
     [DecidableEq K] (C Cext : Submodule K (ι → K)) : Finset (ι → K) :=
   @Finset.filter (ι → K) (fun w => w ∈ Cext ∧ w ∉ C) (Classical.decPred _) Finset.univ
 
-/-- The dimension-2 evaluation code `C₂ = span{1, x}` on `D`. -/
+/-- The evaluation code `C₂ = span{1, x}` on `D`. -/
 def codeC2 {K : Type*} [Field K] [Fintype K]
     (W : WeierstrassCurve K) : Submodule K (AffinePt W → K) :=
   Submodule.span K {(fun _ : AffinePt W => (1 : K)), (fun P : AffinePt W => P.1.1)}
 
-/-- The dimension-3 evaluation code `C₃ = span{1, x, y}` on `D`. -/
+/-- The evaluation code `C₃ = span{1, x, y}` on `D`. -/
 def codeC3 {K : Type*} [Field K] [Fintype K]
     (W : WeierstrassCurve K) : Submodule K (AffinePt W → K) :=
   Submodule.span K
@@ -158,7 +159,9 @@ noncomputable def colProjSet {r : ℕ} {ι K : Type*} [Field K] [Fintype K]
     (fun p => ∃ (P : ι) (hv : colVec H P ≠ 0), p = Projectivization.mk K (colVec H P) hv)
     (Classical.decPred _) (projAll K r)
 
-/-- A projective point lies on the projective line spanned by two distinct columns of `H`. -/
+/-- The representative of a projective point is a linear combination of the columns of `H` at some
+two distinct indices. When those two columns are independent, the points of this form are the
+projective line through them. -/
 def onSecantLine {r : ℕ} {ι K : Type*} [Field K]
     (H : Matrix (Fin r) ι K) (p : ℙ K (Fin r → K)) : Prop :=
   ∃ (P Q : ι) (a b : K), P ≠ Q ∧ p.rep = a • colVec H P + b • colVec H Q
@@ -169,7 +172,8 @@ noncomputable def avoidingPointsR3 {ι K : Type*} [Field K] [Fintype K]
   @Finset.filter (ℙ K (Fin 3 → K)) (fun p => p ∉ colProjSet H)
     (Classical.decPred _) (projAll K 3)
 
-/-- Projective points in `ℙ³(K)` avoiding every projective line through two distinct columns. -/
+/-- Projective points in `ℙ³(K)` whose representatives lie outside the span of every pair of
+columns at distinct indices. -/
 noncomputable def avoidingPointsR4 {ι K : Type*} [Field K] [Fintype K]
     (H : Matrix (Fin 4) ι K) : Finset (ℙ K (Fin 4 → K)) :=
   @Finset.filter (ℙ K (Fin 4 → K)) (fun p => ¬ onSecantLine H p)

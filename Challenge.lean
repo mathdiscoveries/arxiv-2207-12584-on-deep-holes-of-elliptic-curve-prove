@@ -39,11 +39,12 @@ classifications at redundancies `r = n - k ∈ {3, 4}` (`C3`–`C4`), the exact 
 `CoplanarQuadrupleCriterion`), and the group-formula bounds `1 < Φ(E)` and
 `|Φ(E) - (5/8) q³| ≤ 16 q^(5/2)` for `Φ(E) = quarticFormula W` on smooth `char ≠ 2`
 normal-form odd-characteristic elliptic curves with `n ≥ q + 3` (`N ≥ q + 4`) satisfying
-atomic `HasseBound` (`C6`–`C7`, transferring to `M₄` under `C5`'s hypotheses). Identifying
-`C₂, C₃` with divisor-space codes `C_L(D, 2O), C_L(D, 3O)` for an arbitrary chosen origin
-at `k = 2`, and the universal specialization to Zhang–Wan's evaluation codes `C_L(D, k O)`
-at redundancies `r ∈ {3, 4}`, are written classical bridges using odd-characteristic
-normal-form reduction, Riemann–Roch, and divisor arguments.
+atomic `HasseBound` (`C6`–`C7`, transferring to `M₄` under `C5`'s hypotheses). The
+library also proves, as supporting theorems outside this comparison, that `C₂, C₃` are the
+codes `C_L(D, 2O), C_L(D, 3O)` for `O` at infinity and that `C3`–`C7` apply to the evaluation
+codes `C_L(D, k O)` at redundancies `r ∈ {3, 4}`, where `HasseBound` stays a cited hypothesis
+of the bounds from `C6`–`C7`. The choice of a Weierstrass equation with a given rational point
+at infinity is classical and is not formalized.
 -/
 
 @[expose] public section
@@ -100,12 +101,12 @@ noncomputable def proposedWords {ι K : Type*} [Fintype ι] [DecidableEq ι] [Fi
     [DecidableEq K] (C Cext : Submodule K (ι → K)) : Finset (ι → K) :=
   @Finset.filter (ι → K) (fun w => w ∈ Cext ∧ w ∉ C) (Classical.decPred _) Finset.univ
 
-/-- The dimension-2 evaluation code `C₂ = span{1, x}` on `D`. -/
+/-- The evaluation code `C₂ = span{1, x}` on `D`. -/
 def codeC2 {K : Type*} [Field K] [Fintype K]
     (W : WeierstrassCurve K) : Submodule K (AffinePt W → K) :=
   Submodule.span K {(fun _ : AffinePt W => (1 : K)), (fun P : AffinePt W => P.1.1)}
 
-/-- The dimension-3 evaluation code `C₃ = span{1, x, y}` on `D`. -/
+/-- The evaluation code `C₃ = span{1, x, y}` on `D`. -/
 def codeC3 {K : Type*} [Field K] [Fintype K]
     (W : WeierstrassCurve K) : Submodule K (AffinePt W → K) :=
   Submodule.span K
@@ -158,7 +159,9 @@ noncomputable def colProjSet {r : ℕ} {ι K : Type*} [Field K] [Fintype K]
     (fun p => ∃ (P : ι) (hv : colVec H P ≠ 0), p = Projectivization.mk K (colVec H P) hv)
     (Classical.decPred _) (projAll K r)
 
-/-- A projective point lies on the projective line spanned by two distinct columns of `H`. -/
+/-- The representative of a projective point is a linear combination of the columns of `H` at some
+two distinct indices. When those two columns are independent, the points of this form are the
+projective line through them. -/
 def onSecantLine {r : ℕ} {ι K : Type*} [Field K]
     (H : Matrix (Fin r) ι K) (p : ℙ K (Fin r → K)) : Prop :=
   ∃ (P Q : ι) (a b : K), P ≠ Q ∧ p.rep = a • colVec H P + b • colVec H Q
@@ -169,7 +172,8 @@ noncomputable def avoidingPointsR3 {ι K : Type*} [Field K] [Fintype K]
   @Finset.filter (ℙ K (Fin 3 → K)) (fun p => p ∉ colProjSet H)
     (Classical.decPred _) (projAll K 3)
 
-/-- Projective points in `ℙ³(K)` avoiding every projective line through two distinct columns. -/
+/-- Projective points in `ℙ³(K)` whose representatives lie outside the span of every pair of
+columns at distinct indices. -/
 noncomputable def avoidingPointsR4 {ι K : Type*} [Field K] [Fintype K]
     (H : Matrix (Fin 4) ι K) : Finset (ℙ K (Fin 4 → K)) :=
   @Finset.filter (ℙ K (Fin 4 → K)) (fun p => ¬ onSecantLine H p)
@@ -243,9 +247,8 @@ For every odd-characteristic finite field `K` and smooth `char ≠ 2` normal-for
 curve `W` with `n ≥ q + 3` (`N = n + 1 ≥ q + 4`), `s ≥ 2`, `ρ(C₂) = n - 3`, the fiber-sign
 family consists of `2^(s - 1) (q - 1) q²` distinct deep holes of `C₂ = span{1, x}`, its
 constant-sign subset equals `C₃ \ C₂` (`C₃ = span{1, x, y}`) of size `(q - 1) q²`, and at
-least `(2^(s - 1) - 1) (q - 1) q² > 0` deep holes are missed. Passing from an arbitrary
-chosen origin and divisor-space codes `C_L(D, 2O), C_L(D, 3O)` to these normal-form spans
-is a written classical bridge. -/
+least `(2^(s - 1) - 1) (q - 1) q² > 0` deep holes are missed. The library
+proves separately that these spans are the codes `C_L(D, 2O), C_L(D, 3O)` for `O` at infinity. -/
 theorem dim2_deep_holes_and_sign_family
     {K : Type*} [Field K] [Fintype K] [DecidableEq K]
     (hodd : (2 : K) ≠ 0) (W : WeierstrassCurve K) [W.IsElliptic] [W.IsCharNeTwoNF]
@@ -289,7 +292,8 @@ theorem ternary_dim2_counterexample :
   sorry
 
 /-- **C3 (Redundancy `r = 3` deep-hole classification, exact count, and strictness `M₃ > 1`):**
-For every odd-characteristic elliptic curve `W` (`N ≥ q + 4`) and full-rank `3 × n`
+For every odd-characteristic smooth `char ≠ 2` normal-form elliptic curve `W` with
+`n ≥ q + 3` (`N ≥ q + 4`) and full-rank `3 × n`
 parity-check matrix `H` whose pairwise columns are independent, with codimension-1
 extension `C_ext` of distance `≥ 2`, `ρ(C_k) = 2`, deep holes are words whose projective
 syndrome avoids all columns `X_P`, `M₃ = q² + q + 1 - n > 1`, total deep holes equal
@@ -325,7 +329,8 @@ theorem redundancy_three_deep_holes_and_strictness
   sorry
 
 /-- **C4 (Redundancy `r = 4` deep-hole characterization and exact counts):**
-For every odd-characteristic elliptic curve `W` (`N ≥ q + 4`) and full-rank `4 × n`
+For every odd-characteristic smooth `char ≠ 2` normal-form elliptic curve `W` with
+`n ≥ q + 3` (`N ≥ q + 4`) and full-rank `4 × n`
 parity-check matrix `H` whose triples of distinct columns are independent, with codimension-1
 extension `C_ext` of distance `≥ 3`, `ρ(C_k) = 3`, deep holes are words whose projective
 syndrome avoids all secant lines `X_P X_Q`, total deep holes equal `M₄ (q - 1) q^(n - 4)`,
