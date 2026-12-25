@@ -24,26 +24,28 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 public import Mathlib.Order.Lattice.Nat
+public import Mathlib.RingTheory.Norm.Basic
+public import Mathlib.RingTheory.Polynomial.Basic
 
 /-!
 # Counterexamples and Deep-Hole Classifications for Elliptic Curve Codes
 
-Formal specification and all 7 compared theorems (`C1`–`C7`) addressing Conjecture 1.4
+Formal specification and all 9 compared theorems (`C1`–`C9`) addressing Conjecture 1.4
 of Jun Zhang and Daqing Wan (*On Deep Holes of Elliptic Curve Codes*, `arXiv:2207.12584v1`,
 *IEEE Trans. Inf. Theory* 69(7), 2023, `doi:10.1109/TIT.2023.3257320`): unconditional
 dimension `k = 2` refutation for coordinate spans `C₂ = span{1, x}` vs. `C₃ = span{1, x, y}`
 across every smooth `char ≠ 2` normal-form odd-characteristic elliptic curve with `n ≥ q + 3`
 (`N = |E(F_q)| ≥ q + 4`, `C1`–`C2`), conditional general parity-check matrix / projective-syndrome
 classifications at redundancies `r = n - k ∈ {3, 4}` (`C3`–`C4`), the exact group formula
-`M₄ = quarticFormula W` (`C5`, conditional on `n ≥ 3`, 3-column independence, and atomic
-`CoplanarQuadrupleCriterion`), and the group-formula bounds `1 < Φ(E)` and
+`M₄ = quarticFormula W` (`C5`, conditional on `n ≥ 3`, 3-column independence, and the
+criterion `CoplanarQuadrupleCriterion` on `H`), and the group-formula bounds `1 < Φ(E)` and
 `|Φ(E) - (5/8) q³| ≤ 16 q^(5/2)` for `Φ(E) = quarticFormula W` on smooth `char ≠ 2`
 normal-form odd-characteristic elliptic curves with `n ≥ q + 3` (`N ≥ q + 4`) satisfying
-atomic `HasseBound` (`C6`–`C7`, transferring to `M₄` under `C5`'s hypotheses). The
-library also proves, as supporting theorems outside this comparison, that `C₂, C₃` are the
-codes `C_L(D, 2O), C_L(D, 3O)` for `O` at infinity and that `C3`–`C7` apply to the evaluation
-codes `C_L(D, k O)` at redundancies `r ∈ {3, 4}`, where `HasseBound` stays a cited hypothesis
-of the bounds from `C6`–`C7`. The choice of a Weierstrass equation with a given rational point
+atomic `HasseBound` (`C6`–`C7`, transferring to `M₄` under `C5`'s hypotheses). For the
+evaluation code `C_L(D, (n - 4) O)` with `O` at infinity, `C8` proves the group formula and the
+deep-hole counts with no cited hypothesis, and `C9` proves the failure of the conjecture under
+`HasseBound`. The library also proves, as supporting theorems outside this comparison, that
+`C₂, C₃` are the codes `C_L(D, 2O), C_L(D, 3O)` and that `C3` applies to `C_L(D, (n - 3) O)`. The choice of a Weierstrass equation with a given rational point
 at infinity is classical and is not formalized.
 -/
 
@@ -224,8 +226,8 @@ noncomputable def quarticFormula {K : Type*} [Field K] [Fintype K] [DecidableEq 
   quarticBase (Fintype.card K) (Fintype.card (AffinePt W)) +
     quarticTwiceCorrection W / 2 + quarticBundleCorrection W
 
-/-- Atomic cited classical input (`E ≃ Pic⁰(E)` with Galois descent over `F_q`):
-four distinct columns of the redundancy-4 parity-check matrix `H` are linearly dependent
+/-- A condition on the matrix `H`, not an assumption about the curve; the library proves it for
+every `H` with kernel `C_L(D, (n - 4) O)` (`coplanarQuadrupleCriterion_of_ker_eq`): four distinct columns of the redundancy-4 parity-check matrix `H` are linearly dependent
 if and only if their four points in `D` sum to `T = ∑_{P ∈ D} P` in `E(K)`. -/
 def CoplanarQuadrupleCriterion {K : Type*} [Field K] [Fintype K] [DecidableEq K]
     (W : WeierstrassCurve K) [W.IsElliptic] (H : Matrix (Fin 4) (AffinePt W) K) : Prop :=
@@ -240,7 +242,122 @@ def HasseBound {K : Type*} [Field K] [Fintype K]
     (W : WeierstrassCurve K) : Prop :=
   ((Fintype.card (AffinePt W) : ℤ) - (Fintype.card K : ℤ)) ^ 2 ≤ 4 * (Fintype.card K : ℤ)
 
-/-! ## Compared Theorems (`C1`–`C7`, all core) -/
+/-! ## The evaluation codes `C_L(D, jO)` -/
+
+lemma mem_affinePoints_iff {K : Type*} [Field K] [Fintype K]
+    (W : WeierstrassCurve K) (p : K × K) :
+    p ∈ affinePoints W ↔ W.toAffine.Equation p.1 p.2 := by
+  unfold affinePoints
+  rw [@Finset.mem_filter (K × K) (fun q => W.toAffine.Equation q.1 q.2) (Classical.decPred _)]
+  simp
+
+section EvaluationCode
+
+open Polynomial WeierstrassCurve WeierstrassCurve.Affine
+open scoped Polynomial.Bivariate
+
+variable {K : Type*} [Field K] [Fintype K]
+
+lemma equation_affinePt (W : WeierstrassCurve K) (P : AffinePt W) :
+    W.toAffine.Equation P.1.1 P.1.2 :=
+  (mem_affinePoints_iff W P.1).mp P.2
+
+/-- The value at `P ∈ D` of a function in the affine coordinate ring `K[x, y]` of `W`. -/
+noncomputable def evalAt (W : WeierstrassCurve K) (P : AffinePt W) :
+    W.toAffine.CoordinateRing →ₐ[K] K :=
+  (CoordinateRing.quotientXYIdealEquiv (W' := W.toAffine) (x := P.1.1) (y := C P.1.2)
+    (equation_affinePt W P)).toAlgHom.comp
+    (Ideal.Quotient.mkₐ K (CoordinateRing.XYIdeal W.toAffine P.1.1 (C P.1.2)))
+
+omit [Fintype K] in
+lemma natDegree_norm_le_iff (W : WeierstrassCurve K) (j : ℕ) (p q : K[X]) :
+    (Algebra.norm K[X] (p • (1 : W.toAffine.CoordinateRing) +
+      q • CoordinateRing.mk W.toAffine Y)).natDegree ≤ j ↔
+      p ∈ degreeLT K (j / 2 + 1) ∧ q ∈ degreeLT K ((j - 1) / 2) := by
+  rw [natDegree_le_iff_degree_le, CoordinateRing.degree_norm_smul_basis, max_le_iff,
+    mem_degreeLT, mem_degreeLT]
+  refine and_congr ?_ ?_
+  · by_cases hp : p = 0
+    · simp [hp]
+    · rw [degree_eq_natDegree hp]
+      have e : 2 • (p.natDegree : WithBot ℕ) = ((2 * p.natDegree : ℕ) : WithBot ℕ) := by
+        rw [two_nsmul, two_mul, Nat.cast_add]
+      rw [e, Nat.cast_le, Nat.cast_lt, Nat.lt_add_one_iff, Nat.le_div_iff_mul_le Nat.two_pos,
+        Nat.mul_comm 2]
+  · by_cases hq : q = 0
+    · simp [hq]
+    · rw [degree_eq_natDegree hq]
+      have e : 2 • (q.natDegree : WithBot ℕ) + 3 = ((2 * q.natDegree + 3 : ℕ) : WithBot ℕ) := by
+        rw [two_nsmul, two_mul, Nat.cast_add, Nat.cast_add]; rfl
+      rw [e, Nat.cast_le, Nat.cast_lt, Nat.lt_iff_add_one_le, Nat.le_div_iff_mul_le Nat.two_pos,
+        Nat.mul_comm 2, Nat.add_one_mul q.natDegree 2]
+      exact ⟨fun h => Nat.le_sub_of_add_le (a := q.natDegree * 2 + 2) (b := 1) h,
+        fun h => Nat.succ_le_of_lt (Nat.lt_of_le_of_lt h (Nat.sub_lt
+          (Nat.lt_of_lt_of_le (Nat.succ_pos _) (Nat.le_trans h (Nat.sub_le j 1))) Nat.one_pos))⟩
+
+omit [Fintype K] in
+/-- The norm-degree bound holds for zero. -/
+lemma natDegree_norm_zero_le (W : WeierstrassCurve K) (j : ℕ) :
+    (Algebra.norm K[X] (0 : W.toAffine.CoordinateRing)).natDegree ≤ j := by
+  rw [← zero_add (0 : W.toAffine.CoordinateRing)]
+  have h := (natDegree_norm_le_iff W j 0 0).mpr ⟨Submodule.zero_mem _, Submodule.zero_mem _⟩
+  simpa using h
+
+omit [Fintype K] in
+/-- The norm-degree bound is closed under addition. -/
+lemma natDegree_norm_add_le (W : WeierstrassCurve K) (j : ℕ) {f g : W.toAffine.CoordinateRing}
+    (hf : (Algebra.norm K[X] f).natDegree ≤ j) (hg : (Algebra.norm K[X] g).natDegree ≤ j) :
+    (Algebra.norm K[X] (f + g)).natDegree ≤ j := by
+  obtain ⟨p, q, rfl⟩ := CoordinateRing.exists_smul_basis_eq f
+  obtain ⟨p', q', rfl⟩ := CoordinateRing.exists_smul_basis_eq g
+  have h1 := (natDegree_norm_le_iff W j p q).mp hf
+  have h2 := (natDegree_norm_le_iff W j p' q').mp hg
+  have h3 := (natDegree_norm_le_iff W j (p + p') (q + q')).mpr
+    ⟨Submodule.add_mem _ h1.1 h2.1, Submodule.add_mem _ h1.2 h2.2⟩
+  have e : p • (1 : W.toAffine.CoordinateRing) + q • CoordinateRing.mk W.toAffine Y +
+      (p' • (1 : W.toAffine.CoordinateRing) + q' • CoordinateRing.mk W.toAffine Y) =
+      (p + p') • (1 : W.toAffine.CoordinateRing) +
+        (q + q') • CoordinateRing.mk W.toAffine Y := by
+    rw [add_smul, add_smul, add_add_add_comm]
+  rw [e]
+  exact h3
+
+omit [Fintype K] in
+/-- The norm-degree bound is closed under scalar multiples. -/
+lemma natDegree_norm_smul_le (W : WeierstrassCurve K) (j : ℕ) (a : K)
+    {f : W.toAffine.CoordinateRing} (hf : (Algebra.norm K[X] f).natDegree ≤ j) :
+    (Algebra.norm K[X] (a • f)).natDegree ≤ j := by
+  obtain ⟨p, q, rfl⟩ := CoordinateRing.exists_smul_basis_eq f
+  have h1 := (natDegree_norm_le_iff W j p q).mp hf
+  have h3 := (natDegree_norm_le_iff W j (a • p) (a • q)).mpr
+    ⟨Submodule.smul_mem _ a h1.1, Submodule.smul_mem _ a h1.2⟩
+  rw [smul_add, ← smul_assoc, ← smul_assoc]
+  exact h3
+
+/-- The Riemann–Roch space `L(jO)` of a Weierstrass curve `W` with point `O` at infinity, as a
+subspace of the affine coordinate ring `K[x, y]`. A function without poles away from `O` lies in
+`K[x, y]`, and its pole order at `O` is the degree of its norm to `K[x]`, which is `2` for `x` and
+`3` for `y`. `hasPoleBound_iff` compares this with the definition in the function field. -/
+noncomputable def poleSpace (W : WeierstrassCurve K) (j : ℕ) :
+    Submodule K W.toAffine.CoordinateRing where
+  carrier := {f | (Algebra.norm K[X] f).natDegree ≤ j}
+  zero_mem' := natDegree_norm_zero_le W j
+  add_mem' := fun hf hg => natDegree_norm_add_le W j hf hg
+  smul_mem' := fun a _ hf => natDegree_norm_smul_le W j a hf
+
+/-- The evaluation map `f ↦ (f(P))_{P ∈ D}`. -/
+noncomputable def evalMap (W : WeierstrassCurve K) :
+    W.toAffine.CoordinateRing →ₗ[K] (AffinePt W → K) :=
+  LinearMap.pi fun P => (evalAt W P).toLinearMap
+
+/-- The evaluation code `C_j = C_L(D, jO) = {(f(P))_{P ∈ D} : f ∈ L(jO)}` on the affine points
+`D` of `W`, for the point `O` at infinity. -/
+noncomputable def evalCode (W : WeierstrassCurve K) (j : ℕ) : Submodule K (AffinePt W → K) :=
+  (poleSpace W j).map (evalMap W)
+
+end EvaluationCode
+
+/-! ## Compared Theorems (`C1`–`C9`, all core) -/
 
 /-- **C1 (`k = 2` coordinate-span refutation and sign-family classification, unconditional):**
 For every odd-characteristic finite field `K` and smooth `char ≠ 2` normal-form Weierstrass
@@ -362,9 +479,9 @@ theorem redundancy_four_deep_holes_characterization
   sorry
 
 /-- **C5 (Exact elliptic-group formula for `M₄`, conditional on `n ≥ 3`, 3-column independence,
-and atomic `CoplanarQuadrupleCriterion`):**
+and `CoplanarQuadrupleCriterion`):**
 Assuming `3 ≤ Fintype.card (AffinePt W)` (`n ≥ 3`), `3`-column linear independence of `H`,
-and the atomic `E ≃ Pic⁰(E)` coplanar-quadruple sum criterion, `quarticTwiceCorrection W` is
+and the coplanar-quadruple sum criterion for `H`, `quarticTwiceCorrection W` is
 even and `(avoidingPointsR4 H).card = quarticFormula W`. -/
 theorem redundancy_four_M4_exact_group_formula
     {K : Type*} [Field K] [Fintype K] [DecidableEq K]
@@ -407,6 +524,59 @@ theorem redundancy_four_M4_uniform_asymptotic
     (hhasse : HasseBound W) :
     |(quarticFormula W : ℝ) - (5 / 8 : ℝ) * (Fintype.card K : ℝ) ^ 3| ≤
       16 * (Fintype.card K : ℝ) ^ ((5 : ℝ) / 2) := by
+  sorry
+
+/-- **C8 (The group formula for the code itself, unconditional):**
+For every odd-characteristic finite field `K` and smooth `char ≠ 2` normal-form Weierstrass
+curve `W` with `n ≥ q + 3` (`N ≥ q + 4`), and every `4 × n` matrix `H` whose kernel is the
+evaluation code `C_L(D, (n - 4) O)`, the conclusions of `C4` hold for this code with the extension
+`C_L(D, (n - 3) O)`, `quarticTwiceCorrection W` is even and `M₄ = quarticFormula W`. No condition
+on the columns of `H` and no `CoplanarQuadrupleCriterion` is assumed. -/
+theorem evalCode_redundancy_four
+    {K : Type*} [Field K] [Fintype K] [DecidableEq K]
+    (hodd : (2 : K) ≠ 0) (W : WeierstrassCurve K) [W.IsElliptic]
+    [W.IsCharNeTwoNF] (hN : Fintype.card K + 3 ≤ Fintype.card (AffinePt W))
+    (H : Matrix (Fin 4) (AffinePt W) K)
+    (hH : LinearMap.ker H.mulVecLin = evalCode W (Fintype.card (AffinePt W) - 4)) :
+    let n := Fintype.card (AffinePt W)
+    let q := Fintype.card K
+    coveringRadius (evalCode W (n - 4)) = 3 ∧
+    (∀ w : AffinePt W → K, IsDeepHole (evalCode W (n - 4)) w ↔
+      ∃ hv : H.mulVec w ≠ 0, Projectivization.mk K (H.mulVec w) hv ∈ avoidingPointsR4 H) ∧
+    proposedWords (evalCode W (n - 4)) (evalCode W (n - 3)) ⊆ deepHoles (evalCode W (n - 4)) ∧
+    (deepHoles (evalCode W (n - 4))).card =
+      (avoidingPointsR4 H).card * (q - 1) * q ^ (n - 4) ∧
+    (deepHoles (evalCode W (n - 4)) \
+        proposedWords (evalCode W (n - 4)) (evalCode W (n - 3))).card =
+      ((avoidingPointsR4 H).card - 1) * (q - 1) * q ^ (n - 4) ∧
+    (2 : ℤ) ∣ quarticTwiceCorrection W ∧
+    ((avoidingPointsR4 H).card : ℤ) = quarticFormula W := by
+  sorry
+
+/-- **C9 (Refutation at `k = n - 4`, conditional on atomic `HasseBound`):**
+For every odd-characteristic finite field `K` and smooth `char ≠ 2` normal-form Weierstrass
+curve `W` with `n ≥ q + 3` (`N ≥ q + 4`) satisfying atomic `HasseBound W`: `Φ(E) > 1`, every
+parity-check matrix of `C_L(D, (n - 4) O)` has `M₄ = Φ(E)`, the number of deep holes of this code
+outside `C_L(D, (n - 3) O)` is `(Φ(E) - 1) (q - 1) q^(n - 4) > 0`, and so the deep holes are not
+the proposed words. -/
+theorem evalCode_redundancy_four_refutation
+    {K : Type*} [Field K] [Fintype K] [DecidableEq K]
+    (hodd : (2 : K) ≠ 0) (W : WeierstrassCurve K) [W.IsElliptic]
+    [W.IsCharNeTwoNF] (hN : Fintype.card K + 3 ≤ Fintype.card (AffinePt W))
+    (hhasse : HasseBound W) :
+    let n := Fintype.card (AffinePt W)
+    let q := Fintype.card K
+    1 < quarticFormula W ∧
+    (∀ H : Matrix (Fin 4) (AffinePt W) K,
+      LinearMap.ker H.mulVecLin = evalCode W (n - 4) →
+        ((avoidingPointsR4 H).card : ℤ) = quarticFormula W) ∧
+    ((deepHoles (evalCode W (n - 4)) \
+        proposedWords (evalCode W (n - 4)) (evalCode W (n - 3))).card : ℤ) =
+      (quarticFormula W - 1) * ((q : ℤ) - 1) * (q : ℤ) ^ (n - 4) ∧
+    0 < (deepHoles (evalCode W (n - 4)) \
+      proposedWords (evalCode W (n - 4)) (evalCode W (n - 3))).card ∧
+    deepHoles (evalCode W (n - 4)) ≠
+      proposedWords (evalCode W (n - 4)) (evalCode W (n - 3)) := by
   sorry
 
 end EllipticCurveDeepHoles

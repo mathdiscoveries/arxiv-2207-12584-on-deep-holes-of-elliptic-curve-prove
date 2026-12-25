@@ -1,13 +1,13 @@
 {
   "inputs_sha256": {
-    "Challenge.lean": "2699c309f24fb9eee0c2ca637444d187e7ef25a386aa2a87c299f0a6724675b2",
+    "Challenge.lean": "b41f608ecb30bd145fce3c138d7ec20bb06926966ea91113263c6f3b787ef3fe",
     "lake-manifest.json": "035c2d029bbc7fee2e8e6c4b75a26a99aaac75930821081ca2c1e7ed388c1b36",
     "lakefile.toml": "8f55c0814e28809b58bf2871f0fb01d3ce9489772331ce5288c4a6df0a22593c",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
   },
   "kind": "fidelity-packet-record",
   "open_problems": [],
-  "packet_file_sha256": "a6b2957d2fd6859bc0486cf5e1c849fb484b6f6b395b9cd1e579d9390d4c0a85",
+  "packet_file_sha256": "97184cc95475db4beeb026f7950bfe98f4230ab055e2b73770b6eaae8f1c6852",
   "rec": {
     "footguns": [
       {
@@ -30,6 +30,70 @@
           "HSub.hSub at Nat"
         ],
         "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "EllipticCurveDeepHoles.evalCode_redundancy_four",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "EllipticCurveDeepHoles.evalCode_redundancy_four_refutation",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "EllipticCurveDeepHoles.natDegree_norm_add_le",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "EllipticCurveDeepHoles.natDegree_norm_le_iff",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "EllipticCurveDeepHoles.natDegree_norm_le_iff",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "EllipticCurveDeepHoles.natDegree_norm_le_iff",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "EllipticCurveDeepHoles.natDegree_norm_smul_le",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "EllipticCurveDeepHoles.natDegree_norm_zero_le",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "EllipticCurveDeepHoles.poleSpace",
+        "details": [
+          "Polynomial.natDegree"
+        ],
+        "kind": "junk_value_api"
       },
       {
         "declaration": "EllipticCurveDeepHoles.quarticFormula",
@@ -64,6 +128,14 @@
     ],
     "nonvacuity": {
       "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)), True",
+      "EllipticCurveDeepHoles.equation_affinePt": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (W : WeierstrassCurve K) (P : EllipticCurveDeepHoles.AffinePt W), True",
+      "EllipticCurveDeepHoles.evalCode_redundancy_four": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (H : Matrix (Fin 4) (EllipticCurveDeepHoles.AffinePt W) K) (_ : H.mulVecLin.ker = EllipticCurveDeepHoles.evalCode W (Fintype.card (EllipticCurveDeepHoles.AffinePt W) - 4)), True",
+      "EllipticCurveDeepHoles.evalCode_redundancy_four_refutation": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (_ : EllipticCurveDeepHoles.HasseBound W), True",
+      "EllipticCurveDeepHoles.mem_affinePoints_iff": "∃ (K : Type u_1) (inst : Field K) (inst : Fintype K) (W : WeierstrassCurve K) (p : K × K), True",
+      "EllipticCurveDeepHoles.natDegree_norm_add_le": "∃ (K : Type u_1) (inst : Field K) (W : WeierstrassCurve K) (j : ℕ) (f : W.toAffine.CoordinateRing) (g : W.toAffine.CoordinateRing) (_ : ((Algebra.norm (Polynomial K)) f).natDegree ≤ j) (_ : ((Algebra.norm (Polynomial K)) g).natDegree ≤ j), True",
+      "EllipticCurveDeepHoles.natDegree_norm_le_iff": "∃ (K : Type u_1) (inst : Field K) (W : WeierstrassCurve K) (j : ℕ) (p : Polynomial K) (q : Polynomial K), True",
+      "EllipticCurveDeepHoles.natDegree_norm_smul_le": "∃ (K : Type u_1) (inst : Field K) (W : WeierstrassCurve K) (j : ℕ) (a : K) (f : W.toAffine.CoordinateRing) (_ : ((Algebra.norm (Polynomial K)) f).natDegree ≤ j), True",
+      "EllipticCurveDeepHoles.natDegree_norm_zero_le": "∃ (K : Type u_1) (inst : Field K) (W : WeierstrassCurve K) (j : ℕ), True",
       "EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (W : WeierstrassCurve K) (inst_3 : W.IsElliptic) (_ : 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (H : Matrix (Fin 4) (EllipticCurveDeepHoles.AffinePt W) K) (_ : ∀ (P Q R : EllipticCurveDeepHoles.AffinePt W), {P, Q, R}.card = 3 → LinearIndependent K ![EllipticCurveDeepHoles.colVec H P, EllipticCurveDeepHoles.colVec H Q, EllipticCurveDeepHoles.colVec H R]) (_ : EllipticCurveDeepHoles.CoplanarQuadrupleCriterion W H), True",
       "EllipticCurveDeepHoles.redundancy_four_M4_gt_one": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (_ : EllipticCurveDeepHoles.HasseBound W), True",
       "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic": "∃ (K : Type u_1) (inst : Field K) (inst_1 : Fintype K) (inst_2 : DecidableEq K) (_ : 2 ≠ 0) (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF) (_ : Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W)) (_ : EllipticCurveDeepHoles.HasseBound W), True",
@@ -74,6 +146,14 @@
     "spec_module": "Challenge",
     "statement_sha256": {
       "EllipticCurveDeepHoles.dim2_deep_holes_and_sign_family": "8a3634676502670f53f6bceb64630fb20b5f3be396f72a6be4221925d5db22eb",
+      "EllipticCurveDeepHoles.equation_affinePt": "c12a00c2c4de407de42b35052ffcd07b0e4968dca15c48042431b213463b3c59",
+      "EllipticCurveDeepHoles.evalCode_redundancy_four": "2b71a156d7e8d898fb65de5b26be16e134c02664822cb53709922c70e92a6c29",
+      "EllipticCurveDeepHoles.evalCode_redundancy_four_refutation": "36e51c70eb03230927001487c4cd75423c9ba5234b0d7eed6404fad28007a8db",
+      "EllipticCurveDeepHoles.mem_affinePoints_iff": "036ba64961296395f9feb252a0950f8054950948fc2251019daeb052aa4c6c3c",
+      "EllipticCurveDeepHoles.natDegree_norm_add_le": "daf54ad19f8eafa13bc7e0ce7e2a8428b4423822c70d37f5c8ee7b02d40c8b3b",
+      "EllipticCurveDeepHoles.natDegree_norm_le_iff": "5d366ff4619cb27696fc0cbd08775992970b2eed91e3b8e9f1a8959f507dc450",
+      "EllipticCurveDeepHoles.natDegree_norm_smul_le": "60ea23f11ea3bb26f2348392f4b3fdb09a9b45ef3f9cd4940618cda60e9f6056",
+      "EllipticCurveDeepHoles.natDegree_norm_zero_le": "e94c259e6bb87494e677118ca8fa0d928a95cfad386fde644d37a54f022e06f4",
       "EllipticCurveDeepHoles.redundancy_four_M4_exact_group_formula": "f952e7c466fa7309d12bb9e4d686b8cc094aa9f2edb282da9a84fa898a7082dd",
       "EllipticCurveDeepHoles.redundancy_four_M4_gt_one": "09cf168743a8f2411cb9f07fc406aa5aea9c7b557e6c526168cf71b1c4bc051e",
       "EllipticCurveDeepHoles.redundancy_four_M4_uniform_asymptotic": "efac2d4e44579ed71b21883e7f81dfac7732a46d71cdc0276c2ee377eeea0c59",

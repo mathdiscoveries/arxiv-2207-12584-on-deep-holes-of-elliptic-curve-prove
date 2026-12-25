@@ -30,6 +30,8 @@ the results for these codes.
 * `evalCode_redundancy_four`: `k = n - 4`, with `M₄ = quarticFormula W`.
 * `evalCode_redundancy_four_strict`: `M₄ > 1`, `|M₄ - (5/8) q³| ≤ 16 q^(5/2)` and a positive number of
   missed deep holes at `k = n - 4`, if `W` also satisfies the cited `HasseBound`.
+* `evalCode_redundancy_four_refutation`: the exact number of missed deep holes at
+  `k = n - 4` and the failure of the conjecture there, under `HasseBound`.
 * `quarticBase_table`: the numerical values of Section 4 of the written proof.
 -/
 
@@ -240,6 +242,41 @@ theorem evalCode_redundancy_four_strict (hodd : (2 : K) ≠ 0) (W : WeierstrassC
     exact_mod_cast this
   · refine lt_of_lt_of_eq ?_ h.2.2.2.2.1.symm
     exact Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (pow_pos (by omega) _)
+
+/-- The number of deep holes of `C_L(D, (n - 4) O)` missed by `C_L(D, (n - 3) O)`, and the failure
+of Conjecture 1.4 at `k = n - 4`, for a smooth curve in `char ≠ 2` normal form over a field of odd
+characteristic with `n ≥ q + 3` that satisfies `HasseBound`. The conclusion about the code names no
+parity-check matrix. -/
+theorem evalCode_redundancy_four_refutation (hodd : (2 : K) ≠ 0) (W : WeierstrassCurve K) [W.IsElliptic]
+    [W.IsCharNeTwoNF] (hN : Fintype.card K + 3 ≤ Fintype.card (AffinePt W))
+    (hhasse : HasseBound W) :
+    let n := Fintype.card (AffinePt W)
+    let q := Fintype.card K
+    1 < quarticFormula W ∧
+    (∀ H : Matrix (Fin 4) (AffinePt W) K,
+      LinearMap.ker H.mulVecLin = evalCode W (n - 4) →
+        ((avoidingPointsR4 H).card : ℤ) = quarticFormula W) ∧
+    ((deepHoles (evalCode W (n - 4)) \
+        proposedWords (evalCode W (n - 4)) (evalCode W (n - 3))).card : ℤ) =
+      (quarticFormula W - 1) * ((q : ℤ) - 1) * (q : ℤ) ^ (n - 4) ∧
+    0 < (deepHoles (evalCode W (n - 4)) \
+      proposedWords (evalCode W (n - 4)) (evalCode W (n - 3))).card ∧
+    deepHoles (evalCode W (n - 4)) ≠
+      proposedWords (evalCode W (n - 4)) (evalCode W (n - 3)) := by
+  have hq := three_le_card_field hodd
+  obtain ⟨H, hH⟩ := exists_parityCheck W (r := 4) (by omega) (by omega)
+  have h := evalCode_redundancy_four hodd W hN H hH
+  have hs := evalCode_redundancy_four_strict hodd W hN hhasse H hH
+  refine ⟨redundancy_four_M4_gt_one hodd W hN hhasse,
+    fun H' hH' => (evalCode_redundancy_four hodd W hN H' hH').2.2.2.2.2.2, ?_, hs.2.2,
+    fun he => ?_⟩
+  · have hc : 1 ≤ (avoidingPointsR4 H).card := hs.1.le
+    have hq1 : 1 ≤ Fintype.card K := by omega
+    rw [h.2.2.2.2.1, Nat.cast_mul, Nat.cast_mul, Nat.cast_pow, Nat.cast_sub hc,
+      Nat.cast_sub hq1, Nat.cast_one, h.2.2.2.2.2.2]
+  · have h0 := hs.2.2
+    rw [he, Finset.sdiff_self] at h0
+    simp at h0
 
 /-- The values of `B_q(n)` in the table of Section 4 of the written proof, and the two values below
 it for `q = 7` and `q = 9`. -/

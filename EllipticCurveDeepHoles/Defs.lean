@@ -28,22 +28,22 @@ public import Mathlib.Order.Lattice.Nat
 /-!
 # Counterexamples and Deep-Hole Classifications for Elliptic Curve Codes
 
-Shared definitions for the 7 compared theorems (`C1`–`C7`) addressing Conjecture 1.4
+Shared definitions for the compared theorems `C1`–`C7`, also used by `C8`–`C9`, addressing Conjecture 1.4
 of Jun Zhang and Daqing Wan (*On Deep Holes of Elliptic Curve Codes*, `arXiv:2207.12584v1`,
 *IEEE Trans. Inf. Theory* 69(7), 2023, `doi:10.1109/TIT.2023.3257320`): unconditional
 dimension `k = 2` refutation for coordinate spans `C₂ = span{1, x}` vs. `C₃ = span{1, x, y}`
 across every smooth `char ≠ 2` normal-form odd-characteristic elliptic curve with `n ≥ q + 3`
 (`N = |E(F_q)| ≥ q + 4`, `C1`–`C2`), conditional general parity-check matrix / projective-syndrome
 classifications at redundancies `r = n - k ∈ {3, 4}` (`C3`–`C4`), the exact group formula
-`M₄ = quarticFormula W` (`C5`, conditional on `n ≥ 3`, 3-column independence, and atomic
-`CoplanarQuadrupleCriterion`), and the group-formula bounds `1 < Φ(E)` and
+`M₄ = quarticFormula W` (`C5`, conditional on `n ≥ 3`, 3-column independence, and the
+criterion `CoplanarQuadrupleCriterion` on `H`), and the group-formula bounds `1 < Φ(E)` and
 `|Φ(E) - (5/8) q³| ≤ 16 q^(5/2)` for `Φ(E) = quarticFormula W` on smooth `char ≠ 2`
 normal-form odd-characteristic elliptic curves with `n ≥ q + 3` (`N ≥ q + 4`) satisfying
 atomic `HasseBound` (`C6`–`C7`, transferring to `M₄` under `C5`'s hypotheses). The
 library also proves, as supporting theorems outside this comparison, that `C₂, C₃` are the
-codes `C_L(D, 2O), C_L(D, 3O)` for `O` at infinity and that `C3`–`C7` apply to the evaluation
-codes `C_L(D, k O)` at redundancies `r ∈ {3, 4}`, where `HasseBound` stays a cited hypothesis
-of the bounds from `C6`–`C7`. The choice of a Weierstrass equation with a given rational point
+codes `C_L(D, 2O), C_L(D, 3O)` for `O` at infinity and that `C3` applies to the evaluation code
+`C_L(D, (n - 3) O)`. `C8` and `C9` are stated for `C_L(D, (n - 4) O)` itself, `C9` with the cited
+hypothesis `HasseBound`. The choice of a Weierstrass equation with a given rational point
 at infinity is classical and is not formalized.
 -/
 
@@ -224,8 +224,8 @@ noncomputable def quarticFormula {K : Type*} [Field K] [Fintype K] [DecidableEq 
   quarticBase (Fintype.card K) (Fintype.card (AffinePt W)) +
     quarticTwiceCorrection W / 2 + quarticBundleCorrection W
 
-/-- Atomic cited classical input (`E ≃ Pic⁰(E)` with Galois descent over `F_q`):
-four distinct columns of the redundancy-4 parity-check matrix `H` are linearly dependent
+/-- A condition on the matrix `H`, not an assumption about the curve; the library proves it for
+every `H` with kernel `C_L(D, (n - 4) O)` (`coplanarQuadrupleCriterion_of_ker_eq`): four distinct columns of the redundancy-4 parity-check matrix `H` are linearly dependent
 if and only if their four points in `D` sum to `T = ∑_{P ∈ D} P` in `E(K)`. -/
 def CoplanarQuadrupleCriterion {K : Type*} [Field K] [Fintype K] [DecidableEq K]
     (W : WeierstrassCurve K) [W.IsElliptic] (H : Matrix (Fin 4) (AffinePt W) K) : Prop :=

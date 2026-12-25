@@ -355,6 +355,29 @@ EllipticCurveDeepHoles.eight_dvd_natCard_point_cubeCurve : ∀ (K : Type u_1) [i
                         ((EllipticCurveDeepHoles.avoidingPointsR4 H).card - 1) * (q - 1) * q ^ (n - 4) ∧
                       2 ∣ EllipticCurveDeepHoles.quarticTwiceCorrection W ∧
                         ↑(EllipticCurveDeepHoles.avoidingPointsR4 H).card = EllipticCurveDeepHoles.quarticFormula W
+@EllipticCurveDeepHoles.evalCode_redundancy_four_refutation : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K],
+  2 ≠ 0 →
+    ∀ (W : WeierstrassCurve K) [inst_3 : W.IsElliptic] [W.IsCharNeTwoNF],
+      Fintype.card K + 3 ≤ Fintype.card (EllipticCurveDeepHoles.AffinePt W) →
+        EllipticCurveDeepHoles.HasseBound W →
+          have n := Fintype.card (EllipticCurveDeepHoles.AffinePt W);
+          have q := Fintype.card K;
+          1 < EllipticCurveDeepHoles.quarticFormula W ∧
+            (∀ (H : Matrix (Fin 4) (EllipticCurveDeepHoles.AffinePt W) K),
+                H.mulVecLin.ker = EllipticCurveDeepHoles.evalCode W (n - 4) →
+                  ↑(EllipticCurveDeepHoles.avoidingPointsR4 H).card = EllipticCurveDeepHoles.quarticFormula W) ∧
+              ↑(EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.evalCode W (n - 4)) \
+                        EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.evalCode W (n - 4))
+                          (EllipticCurveDeepHoles.evalCode W (n - 3))).card =
+                  (EllipticCurveDeepHoles.quarticFormula W - 1) * (↑q - 1) * ↑q ^ (n - 4) ∧
+                0 <
+                    (EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.evalCode W (n - 4)) \
+                        EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.evalCode W (n - 4))
+                          (EllipticCurveDeepHoles.evalCode W (n - 3))).card ∧
+                  EllipticCurveDeepHoles.deepHoles (EllipticCurveDeepHoles.evalCode W (n - 4)) ≠
+                    EllipticCurveDeepHoles.proposedWords (EllipticCurveDeepHoles.evalCode W (n - 4))
+                      (EllipticCurveDeepHoles.evalCode W (n - 3))
 @EllipticCurveDeepHoles.evalCode_redundancy_four_strict : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
   [inst_2 : DecidableEq K],
   2 ≠ 0 →
@@ -576,12 +599,21 @@ EllipticCurveDeepHoles.natCard_point_cubeCurve : ∀ (K : Type u_1) [inst : Fiel
   ((Algebra.norm (Polynomial K)) ((algebraMap (Polynomial K) W.toAffine.CoordinateRing) Polynomial.X)).natDegree = 2
 @EllipticCurveDeepHoles.natDegree_norm_coordinate_y : ∀ {K : Type u_1} [inst : Field K] (W : WeierstrassCurve K),
   ((Algebra.norm (Polynomial K)) ((WeierstrassCurve.Affine.CoordinateRing.mk W.toAffine) Polynomial.X)).natDegree = 3
+@EllipticCurveDeepHoles.natDegree_norm_add_le : ∀ {K : Type u_1} [inst : Field K] (W : WeierstrassCurve K) (j : ℕ)
+  {f g : W.toAffine.CoordinateRing},
+  ((Algebra.norm (Polynomial K)) f).natDegree ≤ j →
+    ((Algebra.norm (Polynomial K)) g).natDegree ≤ j → ((Algebra.norm (Polynomial K)) (f + g)).natDegree ≤ j
 @EllipticCurveDeepHoles.natDegree_norm_le_iff : ∀ {K : Type u_1} [inst : Field K] (W : WeierstrassCurve K) (j : ℕ)
   (p q : Polynomial K),
   ((Algebra.norm (Polynomial K))
           (p • 1 + q • (WeierstrassCurve.Affine.CoordinateRing.mk W.toAffine) Polynomial.X)).natDegree ≤
       j ↔
     p ∈ Polynomial.degreeLT K (j / 2 + 1) ∧ q ∈ Polynomial.degreeLT K ((j - 1) / 2)
+@EllipticCurveDeepHoles.natDegree_norm_smul_le : ∀ {K : Type u_1} [inst : Field K] (W : WeierstrassCurve K) (j : ℕ)
+  (a : K) {f : W.toAffine.CoordinateRing},
+  ((Algebra.norm (Polynomial K)) f).natDegree ≤ j → ((Algebra.norm (Polynomial K)) (a • f)).natDegree ≤ j
+@EllipticCurveDeepHoles.natDegree_norm_zero_le : ∀ {K : Type u_1} [inst : Field K] (W : WeierstrassCurve K) (j : ℕ),
+  ((Algebra.norm (Polynomial K)) 0).natDegree ≤ j
 @EllipticCurveDeepHoles.natDegree_norm_mul : ∀ {K : Type u_1} [inst : Field K] (W : WeierstrassCurve K)
   {a b : W.toAffine.CoordinateRing},
   a ≠ 0 →
@@ -914,6 +946,7 @@ EllipticCurveDeepHoles.ternary_dim2_counterexample : EllipticCurveDeepHoles.tern
 'EllipticCurveDeepHoles.evalCode_dim_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EllipticCurveDeepHoles.evalCode_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EllipticCurveDeepHoles.evalCode_redundancy_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.evalCode_redundancy_four_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EllipticCurveDeepHoles.evalCode_redundancy_four_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EllipticCurveDeepHoles.evalCode_redundancy_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EllipticCurveDeepHoles.evalCode_squareForm' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -967,7 +1000,10 @@ EllipticCurveDeepHoles.ternary_dim2_counterexample : EllipticCurveDeepHoles.tern
 'EllipticCurveDeepHoles.natCard_point_cubeCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EllipticCurveDeepHoles.natDegree_norm_coordinate_x' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EllipticCurveDeepHoles.natDegree_norm_coordinate_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.natDegree_norm_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EllipticCurveDeepHoles.natDegree_norm_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.natDegree_norm_smul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticCurveDeepHoles.natDegree_norm_zero_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EllipticCurveDeepHoles.natDegree_norm_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EllipticCurveDeepHoles.neg_toPoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EllipticCurveDeepHoles.not_linearIndependent_colVec_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -18,8 +18,7 @@ public import Mathlib.Tactic.Ring
 
 Exercises exported definitions on affirmative and negative concrete examples over
 `ZMod 3`, provides hypothesis-satisfiability witnesses for every conditional compared
-theorem (`C1`, `C3`, `C4`, `C5`, `C6`, `C7`), and instantiates all six conditional
-theorems on `ternaryCurve` (`y² = x³ - x + 1` over `ZMod 3`): `instantiation_C1` checks
+theorem (`C1`, `C3`–`C9`), and instantiates `C1` and `C3`–`C7` on `ternaryCurve` (`y² = x³ - x + 1` over `ZMod 3`): `instantiation_C1` checks
 `ρ(C₂) = 3` and `|signFamily| = 72`, `instantiation_C3` checks `M₃ = 7` (`378` deep holes,
 `324` missed), `instantiation_C4_and_C5` combines `C2`'s already-proved total of `216` deep
 holes with `C4` (`216 = M₄ · 2 · 9`) to derive `M₄ = 12` and applies `C5` to identify
@@ -858,7 +857,7 @@ lemma instantiation_C6_and_C7 :
   exact ⟨redundancy_four_M4_gt_one hodd ternaryCurve hN sanity_hasse_ternary,
     redundancy_four_M4_uniform_asymptotic hodd ternaryCurve hN sanity_hasse_ternary⟩
 
-/-! ## Hypothesis-Satisfiability Witnesses for All 6 Conditional Compared Theorems -/
+/-! ## Hypothesis-Satisfiability Witnesses for `C1` and `C3`–`C7` -/
 
 lemma witness_dim2_deep_holes_and_sign_family :
     ∃ (K : Type) (_ : Field K) (_ : Fintype K) (_ : DecidableEq K) (_ : (2 : K) ≠ 0)
@@ -988,7 +987,7 @@ lemma witness_redundancy_four_M4_uniform_asymptotic :
     ternaryCurve, ternaryCurve_isElliptic, instIsCharNeTwoNF_ternaryCurve,
     by rw [ZMod.card, ternary_card_affinePt], sanity_hasse_ternary, trivial⟩
 
-/-! ## Standalone negative checks for all 32 public definitions and affirmative checks for 10 -/
+/-! ## Standalone negative checks for the 32 definitions of `Defs.lean` and affirmative checks for 10 -/
 
 lemma sanity_affinePoints_neg : ((0 : ZMod 3), (0 : ZMod 3)) ∉ affinePoints ternaryCurve :=
   sanity_affinePoints.2
@@ -1245,5 +1244,93 @@ lemma instantiation_conjecture_fails :
     (by rw [ZMod.card, ternary_card_affinePt])
   rw [ternary_card_affinePt] at h
   exact ⟨h.2.2 sanity_hasse_ternary, h.2.1⟩
+
+/-! ## Witnesses for `C8` and `C9` -/
+
+lemma witness_evalCode_redundancy_four :
+    ∃ (K : Type) (_ : Field K) (_ : Fintype K) (_ : DecidableEq K) (_ : (2 : K) ≠ 0)
+      (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF)
+      (_ : Fintype.card K + 3 ≤ Fintype.card (AffinePt W))
+      (H : Matrix (Fin 4) (AffinePt W) K)
+      (_ : LinearMap.ker H.mulVecLin = evalCode W (Fintype.card (AffinePt W) - 4)), True :=
+  ⟨ZMod 3, inferInstance, inferInstance, inferInstance, by decide,
+    ternaryCurve, ternaryCurve_isElliptic, instIsCharNeTwoNF_ternaryCurve,
+    by rw [ZMod.card, ternary_card_affinePt], H4, instantiation_evalCode_ker.1, trivial⟩
+
+lemma witness_evalCode_redundancy_four_refutation :
+    ∃ (K : Type) (_ : Field K) (_ : Fintype K) (_ : DecidableEq K) (_ : (2 : K) ≠ 0)
+      (W : WeierstrassCurve K) (_ : W.IsElliptic) (_ : W.IsCharNeTwoNF)
+      (_ : Fintype.card K + 3 ≤ Fintype.card (AffinePt W))
+      (_ : HasseBound W), True :=
+  ⟨ZMod 3, inferInstance, inferInstance, inferInstance, by decide,
+    ternaryCurve, ternaryCurve_isElliptic, instIsCharNeTwoNF_ternaryCurve,
+    by rw [ZMod.card, ternary_card_affinePt], sanity_hasse_ternary, trivial⟩
+
+/-! ## Witnesses and tests for the definitions behind `C8` and `C9` -/
+
+lemma witness_mem_affinePoints_iff :
+    ∃ (K : Type) (_ : Field K) (_ : Fintype K) (_ : WeierstrassCurve K) (_ : K × K), True :=
+  ⟨ZMod 3, inferInstance, inferInstance, ternaryCurve, (0, 1), trivial⟩
+
+lemma witness_equation_affinePt :
+    ∃ (K : Type) (_ : Field K) (_ : Fintype K) (W : WeierstrassCurve K) (_ : AffinePt W), True :=
+  ⟨ZMod 3, inferInstance, inferInstance, ternaryCurve, p01, trivial⟩
+
+open Polynomial in
+lemma witness_natDegree_norm_le_iff :
+    ∃ (K : Type) (_ : Field K) (_ : WeierstrassCurve K) (_ : ℕ) (_ : K[X]) (_ : K[X]), True :=
+  ⟨ZMod 3, inferInstance, ternaryCurve, 2, X, 0, trivial⟩
+
+lemma witness_natDegree_norm_zero_le :
+    ∃ (K : Type) (_ : Field K) (_ : WeierstrassCurve K) (_ : ℕ), True :=
+  ⟨ZMod 3, inferInstance, ternaryCurve, 0, trivial⟩
+
+open Polynomial in
+lemma witness_natDegree_norm_add_le :
+    ∃ (K : Type) (_ : Field K) (W : WeierstrassCurve K) (j : ℕ) (f : W.toAffine.CoordinateRing)
+      (g : W.toAffine.CoordinateRing) (_ : (Algebra.norm K[X] f).natDegree ≤ j)
+      (_ : (Algebra.norm K[X] g).natDegree ≤ j), True :=
+  ⟨ZMod 3, inferInstance, ternaryCurve, 2, _, _, sanity_poleSpace.1, sanity_poleSpace.1, trivial⟩
+
+open Polynomial in
+lemma witness_natDegree_norm_smul_le :
+    ∃ (K : Type) (_ : Field K) (W : WeierstrassCurve K) (j : ℕ) (_ : K)
+      (f : W.toAffine.CoordinateRing) (_ : (Algebra.norm K[X] f).natDegree ≤ j), True :=
+  ⟨ZMod 3, inferInstance, ternaryCurve, 2, 1, _, sanity_poleSpace.1, trivial⟩
+
+section EvaluationTests
+
+open Polynomial
+open scoped Polynomial.Bivariate
+
+lemma sanity_poleSpace_neg :
+    ¬ WeierstrassCurve.Affine.CoordinateRing.mk ternaryCurve.toAffine Y ∈
+      poleSpace ternaryCurve 2 :=
+  sanity_poleSpace.2
+
+/-- The value of `y` at `(0, 1)` is `1`. -/
+lemma sanity_evalAt_aff :
+    evalAt ternaryCurve p01
+      (WeierstrassCurve.Affine.CoordinateRing.mk ternaryCurve.toAffine Y) = 1 :=
+  evalAt_Y ternaryCurve p01
+
+lemma sanity_evalAt_neg :
+    evalAt ternaryCurve p01
+      (WeierstrassCurve.Affine.CoordinateRing.mk ternaryCurve.toAffine Y) ≠ 0 := by
+  rw [sanity_evalAt_aff]
+  exact one_ne_zero
+
+lemma sanity_evalMap_aff :
+    evalMap ternaryCurve
+      (WeierstrassCurve.Affine.CoordinateRing.mk ternaryCurve.toAffine Y) p01 = 1 :=
+  (evalMap_apply _ _ _).trans sanity_evalAt_aff
+
+lemma sanity_evalMap_neg :
+    evalMap ternaryCurve
+      (WeierstrassCurve.Affine.CoordinateRing.mk ternaryCurve.toAffine Y) p01 ≠ 0 := by
+  rw [sanity_evalMap_aff]
+  exact one_ne_zero
+
+end EvaluationTests
 
 end EllipticCurveDeepHoles.Sanity

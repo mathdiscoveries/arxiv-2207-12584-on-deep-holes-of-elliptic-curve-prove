@@ -124,15 +124,57 @@ lemma natDegree_norm_le_iff (W : WeierstrassCurve K) (j : ℕ) (p q : K[X]) :
     · rw [degree_eq_natDegree hp]
       have e : 2 • (p.natDegree : WithBot ℕ) = ((2 * p.natDegree : ℕ) : WithBot ℕ) := by
         rw [two_nsmul, two_mul, Nat.cast_add]
-      rw [e, Nat.cast_le, Nat.cast_lt]
-      omega
+      rw [e, Nat.cast_le, Nat.cast_lt, Nat.lt_add_one_iff, Nat.le_div_iff_mul_le Nat.two_pos,
+        Nat.mul_comm 2]
   · by_cases hq : q = 0
     · simp [hq]
     · rw [degree_eq_natDegree hq]
       have e : 2 • (q.natDegree : WithBot ℕ) + 3 = ((2 * q.natDegree + 3 : ℕ) : WithBot ℕ) := by
         rw [two_nsmul, two_mul, Nat.cast_add, Nat.cast_add]; rfl
-      rw [e, Nat.cast_le, Nat.cast_lt]
-      omega
+      rw [e, Nat.cast_le, Nat.cast_lt, Nat.lt_iff_add_one_le, Nat.le_div_iff_mul_le Nat.two_pos,
+        Nat.mul_comm 2, Nat.add_one_mul q.natDegree 2]
+      exact ⟨fun h => Nat.le_sub_of_add_le (a := q.natDegree * 2 + 2) (b := 1) h,
+        fun h => Nat.succ_le_of_lt (Nat.lt_of_le_of_lt h (Nat.sub_lt
+          (Nat.lt_of_lt_of_le (Nat.succ_pos _) (Nat.le_trans h (Nat.sub_le j 1))) Nat.one_pos))⟩
+
+omit [Fintype K] in
+/-- The norm-degree bound holds for zero. -/
+lemma natDegree_norm_zero_le (W : WeierstrassCurve K) (j : ℕ) :
+    (Algebra.norm K[X] (0 : W.toAffine.CoordinateRing)).natDegree ≤ j := by
+  rw [← zero_add (0 : W.toAffine.CoordinateRing)]
+  have h := (natDegree_norm_le_iff W j 0 0).mpr ⟨Submodule.zero_mem _, Submodule.zero_mem _⟩
+  simpa using h
+
+omit [Fintype K] in
+/-- The norm-degree bound is closed under addition. -/
+lemma natDegree_norm_add_le (W : WeierstrassCurve K) (j : ℕ) {f g : W.toAffine.CoordinateRing}
+    (hf : (Algebra.norm K[X] f).natDegree ≤ j) (hg : (Algebra.norm K[X] g).natDegree ≤ j) :
+    (Algebra.norm K[X] (f + g)).natDegree ≤ j := by
+  obtain ⟨p, q, rfl⟩ := CoordinateRing.exists_smul_basis_eq f
+  obtain ⟨p', q', rfl⟩ := CoordinateRing.exists_smul_basis_eq g
+  have h1 := (natDegree_norm_le_iff W j p q).mp hf
+  have h2 := (natDegree_norm_le_iff W j p' q').mp hg
+  have h3 := (natDegree_norm_le_iff W j (p + p') (q + q')).mpr
+    ⟨Submodule.add_mem _ h1.1 h2.1, Submodule.add_mem _ h1.2 h2.2⟩
+  have e : p • (1 : W.toAffine.CoordinateRing) + q • CoordinateRing.mk W.toAffine Y +
+      (p' • (1 : W.toAffine.CoordinateRing) + q' • CoordinateRing.mk W.toAffine Y) =
+      (p + p') • (1 : W.toAffine.CoordinateRing) +
+        (q + q') • CoordinateRing.mk W.toAffine Y := by
+    rw [add_smul, add_smul, add_add_add_comm]
+  rw [e]
+  exact h3
+
+omit [Fintype K] in
+/-- The norm-degree bound is closed under scalar multiples. -/
+lemma natDegree_norm_smul_le (W : WeierstrassCurve K) (j : ℕ) (a : K)
+    {f : W.toAffine.CoordinateRing} (hf : (Algebra.norm K[X] f).natDegree ≤ j) :
+    (Algebra.norm K[X] (a • f)).natDegree ≤ j := by
+  obtain ⟨p, q, rfl⟩ := CoordinateRing.exists_smul_basis_eq f
+  have h1 := (natDegree_norm_le_iff W j p q).mp hf
+  have h3 := (natDegree_norm_le_iff W j (a • p) (a • q)).mpr
+    ⟨Submodule.smul_mem _ a h1.1, Submodule.smul_mem _ a h1.2⟩
+  rw [smul_add, ← smul_assoc, ← smul_assoc]
+  exact h3
 
 /-- The Riemann–Roch space `L(jO)` of a Weierstrass curve `W` with point `O` at infinity, as a
 subspace of the affine coordinate ring `K[x, y]`. A function without poles away from `O` lies in
@@ -141,36 +183,9 @@ subspace of the affine coordinate ring `K[x, y]`. A function without poles away 
 noncomputable def poleSpace (W : WeierstrassCurve K) (j : ℕ) :
     Submodule K W.toAffine.CoordinateRing where
   carrier := {f | (Algebra.norm K[X] f).natDegree ≤ j}
-  zero_mem' := by
-    change (Algebra.norm K[X] (0 : W.toAffine.CoordinateRing)).natDegree ≤ j
-    rw [← zero_add (0 : W.toAffine.CoordinateRing)]
-    have h := (natDegree_norm_le_iff W j 0 0).mpr ⟨Submodule.zero_mem _, Submodule.zero_mem _⟩
-    simpa using h
-  add_mem' := by
-    intro f g hf hg
-    obtain ⟨p, q, rfl⟩ := CoordinateRing.exists_smul_basis_eq f
-    obtain ⟨p', q', rfl⟩ := CoordinateRing.exists_smul_basis_eq g
-    have h1 := (natDegree_norm_le_iff W j p q).mp hf
-    have h2 := (natDegree_norm_le_iff W j p' q').mp hg
-    have h3 := (natDegree_norm_le_iff W j (p + p') (q + q')).mpr
-      ⟨Submodule.add_mem _ h1.1 h2.1, Submodule.add_mem _ h1.2 h2.2⟩
-    have e : p • (1 : W.toAffine.CoordinateRing) + q • CoordinateRing.mk W.toAffine Y +
-        (p' • (1 : W.toAffine.CoordinateRing) + q' • CoordinateRing.mk W.toAffine Y) =
-        (p + p') • (1 : W.toAffine.CoordinateRing) +
-          (q + q') • CoordinateRing.mk W.toAffine Y := by
-      rw [add_smul, add_smul]; abel
-    change (Algebra.norm K[X] _).natDegree ≤ j
-    rw [e]
-    exact h3
-  smul_mem' := by
-    intro a f hf
-    obtain ⟨p, q, rfl⟩ := CoordinateRing.exists_smul_basis_eq f
-    have h1 := (natDegree_norm_le_iff W j p q).mp hf
-    have h3 := (natDegree_norm_le_iff W j (a • p) (a • q)).mpr
-      ⟨Submodule.smul_mem _ a h1.1, Submodule.smul_mem _ a h1.2⟩
-    change (Algebra.norm K[X] _).natDegree ≤ j
-    rw [smul_add, ← smul_assoc, ← smul_assoc]
-    exact h3
+  zero_mem' := natDegree_norm_zero_le W j
+  add_mem' := fun hf hg => natDegree_norm_add_le W j hf hg
+  smul_mem' := fun a _ hf => natDegree_norm_smul_le W j a hf
 
 omit [Fintype K] in
 lemma mem_poleSpace_iff (W : WeierstrassCurve K) (j : ℕ) (f : W.toAffine.CoordinateRing) :

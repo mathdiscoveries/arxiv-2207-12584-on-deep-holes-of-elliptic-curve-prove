@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Counterexamples and Deep-Hole Classifications for Elliptic Curve Codes"
-  description: "Pure-kernel Lean 4 formalization of seven compared theorems (C1-C7) addressing Zhang-Wan Conjecture 1.4 (arXiv:2207.12584v1) for smooth char != 2 normal-form curves with n >= q + 3 (N >= q + 4). At k = 2, C1 proves unconditionally for spans C_2 = span{1,x}, C_3 = span{1,x,y} that rho(C_2) = n - 3 with 2^(s-1)(q-1)q^2 fiber-signed deep holes and missed words beyond C_3 \\ C_2; C2 proves the F_3 witness (2,1,1,2,1,2) on y^2 = x^3 - x + 1 (216/18/198/72). For parity-check matrices H with (r-1)-independent columns and codimension-1 extension of distance >= r - 1, C3-C4 classify r = 3, 4 deep holes via projective syndromes with M_3 = q^2 + q + 1 - n > 1; C5 proves M_4 = Phi(E) under n >= 3, 3-column independence, and CoplanarQuadrupleCriterion; C6-C7 prove Phi(E) > 1 and |Phi(E) - (5/8)q^3| <= 16 q^(5/2) for n >= q + 3 curves under HasseBound (to M_4 via C5). Supporting theorems apply this to the codes C_L(D,kO), O at infinity. Companion page: https://mathdiscoveries.org/results/arxiv-2207-12584-on-deep-holes-of-elliptic-curve-prove"
+  description: "Pure-kernel Lean 4 formalization of nine compared theorems (C1-C9) on Zhang-Wan Conjecture 1.4 (arXiv:2207.12584v1), for smooth char != 2 normal-form curves with n >= q + 3. At k = 2, C1 proves for C_2 = span{1,x} that rho = n - 3, with 2^(s-1)(q-1)q^2 fiber-signed deep holes and missed words beyond span{1,x,y}; C2 proves the F_3 witness (2,1,1,2,1,2) (216/18/198/72). For parity-check matrices with (r-1)-independent columns and codimension-1 extension of distance >= r - 1, C3-C4 classify the r = 3, 4 deep holes, with M_3 = q^2 + q + 1 - n > 1; C5 proves M_4 = Phi(E) when H satisfies CoplanarQuadrupleCriterion; C6-C7 prove Phi(E) > 1 and |Phi(E) - (5/8)q^3| <= 16 q^(5/2) given HasseBound. C8 proves M_4 = Phi(E) and the counts for C_L(D,(n-4)O) with no cited result, and C9 the failure at k = n - 4 given HasseBound. Companion page: https://mathdiscoveries.org/results/arxiv-2207-12584-on-deep-holes-of-elliptic-curve-prove"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.25480967"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research destination formalizing all 7 compared theorems (C1-C7): unconditional k = 2 coordinate-span (span{1, x} vs. span{1, x, y}) refutation and fiber-sign classification on smooth char != 2 normal-form curves with n >= q + 3 (C1), unconditional ternary counterexample 216/18/198/72 (C2), general parity-check matrix redundancy r = 3 and r = 4 projective syndrome classifications on odd-characteristic smooth char != 2 normal-form curves with n >= q + 3 under explicit surjectivity, column-independence, and codimension-1 extension hypotheses (C3-C4), exact group-theoretic M_4 = Phi(E) formula under n >= 3, 3-column linear independence, and atomic CoplanarQuadrupleCriterion (C5), and strictness Phi(E) > 1 plus uniform |Phi(E) - (5/8)q^3| <= 16 q^(5/2) asymptotic for Phi(E) = quarticFormula W on odd-characteristic smooth char != 2 normal-form curves with n >= q + 3 (N >= q + 4) satisfying atomic HasseBound (C6-C7, transferring to M_4 under C5's hypotheses). Supporting theorems outside the comparison prove the results for the evaluation codes C_L(D, kO) of the same normal-form curves with O at infinity, including CoplanarQuadrupleCriterion for the parity-check matrices of C_L(D, (n - 4)O). For every smooth Weierstrass curve in odd characteristic with O at infinity and n >= q + 3, conjecture_fails proves that the conjecture fails at k = 2, k = n - 3 and, under HasseBound, k = n - 4. The choice of a Weierstrass equation with a given rational point at infinity is not formalized. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2207-12584-on-deep-holes-of-elliptic-curve-prove."
+    note: "Companion research destination formalizing all 9 compared theorems (C1-C9): unconditional k = 2 coordinate-span (span{1, x} vs. span{1, x, y}) refutation and fiber-sign classification on smooth char != 2 normal-form curves with n >= q + 3 (C1), unconditional ternary counterexample 216/18/198/72 (C2), general parity-check matrix redundancy r = 3 and r = 4 projective syndrome classifications on odd-characteristic smooth char != 2 normal-form curves with n >= q + 3 under explicit surjectivity, column-independence, and codimension-1 extension hypotheses (C3-C4), exact group-theoretic M_4 = Phi(E) formula under n >= 3, 3-column linear independence, and CoplanarQuadrupleCriterion (C5), and strictness Phi(E) > 1 plus uniform |Phi(E) - (5/8)q^3| <= 16 q^(5/2) asymptotic for Phi(E) = quarticFormula W on odd-characteristic smooth char != 2 normal-form curves with n >= q + 3 (N >= q + 4) satisfying atomic HasseBound (C6-C7, transferring to M_4 under C5's hypotheses); C8 proves the same formula and the deep-hole counts for the code C_L(D, (n - 4)O) itself with no cited result; C9 proves, given HasseBound, that the conjecture fails at k = n - 4 for these curves and counts the missed words. Supporting theorems outside the comparison prove the results at k = 2 and k = n - 3 for the evaluation codes C_L(D, kO) of the same normal-form curves with O at infinity, and CoplanarQuadrupleCriterion for the parity-check matrices of C_L(D, (n - 4)O). For every smooth Weierstrass curve in odd characteristic with O at infinity and n >= q + 3, conjecture_fails proves that the conjecture fails at k = 2, k = n - 3 and, under HasseBound, k = n - 4. The choice of a Weierstrass equation with a given rational point at infinity is not formalized. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-2207-12584-on-deep-holes-of-elliptic-curve-prove."
   - title: "On Deep Holes of Elliptic Curve Codes"
     authors:
       - "Jun Zhang"
@@ -44,15 +44,15 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Published journal record corresponding to arXiv:2207.12584v1 (paywalled PDF not read directly; metadata and bibliographic correspondence verified)."
-  - title: "MIT 18.783 Elliptic Curves, Lecture 8: Hasse's Theorem"
+  - title: "MIT 18.783 Elliptic Curves, Lecture 8: Point Counting"
     authors:
       - "Andrew V. Sutherland"
     id: "https://math.mit.edu/classes/18.783/2019/LectureNotes8.pdf"
     type: other
-    location: "MIT OpenCourseWare / 18.783 (2019), Lecture Notes 8, p. 1"
+    location: "MIT OpenCourseWare / 18.783 (2019), Lecture Notes 8, Theorem 8.3"
     relationship: background
     author_endorsement: not-contacted
-    note: "Open-access lecture notes read directly for the classical Hasse bound |#E(F_q) - (q + 1)| <= 2 sqrt(q), formulated as the atomic predicate HasseBound W in C6 and C7."
+    note: "Open-access lecture notes read directly for the classical Hasse bound |#E(F_q) - (q + 1)| <= 2 sqrt(q), formulated as the atomic predicate HasseBound W in C6, C7 and C9."
   - title: "The Arithmetic of Elliptic Curves"
     authors:
       - "Joseph H. Silverman"
@@ -90,7 +90,7 @@ sources:
     location: "arXiv:math/0211107v1 (2002); published in Appl. Algebra Engrg. Comm. Comput. 15(1):1-11 (2004)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Non-extendability background for near-MDS elliptic codes cited in Zhang-Wan (2022) Section 4.2 (abstract and introduction of arXiv:math/0211107v1 read)."
+    note: "Non-extendability background for near-MDS elliptic codes cited in Zhang-Wan (2022) Section 4.2 (arXiv:math/0211107v1 read)."
   - title: "On deciding deep holes of Reed-Solomon codes"
     authors:
       - "Qi Cheng"
@@ -157,16 +157,37 @@ sources:
     author_endorsement: not-contacted
     note: "Related survey of deep holes of GRS codes cited in novelty screening (metadata and abstract checked; full text not read); does not resolve the elliptic curve completeness conjecture."
 
+  - title: "On deep holes of non-Reed-Solomon codes"
+    authors:
+      - "Yingchun Cheng"
+      - "Xuefei Wu"
+      - "Haiyan Zhou"
+    id: "https://doi.org/10.1016/j.ffa.2026.102882"
+    type: paper
+    location: "Finite Fields Appl. 117 (2027), 102882"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related deep-hole study (metadata checked, full text not read). No theorem here uses it."
+  - title: "Dual and covering radii of extended algebraic geometry codes"
+    authors:
+      - "Yunlong Zhu"
+      - "Chang-An Zhao"
+    id: "https://arxiv.org/abs/2509.21773"
+    type: paper
+    location: "arXiv:2509.21773v1 (2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related covering-radius study (metadata and abstract checked, full text not read). No theorem here uses it."
 related_formalizations: []
 
 status:
   scope: >-
     Proved in Lean 4 + Mathlib with standard axioms only (zero sorry in
     Solution.lean and the EllipticCurveDeepHoles library, zero native_decide;
-    Challenge.lean intentionally holds 7 Palomar Comparator sorry placeholders).
-    Coverage by this package's Palomar comparison: all 7 compared core theorems
+    Challenge.lean intentionally holds 9 Palomar Comparator sorry placeholders).
+    Coverage by this package's Palomar comparison: all 9 compared core theorems
     in Challenge.lean are proved in Solution.lean and backed by
-    EllipticCurveDeepHoles/*.lean and EllipticCurveDeepHoles/Verify.lean (162
+    EllipticCurveDeepHoles/*.lean and EllipticCurveDeepHoles/Verify.lean (166
     explicitly listed #print axioms queries audited). C1-C2 are unconditional
     for the coordinate spans C_2 = span{1, x} and C_3 = span{1, x, y} on
     smooth char != 2 normal-form curves with n >= q + 3;
@@ -174,14 +195,17 @@ status:
     normal-form curves with n >= q + 3 under explicit surjective parity-check
     matrix, (r-1)-column independence, and codimension-1 extension hypotheses
     (extension distance >= r - 1);
-    C5 is parameterized by n >= 3, 3-column independence, and atomic
+    C5 is parameterized by n >= 3, 3-column independence, and
     CoplanarQuadrupleCriterion; and C6-C7 bound the integer-floored quartic
     group count Phi(E) directly without a matrix H for odd-characteristic
     smooth char != 2 normal-form curves with n >= q + 3 (N >= q + 4)
     satisfying atomic HasseBound (transferring to M_4 under C5's hypotheses).
-    Supporting theorems outside the comparison prove the results for the
-    evaluation codes C_L(D, kO) of the same normal-form curves with O at
-    infinity. For every smooth Weierstrass curve in odd characteristic with O
+    C8 proves the group formula and the deep-hole counts for the code
+    C_L(D, (n - 4)O) of these curves with no cited result, and C9 proves,
+    given HasseBound, that the conjecture fails there and counts the missed
+    words. Supporting theorems outside the comparison prove the results at
+    k = 2 and k = n - 3 for the evaluation codes C_L(D, kO) of the same
+    normal-form curves with O at infinity. For every smooth Weierstrass curve in odd characteristic with O
     at infinity and n >= q + 3, conjecture_fails proves that the conjecture
     fails at k = 2, k = n - 3 and, under HasseBound, k = n - 4, as documented
     in EllipticCurveDeepHoles/BARRIERS.md. The choice of a Weierstrass equation
@@ -209,26 +233,26 @@ automation:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud API"
-      prompting_notes: "Automated statement-fidelity review mapped the 7 formal Lean 4 theorem statements and all 32 project-local definitions in Challenge.lean against their informal claims, paired with definition tests and hypothesis-satisfiability witnesses in EllipticCurveDeepHoles/Sanity.lean."
+      prompting_notes: "Automated statement-fidelity review mapped the 9 formal Lean 4 theorem statements and all 36 project-local definitions in Challenge.lean against their informal claims, paired with definition tests and hypothesis-satisfiability witnesses in EllipticCurveDeepHoles/Sanity.lean."
   spend_usd: "not tracked"
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "Of the 8 main results of the companion paper, Lean proves 4 in full (C1-C4) and 3 given cited results (C5 given CoplanarQuadrupleCriterion, C6-C7 given HasseBound); Corollary 8 has a written proof. C1-C2 are unconditional for coordinate spans span{1, x} and span{1, x, y} on smooth char != 2 normal-form curves with n >= q + 3; C3-C4 are general matrix theorems on odd-characteristic smooth char != 2 normal-form curves with n >= q + 3 under explicit surjective parity-check matrix, (r-1)-column independence, and codimension-1 extension hypotheses (extension distance >= r - 1); C5 is parameterized by n >= 3, 3-column independence, and atomic CoplanarQuadrupleCriterion; and C6-C7 bound quarticFormula W (Phi(E)) directly for odd-characteristic smooth char != 2 normal-form curves with n >= q + 3 (N >= q + 4) satisfying atomic HasseBound (transferring to M_4 under C5's hypotheses) as documented in EllipticCurveDeepHoles/BARRIERS.md and README.md. Supporting theorems outside the comparison prove the results for the evaluation codes C_L(D, kO) of the same normal-form curves with O at infinity, including CoplanarQuadrupleCriterion for the parity-check matrices of C_L(D, (n - 4)O). For every smooth Weierstrass curve in odd characteristic with O at infinity and n >= q + 3, conjecture_fails proves that the conjecture fails at k = 2, k = n - 3 and, under HasseBound, k = n - 4. The choice of a Weierstrass equation with a given rational point at infinity is not formalized."
+  divergences: "Of the 9 main results of the companion paper, Lean proves 6 in full (C1-C5 and C8, which is Corollary 9) and 3 given Hasse's bound (C6, C7 and C9, which is Corollary 8). Theorem 5 is stated for matrices H that satisfy the coplanar-quadruple criterion; for the code matrices Lean proves the criterion. C1-C2 are unconditional for coordinate spans span{1, x} and span{1, x, y} on smooth char != 2 normal-form curves with n >= q + 3; C3-C4 are general matrix theorems on odd-characteristic smooth char != 2 normal-form curves with n >= q + 3 under explicit surjective parity-check matrix, (r-1)-column independence, and codimension-1 extension hypotheses (extension distance >= r - 1); C5 is a matrix theorem for n >= 3 under 3-column independence and CoplanarQuadrupleCriterion; and C6-C7 bound quarticFormula W (Phi(E)) directly for odd-characteristic smooth char != 2 normal-form curves with n >= q + 3 (N >= q + 4) satisfying atomic HasseBound (transferring to M_4 under C5's hypotheses) as documented in EllipticCurveDeepHoles/BARRIERS.md and README.md. Supporting theorems outside the comparison prove the results at k = 2 and k = n - 3 for the evaluation codes C_L(D, kO) of the same normal-form curves with O at infinity, and CoplanarQuadrupleCriterion for the parity-check matrices of C_L(D, (n - 4)O). For every smooth Weierstrass curve in odd characteristic with O at infinity and n >= q + 3, conjecture_fails proves that the conjecture fails at k = 2, k = n - 3 and, under HasseBound, k = n - 4. The choice of a Weierstrass equation with a given rational point at infinity is not formalized."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
   notes: >-
-    Exposes 7 compared core theorem specifications in Challenge.lean (which
+    Exposes 9 compared core theorem specifications in Challenge.lean (which
     intentionally holds Palomar Comparator sorry placeholders) proved in
     Solution.lean and the audited EllipticCurveDeepHoles library modules listed
     in EllipticCurveDeepHoles/Verify.lean (zero sorry in Solution.lean and the
     audited library, zero native_decide, standard axioms only); comparator.json
-    restricts all 7 compared theorems to the standard axioms. An automated
-    statement-fidelity assessment mapped all 7 formal Lean theorem statements
-    and 32 project-local definitions against their informal mathematical
+    restricts all 9 compared theorems to the standard axioms. An automated
+    statement-fidelity assessment mapped all 9 formal Lean theorem statements
+    and 36 project-local definitions against their informal mathematical
     statements, backed by EllipticCurveDeepHoles/Sanity.lean. No human
     mathematician has yet refereed the proof.
 
@@ -244,10 +268,14 @@ alignment:
     - name: "redundancy_four_deep_holes_characterization"
       informal: "For every odd-characteristic smooth char != 2 normal-form elliptic curve W with n >= q + 3 and full-rank 4 x n parity-check matrix H with 3-wise independent columns and codimension-1 extension C_ext of distance >= 3, rho(ker H) = 3, deep holes correspond to projective syndromes avoiding all secant lines X_P X_Q, total deep holes equal M_4(q-1)q^(n-4), and missed deep holes equal (M_4 - 1)(q-1)q^(n-4)."
     - name: "redundancy_four_M4_exact_group_formula"
-      informal: "Assuming n >= 3 (3 <= Fintype.card (AffinePt W)), 3-column linear independence of H, and atomic CoplanarQuadrupleCriterion W H, quarticTwiceCorrection W is even and (avoidingPointsR4 H).card = quarticFormula W."
+      informal: "Assuming n >= 3 (3 <= Fintype.card (AffinePt W)), 3-column linear independence of H, and CoplanarQuadrupleCriterion W H, quarticTwiceCorrection W is even and (avoidingPointsR4 H).card = quarticFormula W."
     - name: "redundancy_four_M4_gt_one"
       informal: "For every odd-characteristic smooth char != 2 normal-form elliptic curve W with n >= q + 3 satisfying atomic HasseBound W, 1 < quarticFormula W (transferring this bound to M_4 uses C5's hypotheses n >= 3, 3-column independence, and CoplanarQuadrupleCriterion W H)."
     - name: "redundancy_four_M4_uniform_asymptotic"
       informal: "For every odd-characteristic smooth char != 2 normal-form elliptic curve W with n >= q + 3 satisfying atomic HasseBound W, |quarticFormula W - (5/8)q^3| <= 16 q^(5/2) (transferring this bound to M_4 uses C5's hypotheses n >= 3, 3-column independence, and CoplanarQuadrupleCriterion W H)."
+    - name: "evalCode_redundancy_four"
+      informal: "For every odd-characteristic smooth char != 2 normal-form elliptic curve W with n >= q + 3 and every 4 x n matrix H with kernel C_L(D, (n - 4)O), quarticTwiceCorrection W is even, M_4 = quarticFormula W, the code has covering radius 3, C_L(D, (n - 3)O) minus the code consists of deep holes, total deep holes equal M_4(q-1)q^(n-4), and missed deep holes equal (M_4 - 1)(q-1)q^(n-4)."
+    - name: "evalCode_redundancy_four_refutation"
+      informal: "For every odd-characteristic smooth char != 2 normal-form elliptic curve W with n >= q + 3 satisfying atomic HasseBound W, 1 < quarticFormula W, M_4 = quarticFormula W for every matrix with kernel C_L(D, (n - 4)O), and exactly (quarticFormula W - 1)(q-1)q^(n-4) > 0 deep holes of C_L(D, (n - 4)O) lie outside C_L(D, (n - 3)O)."
 
 acknowledgements: "Built on Lean 4 and Mathlib."

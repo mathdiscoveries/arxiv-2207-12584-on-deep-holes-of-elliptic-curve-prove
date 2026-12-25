@@ -10,8 +10,8 @@ import EllipticCurveDeepHoles
 /-!
 # Verification Audit for `EllipticCurveDeepHoles`
 
-Type-checks and prints the axiom dependencies of all 162 public theorems and lemmas
-exported by `EllipticCurveDeepHoles` (including all seven compared theorems `C1`–`C7`).
+Type-checks and prints the axiom dependencies of all 166 public theorems and lemmas
+exported by `EllipticCurveDeepHoles` (including all nine compared theorems `C1`–`C9`).
 -/
 
 #check @EllipticCurveDeepHoles.XYIdeal_injective
@@ -78,6 +78,7 @@ exported by `EllipticCurveDeepHoles` (including all seven compared theorems `C1`
 #check @EllipticCurveDeepHoles.evalCode_dim_two
 #check @EllipticCurveDeepHoles.evalCode_mono
 #check @EllipticCurveDeepHoles.evalCode_redundancy_four
+#check @EllipticCurveDeepHoles.evalCode_redundancy_four_refutation
 #check @EllipticCurveDeepHoles.evalCode_redundancy_four_strict
 #check @EllipticCurveDeepHoles.evalCode_redundancy_three
 #check @EllipticCurveDeepHoles.evalCode_squareForm
@@ -131,7 +132,10 @@ exported by `EllipticCurveDeepHoles` (including all seven compared theorems `C1`
 #check @EllipticCurveDeepHoles.natCard_point_cubeCurve
 #check @EllipticCurveDeepHoles.natDegree_norm_coordinate_x
 #check @EllipticCurveDeepHoles.natDegree_norm_coordinate_y
+#check @EllipticCurveDeepHoles.natDegree_norm_add_le
 #check @EllipticCurveDeepHoles.natDegree_norm_le_iff
+#check @EllipticCurveDeepHoles.natDegree_norm_smul_le
+#check @EllipticCurveDeepHoles.natDegree_norm_zero_le
 #check @EllipticCurveDeepHoles.natDegree_norm_mul
 #check @EllipticCurveDeepHoles.neg_toPoint_eq
 #check @EllipticCurveDeepHoles.not_linearIndependent_colVec_iff
@@ -241,6 +245,7 @@ exported by `EllipticCurveDeepHoles` (including all seven compared theorems `C1`
 #print axioms EllipticCurveDeepHoles.evalCode_dim_two
 #print axioms EllipticCurveDeepHoles.evalCode_mono
 #print axioms EllipticCurveDeepHoles.evalCode_redundancy_four
+#print axioms EllipticCurveDeepHoles.evalCode_redundancy_four_refutation
 #print axioms EllipticCurveDeepHoles.evalCode_redundancy_four_strict
 #print axioms EllipticCurveDeepHoles.evalCode_redundancy_three
 #print axioms EllipticCurveDeepHoles.evalCode_squareForm
@@ -294,7 +299,10 @@ exported by `EllipticCurveDeepHoles` (including all seven compared theorems `C1`
 #print axioms EllipticCurveDeepHoles.natCard_point_cubeCurve
 #print axioms EllipticCurveDeepHoles.natDegree_norm_coordinate_x
 #print axioms EllipticCurveDeepHoles.natDegree_norm_coordinate_y
+#print axioms EllipticCurveDeepHoles.natDegree_norm_add_le
 #print axioms EllipticCurveDeepHoles.natDegree_norm_le_iff
+#print axioms EllipticCurveDeepHoles.natDegree_norm_smul_le
+#print axioms EllipticCurveDeepHoles.natDegree_norm_zero_le
 #print axioms EllipticCurveDeepHoles.natDegree_norm_mul
 #print axioms EllipticCurveDeepHoles.neg_toPoint_eq
 #print axioms EllipticCurveDeepHoles.not_linearIndependent_colVec_iff

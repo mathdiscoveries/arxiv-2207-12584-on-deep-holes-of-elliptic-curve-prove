@@ -19,7 +19,7 @@ import Mathlib.Tactic.Ring
 # Exact Elliptic-Group Formula for `M₄` (`C5`)
 
 Proves `redundancy_four_M4_exact_group_formula` (`C5`): assuming `n ≥ 3`
-(`3 ≤ Fintype.card (AffinePt W)`), 3-column linear independence of `H`, and the atomic
+(`3 ≤ Fintype.card (AffinePt W)`), 3-column linear independence of `H`, and the
 coplanar-quadruple sum criterion `CoplanarQuadrupleCriterion W H`,
 `quarticTwiceCorrection W` is even and `(avoidingPointsR4 H).card = quarticFormula W`.
 -/
@@ -740,7 +740,7 @@ private lemma card_disjoint_pairs_of_sums {A B : W.toAffine.Point} (hAB : A ≠ 
 end MainFormula
 
 /-- **C5 (Exact elliptic-group formula for `M₄`, conditional on `n ≥ 3`, 3-column independence,
-and atomic `CoplanarQuadrupleCriterion`).** -/
+and `CoplanarQuadrupleCriterion`).** -/
 theorem redundancy_four_M4_exact_group_formula
     {K : Type*} [Field K] [Fintype K] [DecidableEq K]
     (W : WeierstrassCurve K) [W.IsElliptic]
