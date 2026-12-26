@@ -5,9 +5,6 @@ These are the programs of the paper, with the files they read and write. The Lea
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
 | `paper/compute.py` | Hermetic exact-arithmetic computations for arxiv-2207-12584-on-deep-holes-of-elliptic-curve-prove. | Sections 3, 5, 8 | 1 s |
-| `paper/figures/make_architecture.py` | Generate the Section 1 Discovery & Proof Architecture diagram (fig_architecture.png). | not named in the text | 80 s |
-| `paper/figures/make_hero.py` | Generate the dedicated page-1 wide hero banner (hero_ec_deep_holes.png). | not named in the text | 6 s |
-| `paper/figures/make_multiplicity.py` | Generate Section 5 empirical multiplicity growth plot (fig_multiplicity.png). | not named in the text | 5 s |
 
 ## What rests on a program
 
@@ -15,8 +12,8 @@ The paper's list of its claims ties no statement to a program.
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
-They need Python 3 and matplotlib, numpy.
+Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+They need Python 3 and no other package.
 
 These files belong to the edition 2026-12-25-v4 of the paper.
 
