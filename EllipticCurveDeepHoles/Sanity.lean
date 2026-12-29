@@ -956,8 +956,8 @@ lemma witness_redundancy_four_M4_exact_group_formula :
     ternaryCurve, ternaryCurve_isElliptic, by rw [ternary_card_affinePt]; norm_num,
     H4, H4_hcol3, H4_coplanar, trivial⟩
 
-/-- The hypotheses of `C5` other than the cited `CoplanarQuadrupleCriterion` hold together, for
-`ternaryCurve` and the matrix `H4`. -/
+/-- The hypotheses of `C5` other than the matrix hypothesis `CoplanarQuadrupleCriterion` hold
+together, for `ternaryCurve` and the matrix `H4`. -/
 theorem redundancy_four_M4_exact_group_formula_nonvacuous :
     ∃ (K : Type) (_ : Field K) (_ : Fintype K) (_ : DecidableEq K)
       (W : WeierstrassCurve K) (_ : W.IsElliptic)

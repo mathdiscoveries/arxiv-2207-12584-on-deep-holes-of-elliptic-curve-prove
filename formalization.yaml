@@ -31,46 +31,36 @@ sources:
     id: "https://arxiv.org/abs/2207.12584"
     type: paper
     location: "arXiv:2207.12584v1 (pp. 3-5, Conjecture 1.4); IEEE Trans. Inf. Theory 69(7):4498-4506 (2023), doi:10.1109/TIT.2023.3257320"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Primary open-access target preprint read directly (arXiv:2207.12584v1, pp. 3-5): states Conjecture 1.4, unconditionally refuted in Lean at k = 2 for the normal-form coordinate spans C_2 = span{1, x} and C_3 = span{1, x, y} on smooth char != 2 curves with n >= q + 3 (N >= q + 4) by C1-C2 (identified with C_L(D, 2O) and C_L(D, 3O) for O at infinity by evalCode_two and evalCode_three), and addressed at redundancies r in {3, 4} by conditional matrix/group-formula theorems C3-C7, which the supporting theorem conjecture_fails applies to the evaluation codes. Published version doi:10.1109/TIT.2023.3257320 metadata cross-checked."
-  - title: "On Deep Holes of Elliptic Curve Codes (IEEE Trans. Inf. Theory)"
-    authors:
-      - "Jun Zhang"
-      - "Daqing Wan"
-    id: "https://doi.org/10.1109/TIT.2023.3257320"
-    type: paper
-    location: "IEEE Trans. Inf. Theory 69(7):4498-4506 (2023), Zbl 1542.94258"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Published journal record corresponding to arXiv:2207.12584v1 (paywalled PDF not read directly; metadata and bibliographic correspondence verified)."
+    note: "The preprint was read in full. It poses Conjecture 1.4, the target of the counterexamples at k = 2, n - 3 and n - 4. The last uses HasseBound. The proof of codeDist_evalCode_ge adapts the distance construction of Theorem 1.2. The matrix criteria C3 and C4 and their applications to evaluation codes adapt the projective syndrome method of Proposition 4.9 for residue codes. In both criteria the syndrome must be nonzero. For r = 3 or 4, the extension adds one dimension to ker H. Each new word must have distance at least r - 1 from ker H. Published version doi:10.1109/TIT.2023.3257320 metadata cross-checked."
   - title: "MIT 18.783 Elliptic Curves, Lecture 8: Point Counting"
     authors:
       - "Andrew V. Sutherland"
     id: "https://math.mit.edu/classes/18.783/2019/LectureNotes8.pdf"
     type: other
     location: "MIT OpenCourseWare / 18.783 (2019), Lecture Notes 8, Theorem 8.3"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Open-access lecture notes read directly for the classical Hasse bound |#E(F_q) - (q + 1)| <= 2 sqrt(q), formulated as the atomic predicate HasseBound W in C6, C7 and C9."
+    note: "Open-access lecture notes read directly for the classical Hasse bound |#E(F_q) - (q + 1)| <= 2 sqrt(q). Section 4 of the written proof uses Hasse’s bound in the form n ≤ q + 2√q to prove strictness and estimate the leading term of the quartic formula. Lean takes (n − q)² ≤ 4q as the explicit hypothesis HasseBound W in C6, C7 and C9."
   - title: "The Arithmetic of Elliptic Curves"
     authors:
       - "Joseph H. Silverman"
     id: "https://doi.org/10.1007/978-0-387-09494-6"
     type: book
-    location: "Graduate Texts in Mathematics 106, 2nd ed., Springer (2009), Ch. III Prop. 3.4 / Cor. 3.5"
-    relationship: background
+    location: "Graduate Texts in Mathematics 106, 2nd ed., Springer (2009), Ch. III, Proposition 3.4, Corollary 3.5 and Remark 3.5.1, pp. 61–64"
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Standard textbook reference (paywalled PDF not read directly) for the classical identification E ~= Pic^0(E) and Galois descent of rational principal divisors, used in the written derivation, for the evaluation codes, of the matrix-specific criterion CoplanarQuadrupleCriterion W H that C5 assumes. The Lean proof of that criterion for the evaluation codes does not use this reference."
+    note: "The manuscript originally cited the book through secondary sources. A later check of the cited passages in the second edition confirmed the divisor criterion (III.3.4–5) and its rational form (Remark III.3.5.1). For a 4 × n matrix with kernel C_(n-4), the written proof adapts the criterion to C8 and gives descent by normalizing the leading coefficient at O. Four distinct columns are dependent exactly when the sum of their four points equals the sum of all affine points. Lean independently proves this application via the class group of the affine coordinate ring in coplanarQuadrupleCriterion_of_ker_eq."
   - title: "Algebraic Function Fields and Codes"
     authors:
       - "Henning Stichtenoth"
     id: "https://doi.org/10.1007/978-3-540-76878-4"
     type: book
     location: "Graduate Texts in Mathematics 254, 2nd ed., Springer (2009)"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Standard textbook reference (metadata and secondary citation) for Riemann-Roch spaces and algebraic geometry evaluation codes C_L(D, kO)."
+    note: "Standard textbook reference (metadata and secondary citation) for Riemann-Roch spaces and algebraic geometry evaluation codes C_L(D, kO). Lean independently proves dim L(jO) = j for j >= 1 in finrank_poleSpace and the zero bound for nonzero functions in card_zeros_le. For k = n - r with r = 3 or 4, these give surjectivity of any r × n check matrix with kernel C_k, independence of any r - 1 distinct columns and a one-dimensional enlargement from C_k to C_(k+1). Each word of C_(k+1) outside C_k has distance at least r - 1 from C_k. These are the matrix and extension hypotheses of C3 and C4 in the evaluation-code applications, including C8."
   - title: "Near-MDS codes from elliptic curves"
     authors:
       - "Angela Aguglia"
@@ -219,7 +209,7 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with cloud Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -228,14 +218,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems (statement-fidelity audit)"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with cloud Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud API"
       prompting_notes: "Automated statement-fidelity review mapped the 9 formal Lean 4 theorem statements and all 36 project-local definitions in Challenge.lean against their informal claims, paired with definition tests and hypothesis-satisfiability witnesses in EllipticCurveDeepHoles/Sanity.lean."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed cloud mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "Of the 9 main results of the companion paper, Lean proves 6 in full (C1-C5 and C8, which is Corollary 9) and 3 given Hasse's bound (C6, C7 and C9, which is Corollary 8). Theorem 5 is stated for matrices H that satisfy the coplanar-quadruple criterion; for the code matrices Lean proves the criterion. C1-C2 are unconditional for coordinate spans span{1, x} and span{1, x, y} on smooth char != 2 normal-form curves with n >= q + 3; C3-C4 are general matrix theorems on odd-characteristic smooth char != 2 normal-form curves with n >= q + 3 under explicit surjective parity-check matrix, (r-1)-column independence, and codimension-1 extension hypotheses (extension distance >= r - 1); C5 is a matrix theorem for n >= 3 under 3-column independence and CoplanarQuadrupleCriterion; and C6-C7 bound quarticFormula W (Phi(E)) directly for odd-characteristic smooth char != 2 normal-form curves with n >= q + 3 (N >= q + 4) satisfying atomic HasseBound (transferring to M_4 under C5's hypotheses) as documented in EllipticCurveDeepHoles/BARRIERS.md and README.md. Supporting theorems outside the comparison prove the results at k = 2 and k = n - 3 for the evaluation codes C_L(D, kO) of the same normal-form curves with O at infinity, and CoplanarQuadrupleCriterion for the parity-check matrices of C_L(D, (n - 4)O). For every smooth Weierstrass curve in odd characteristic with O at infinity and n >= q + 3, conjecture_fails proves that the conjecture fails at k = 2, k = n - 3 and, under HasseBound, k = n - 4. The choice of a Weierstrass equation with a given rational point at infinity is not formalized."

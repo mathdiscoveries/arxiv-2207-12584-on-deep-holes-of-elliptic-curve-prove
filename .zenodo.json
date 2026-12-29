@@ -90,9 +90,9 @@
       "scheme": "doi"
     },
     {
-      "identifier": "https://doi.org/10.1016/j.ffa.2026.102882",
+      "identifier": "10.1016/j.ffa.2026.102882",
       "relation": "references",
-      "resource_type": "publication-article"
+      "scheme": "doi"
     }
   ]
 }

@@ -886,7 +886,8 @@ theorem redundancy_four_M4_exact_group_formula
       (∑ p ∈ MultiInv, (((secThrough p).card : ℤ) - 1)) := by
     rw [add_comm]
     exact (Finset.sum_filter_add_sum_filter_not Multi _ _).symm
-  -- Helper: any two distinct secants through p are disjoint and sum to T
+  -- For two distinct open secants containing p, their endpoint pairs are disjoint
+  -- and the four endpoints sum to T.
   have hpair_through : ∀ {p : ℙ K (Fin 4 → K)} {s₁ s₂ : Finset (AffinePt W)},
       s₁ ∈ secThrough p → s₂ ∈ secThrough p → s₁ ≠ s₂ →
       Disjoint s₁ s₂ ∧ s₁.sum (toPoint W) + s₂.sum (toPoint W) = totalSum W := by
