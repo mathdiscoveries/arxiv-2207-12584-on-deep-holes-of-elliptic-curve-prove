@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Counterexamples and Deep-Hole Classifications for Elliptic Curve Codes"
+  name: "Counterexamples to Zhang–Wan Conjecture 1.4"
   description: "Pure-kernel Lean 4 formalization of nine compared theorems (C1-C9) on Zhang-Wan Conjecture 1.4 (arXiv:2207.12584v1), for smooth char != 2 normal-form curves with n >= q + 3. At k = 2, C1 proves for C_2 = span{1,x} that rho = n - 3, with 2^(s-1)(q-1)q^2 fiber-signed deep holes and missed words beyond span{1,x,y}; C2 proves the F_3 witness (2,1,1,2,1,2) (216/18/198/72). For parity-check matrices with (r-1)-independent columns and codimension-1 extension of distance >= r - 1, C3-C4 classify the r = 3, 4 deep holes, with M_3 = q^2 + q + 1 - n > 1; C5 proves M_4 = Phi(E) when H satisfies CoplanarQuadrupleCriterion; C6-C7 prove Phi(E) > 1 and |Phi(E) - (5/8)q^3| <= 16 q^(5/2) given HasseBound. C8 proves M_4 = Phi(E) and the counts for C_L(D,(n-4)O) with no cited result, and C9 the failure at k = n - 4 given HasseBound. Companion page: https://mathdiscoveries.org/results/arxiv-2207-12584-on-deep-holes-of-elliptic-curve-prove"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["94B27", "11G20", "14G50"]
 
 sources:
-  - title: "Zhang–Wan Conjecture 1.4 fails at dimension two and at redundancies three and four"
+  - title: "Counterexamples to Zhang–Wan Conjecture 1.4"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25480967"

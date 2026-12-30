@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Counterexamples and Deep-Hole Classifications for Elliptic Curve Codes (Lean 4 Formalization)"
+title: "Counterexamples to Zhang–Wan Conjecture 1.4"
 message: "If you use this Lean 4 formalization, please cite it using the metadata in this file."
 type: software
 authors:
